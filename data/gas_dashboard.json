@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-11-30T05:27:28+00:00",
- "generated_at": "2026-11-30T05:27:58+00:00",
+ "fetched_at": "2026-11-30T08:27:39+00:00",
+ "generated_at": "2026-11-30T08:28:08+00:00",
  "best": {
   "name": "Costco",
   "price": 3.45,
   "net_price": 3.31,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Nov 29, 11:05 PM",
+  "last_updated": "Nov 30, 03:05 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
   "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
@@ -428,7 +428,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Nov 29, 11:05 PM",
+   "last_updated": "Nov 30, 03:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -441,7 +441,7 @@
    "net_price": 3.37,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Nov 30, 12:05 AM",
+   "last_updated": "Nov 30, 02:07 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -485,6 +485,17 @@
      "waze_link": "https://waze.com/ul?q=Delta+07657&navigate=yes"
     },
     {
+     "name": "QuickChek",
+     "price": 3.55,
+     "net_price": 3.41,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Nov 30, 02:01 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657",
+     "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes"
+    },
+    {
      "name": "Exxon",
      "price": 3.83,
      "net_price": 3.68,
@@ -507,7 +518,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Nov 29, 11:05 PM",
+     "last_updated": "Nov 30, 03:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
      "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -519,17 +530,6 @@
    "zip": "07601",
    "stations": [
     {
-     "name": "Wawa",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Nov 29, 03:02 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Wawa+07601",
-     "waze_link": "https://waze.com/ul?q=Wawa+07601&navigate=yes"
-    },
-    {
      "name": "BP",
      "price": 3.65,
      "net_price": 3.5,
@@ -539,6 +539,28 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07601",
      "waze_link": "https://waze.com/ul?q=BP+07601&navigate=yes"
+    },
+    {
+     "name": "QuickChek",
+     "price": 3.65,
+     "net_price": 3.5,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Nov 30, 03:01 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601",
+     "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes"
+    },
+    {
+     "name": "Sunoco",
+     "price": 3.77,
+     "net_price": 3.62,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Nov 30, 02:10 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+07601",
+     "waze_link": "https://waze.com/ul?q=Sunoco+07601&navigate=yes"
     },
     {
      "name": "Shell",
@@ -567,17 +589,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+07047",
      "waze_link": "https://waze.com/ul?q=Valero+07047&navigate=yes"
-    },
-    {
-     "name": "Shell",
-     "price": 3.71,
-     "net_price": 3.56,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Nov 29, 01:12 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07047",
-     "waze_link": "https://waze.com/ul?q=Shell+07047&navigate=yes"
     },
     {
      "name": "Exxon",
@@ -691,10 +702,21 @@
      "net_price": 3.37,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Nov 30, 12:05 AM",
+     "last_updated": "Nov 30, 02:07 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
      "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
+    },
+    {
+     "name": "QuickChek",
+     "price": 3.69,
+     "net_price": 3.54,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Nov 30, 02:31 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002",
+     "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes"
     },
     {
      "name": "Delta",
@@ -708,6 +730,17 @@
      "waze_link": "https://waze.com/ul?q=Delta+07002&navigate=yes"
     },
     {
+     "name": "QuickChek",
+     "price": 3.75,
+     "net_price": 3.6,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Nov 30, 02:33 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002",
+     "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes"
+    },
+    {
      "name": "BP",
      "price": 3.79,
      "net_price": 3.64,
@@ -717,17 +750,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
      "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
-    },
-    {
-     "name": "Exxon",
-     "price": 3.85,
-     "net_price": 3.7,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Nov 29, 10:02 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07002",
-     "waze_link": "https://waze.com/ul?q=Exxon+07002&navigate=yes"
     }
    ]
   }
