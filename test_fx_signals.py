@@ -14,14 +14,17 @@ import numpy as np
 
 from fx_backtest import run_backtest
 from fx_config import Config
+from fx_providers import ProviderReport
 from fx_signals import (
+    Decision,
+    Stats,
     compute_stats,
     decide,
     fit_trend_model,
     forecast_distribution,
     solve_reservation_rate,
 )
-from usd_inr_tracker import compute_window, inr
+from usd_inr_tracker import alert_reasons, compute_window, inr
 
 
 def synthetic_series(n: int = 600, drift: float = 0.0002, seed: int = 7) -> tuple[list[str], list[float]]:
@@ -228,6 +231,95 @@ class Backtesting(unittest.TestCase):
     def test_short_history_returns_empty_not_error(self) -> None:
         dates, closes = synthetic_series(n=80)
         self.assertEqual(run_backtest(dates, closes, min_history=300).n, 0)
+
+
+class AlertGateTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.config = Config(alert_percentile=85.0, alert_cooldown_days=3)
+        self.today = date(2026, 11, 28)
+
+    def _stats(self, spot: float = 95.0, percentile: float = 50.0, high_52w: float = 96.0) -> Stats:
+        return Stats(
+            spot=spot,
+            ma={},
+            percentile={252: percentile},
+            high_52w=high_52w,
+            low_52w=85.0,
+            change={},
+            realized_vol_pct=4.0,
+        )
+
+    def _decision(self, days_left: int) -> Decision:
+        return Decision(
+            verdict="FORCED_SEND" if days_left <= 1 else "SEND_NOW",
+            reservation_rate=95.0,
+            edge_pct=0.0,
+            score=50,
+            days_left=days_left,
+            deadline="2026-11-29",
+            expected_rate_at_deadline=95.0,
+            forecast_low=94.0,
+            forecast_high=96.0,
+        )
+
+    def _report(self, spot: float = 95.0) -> ProviderReport:
+        return ProviderReport(views=[], mid_market=spot, send_amount=3000.0, best=None, worst=None)
+
+    def test_deadline_day_with_alert_already_sent_today_stays_quiet(self) -> None:
+        reasons = alert_reasons(
+            self._stats(),
+            self._decision(days_left=1),
+            self._report(),
+            self.config,
+            {"last_alert_date": self.today.isoformat()},
+            self.today,
+        )
+        self.assertEqual(reasons, [])
+
+    def test_deadline_day_without_alert_today_fires(self) -> None:
+        reasons = alert_reasons(
+            self._stats(),
+            self._decision(days_left=1),
+            self._report(),
+            self.config,
+            {"last_alert_date": "2026-11-27"},  # yesterday: bypasses multi-day cooldown
+            self.today,
+        )
+        self.assertTrue(reasons)
+
+    def test_digest_sent_today_same_rate_suppresses_alert(self) -> None:
+        reasons = alert_reasons(
+            self._stats(spot=95.0, percentile=90.0),
+            self._decision(days_left=5),
+            self._report(spot=95.0),
+            self.config,
+            {"last_digest_date": self.today.isoformat(), "last_digest_spot": 95.0},
+            self.today,
+        )
+        self.assertEqual(reasons, [])
+
+    def test_digest_sent_today_and_rate_moved_0_3_pct_fires_alert(self) -> None:
+        moved_spot = 95.0 * 1.003
+        reasons = alert_reasons(
+            self._stats(spot=moved_spot, percentile=90.0),
+            self._decision(days_left=5),
+            self._report(spot=moved_spot),
+            self.config,
+            {"last_digest_date": self.today.isoformat(), "last_digest_spot": 95.0},
+            self.today,
+        )
+        self.assertTrue(reasons)
+
+    def test_digest_sent_today_without_stored_spot_does_not_suppress(self) -> None:
+        reasons = alert_reasons(
+            self._stats(spot=95.0, percentile=90.0),
+            self._decision(days_left=5),
+            self._report(spot=95.0),
+            self.config,
+            {"last_digest_date": self.today.isoformat()},
+            self.today,
+        )
+        self.assertTrue(reasons)
 
 
 if __name__ == "__main__":

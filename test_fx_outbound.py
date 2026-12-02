@@ -155,10 +155,37 @@ class ScheduleTests(unittest.TestCase):
 
     def test_weekly_and_quiet(self):
         self.assertEqual(send_reason(date(2026, 10, 5), self.config, {}), "weekly")   # a Monday
-        self.assertIsNone(send_reason(date(2026, 10, 7), self.config, {}))            # a Wednesday
+        self.assertIsNone(send_reason(date(2026, 10, 7), self.config, {"last_sent": "2026-10-05"}))  # Wednesday after sent Monday
+        self.assertIsNone(send_reason(date(2026, 10, 8), self.config, {}))            # Thursday (3 days)
 
     def test_one_email_per_day(self):
         self.assertIsNone(send_reason(date(2026, 10, 15), self.config, {"last_sent": "2026-10-15"}))
+
+    def test_missed_monday_caught_up_on_tuesday(self):
+        self.assertEqual(send_reason(date(2026, 11, 24), self.config, {}), "weekly")
+        self.assertEqual(
+            send_reason(date(2026, 11, 24), self.config, {"last_sent": "2026-11-16"}),
+            "weekly",
+        )
+
+    def test_tuesday_after_sent_monday_is_quiet(self):
+        self.assertIsNone(send_reason(date(2026, 11, 24), self.config, {"last_sent": "2026-11-23"}))
+
+    def test_missed_monday_caught_up_on_wednesday(self):
+        self.assertEqual(
+            send_reason(date(2026, 11, 25), self.config, {"last_sent": "2026-11-16"}),
+            "weekly",
+        )
+
+    def test_missed_monday_not_caught_up_on_thursday(self):
+        self.assertIsNone(send_reason(date(2026, 11, 26), self.config, {"last_sent": "2026-11-16"}))
+
+    def test_exact_window_open_takes_priority_over_missed_weekly(self):
+        # 2026-12-15 is Tuesday (window-open), right after a missed Monday 2026-12-14.
+        self.assertEqual(
+            send_reason(date(2026, 12, 15), self.config, {"last_sent": "2026-12-07"}),
+            "window-open",
+        )
 
     def test_no_fallback_recipient(self):
         import os

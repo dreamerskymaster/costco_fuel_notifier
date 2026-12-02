@@ -47,7 +47,7 @@ from fx_outbound import (
     implied_markup_pct,
 )
 from fx_outbound_timing import OutboundBacktest, cheapness_percentile, run_outbound_backtest
-from usd_inr_tracker import BAD, GOOD, INK, MUTED, WARN, _card, compute_window, inr, signed_pct
+from usd_inr_tracker import BAD, GOOD, INK, MUTED, WARN, _card, compute_window, inr, local_today, signed_pct
 
 ACCENT = "#1d4ed8"  # Chase-adjacent blue, so the two briefs are told apart at a glance
 
@@ -260,22 +260,49 @@ def append_history(row: dict) -> None:
 # when to email
 # --------------------------------------------------------------------------
 
+def _parse_date(raw: object) -> date | None:
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        return date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
 def send_reason(today: date, config: OutboundConfig, state: dict) -> str | None:
     """Why today deserves an email, or None. At most one email per day.
 
     Window open  - first day of the send window: the backtest's best time to send.
     Closing      - two days before the deadline, as a last reminder.
     Weekly       - the configured weekday, so the numbers never go stale.
+
+    If a scheduled day was missed (1 or 2 days ago, e.g. a delayed CI runner)
+    and no email has been sent since then, catch up today; today's own reasons
+    still take priority.
     """
-    if state.get("last_sent") == today.isoformat():
+    last_sent = _parse_date(state.get("last_sent"))
+    if last_sent == today:
         return None
+
     start, deadline, _, _ = compute_window(today, config.window_start, config.flex_days)
+    closing = deadline - timedelta(days=2)
+
     if today == start:
         return "window-open"
-    if today == deadline - timedelta(days=2):
+    if today == closing:
         return "closing"
     if today.weekday() == config.digest_weekday:
         return "weekly"
+
+    days_since_weekly = (today.weekday() - config.digest_weekday) % 7
+    last_weekly = today - timedelta(days=days_since_weekly)
+    for target_day, reason in (
+        (start, "window-open"),
+        (closing, "closing"),
+        (last_weekly, "weekly"),
+    ):
+        if 1 <= (today - target_day).days <= 2 and (last_sent is None or last_sent < target_day):
+            return reason
     return None
 
 
@@ -339,7 +366,7 @@ def build_html(
     best_wire = min(wires, key=lambda c: c.total_inr)
     worst_wire = max(wires, key=lambda c: c.total_inr)
     globalpay = by_name["Credila Global Pay"]
-    today = date.today()
+    today = local_today()
     in_window = start <= today <= deadline
 
     if in_window:
@@ -466,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     config = OutboundConfig()
-    today = date.today()
+    today = local_today()
     problems = config.validate()
     if problems and args.mode != "dry-run":
         print("Configuration errors:", file=sys.stderr)

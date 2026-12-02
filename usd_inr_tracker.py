@@ -28,6 +28,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 from statistics import median
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -58,6 +59,12 @@ WARN = "#b45309"
 ACCENT = "#6b21a8"
 INK = "#1f2937"
 MUTED = "#6b7280"
+ET = ZoneInfo("America/New_York")
+
+
+def local_today() -> date:
+    """Today's date in America/New_York, so late CI runners match US dates."""
+    return datetime.now(ET).date()
 
 
 # --------------------------------------------------------------------------
@@ -192,15 +199,29 @@ def alert_reasons(
     if not reasons:
         return []
 
-    # Respect a cooldown so a sustained good level does not mail every run.
+    # At most one alert per calendar day, always (even on deadline days).
+    # Multi-day cooldown only skips non-deadline alerts.
     last_raw = state.get("last_alert_date")
     if last_raw:
         try:
             last = datetime.strptime(last_raw, "%Y-%m-%d").date()
+            if last == today:
+                return []
             if (today - last).days < config.alert_cooldown_days and decision.days_left > 1:
                 return []
         except ValueError:
             pass
+
+    # If today's digest already went out, don't repeat it unless spot moved >= 0.15%.
+    if state.get("last_digest_date") == today.isoformat():
+        digest_spot = state.get("last_digest_spot")
+        if digest_spot is not None and not isinstance(digest_spot, bool):
+            try:
+                prior_spot = float(digest_spot)
+            except (TypeError, ValueError):
+                prior_spot = 0.0
+            if prior_spot > 0 and abs(stats.spot - prior_spot) / prior_spot * 100.0 < 0.15:
+                return []
     return reasons
 
 
@@ -355,7 +376,7 @@ def build_html(
     events_in_window = [
         event
         for event in events
-        if decision.deadline >= event.get("date", "") >= date.today().isoformat()
+        if decision.deadline >= event.get("date", "") >= local_today().isoformat()
     ]
     event_note = ""
     if events_in_window:
@@ -572,7 +593,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     config = Config()
-    today = date.today()
+    today = local_today()
 
     problems = config.validate()
     if problems and args.mode != "dry-run":
@@ -704,6 +725,7 @@ def main(argv: list[str] | None = None) -> int:
     state["last_digest_date" if not alerts else "last_alert_date"] = today.isoformat()
     if alerts:
         state["last_digest_date"] = today.isoformat()
+    state["last_digest_spot"] = round(stats.spot, 4)
     save_state(state)
     # Persist spot rate for next run's change gate.
     email_thread.record_rate("usd_inr", stats.spot, key="last_rate")
