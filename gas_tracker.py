@@ -417,12 +417,12 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
     route_html = (f' <a href="{route}" style="color:#0284c7;font-weight:700;">Open in Maps</a>' if route else "")
     rows = "".join(f"""
         <tr class="gb-row" style="border-bottom:1px solid #e2e8f0;">
-          <td class="gb-name" style="padding:8px;font-weight:600;color:#0f172a;font-size:13px;">{esc(s['name'])}<br>
+          <td class="gb-name" style="padding:8px 8px 8px 18px;font-weight:600;color:#0f172a;font-size:13px;">{esc(s['name'])}<br>
             <span style="font-size:11px;color:#64748b;font-weight:normal;">{s['state']} · {esc(s['area_label'])}</span></td>
           <td class="gb-listed" style="padding:8px;color:#94a3b8;text-decoration:line-through;font-size:12px;white-space:nowrap;">{s['formatted_price']}</td>
           <td class="gb-card" style="padding:8px;font-size:12px;color:#0284c7;white-space:nowrap;">{esc(s['best_card'])}</td>
           <td class="gb-net" style="padding:8px;white-space:nowrap;color:#15803d;font-weight:700;font-size:15px;">{s['formatted_net_price']}</td>
-          <td class="gb-nav" style="padding:8px;text-align:right;white-space:nowrap;"><a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;font-size:11px;">Maps</a></td>
+          <td class="gb-nav" style="padding:8px 18px 8px 8px;text-align:right;white-space:nowrap;"><a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;font-size:11px;">Maps</a></td>
         </tr>""" for s in top)
     para = "margin:0 0 6px 0;"
     outlook_html = "".join(f"<p style='{para}'>{esc(line)}</p>" for line in outlook_lines)
