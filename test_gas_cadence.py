@@ -84,7 +84,7 @@ class PredictorTests(unittest.TestCase):
         self.assertAlmostEqual(float(made["predicted"]), 4.05, places=3)   # a 3-day median lost to this
         self.assertEqual(made["dir_pred"], "flat")          # never claims a direction
         self.assertIn("likely flat", pp.tomorrow_line(made))
-        self.assertLessEqual(len(pp.model_record_line(pp.learn(pp.load())).split()), 15)
+        self.assertEqual(pp.record_phrase(pp.learn(pp.load())), "daily model learning (2/10 days)")
 
     def test_range_is_sized_from_recent_jumps(self):
         day, price = date(2026, 9, 1), 4.30
@@ -96,8 +96,9 @@ class PredictorTests(unittest.TestCase):
         self.assertGreaterEqual(lr.hi_c, 6.0)                 # covers a typical 6-10¢ jump
         self.assertEqual(lr.lo_c, -lr.hi_c)
         self.assertAlmostEqual(lr.confidence, 10 / 15, places=2)   # share of graded days that stayed put
-        _, made, _ = pp.run_daily(day, price, None)
-        self.assertIn("sized from recent daily jumps", " ".join(pp.summary_lines(None, made, lr)))
+        _, made, lr = pp.run_daily(day, price, None)
+        self.assertEqual(pp.summary_lines(None, made, lr), [pp.tomorrow_line(made)])
+        self.assertTrue(pp.record_phrase(lr).startswith("daily range held"))
 
 if __name__ == "__main__":
     unittest.main()

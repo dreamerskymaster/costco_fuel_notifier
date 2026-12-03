@@ -112,7 +112,10 @@ class UsFuelTests(unittest.TestCase):
         self.assertIn(o.confidence, {"Low", "Medium", "High"})
         lines = us_fuel_forecast.outlook_lines(o)
         self.assertTrue(lines[-1].startswith("Model record since"))
-        self.assertIn("ML Fill-Up Outlook", us_fuel_forecast.outlook_html(o))
+        self.assertTrue(o.direction_ok)
+        self.assertIn("¢/gal", us_fuel_forecast.next_week_line(o))
+        self.assertEqual(us_fuel_forecast.next_week_line(replace(o, direction_ok=False)),
+                         "Next week (NY/NJ): no reliable direction.")
 
     def test_verdict_is_proportionate(self):
         verdict, detail = us_fuel_forecast._verdict(0.8, 2.0, "Medium", 18.5, None, 20)

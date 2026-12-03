@@ -127,6 +127,7 @@ class UsOutlook:
     station_days: int
     verdict: str
     detail: str
+    direction_ok: bool = True    # passes ml_core.has_direction_edge; otherwise no direction is shown
 
 
 def forecast(best_price: float | None = None, tank_gal: float = 18.5,
@@ -153,11 +154,12 @@ def forecast(best_price: float | None = None, tank_gal: float = 18.5,
     station_pct, station_days = _station_percentile(station_history, best_station, best_price)
 
     confidence = ml_core.confidence_label(p_up, wf)
-    if not ml_core.has_direction_edge(wf):   # same 5-point / 50-window gate as every other direction call
-        p_up = 0.5
-    verdict, detail = _verdict(p_up, expected * 100, confidence, tank_gal, station_pct, regional_pct)
+    direction_ok = ml_core.has_direction_edge(wf)   # same 5-point / 50-window gate as every direction call
+    verdict, detail = _verdict(p_up if direction_ok else 0.5, expected * 100, confidence, tank_gal,
+                               station_pct, regional_pct)
     return UsOutlook(weeks[-1], float(R[-1]), p_up, expected * 100, mae * 100, confidence,
-                     wf.track_record(p_up), wf, regional_pct, station_pct, station_days, verdict, detail)
+                     wf.track_record(p_up), wf, regional_pct, station_pct, station_days, verdict, detail,
+                     direction_ok)
 
 
 def _station_percentile(history, station, price):
@@ -225,16 +227,26 @@ def load_station_history() -> list[dict]:
 
 # --------------------------------------------------------------------------- email copy
 
+def next_week_line(o: UsOutlook) -> str:
+    """The email's one line: the call and its size in ¢/gal, nothing else."""
+    if not o.direction_ok:
+        return "Next week (NY/NJ): no reliable direction."
+    cents = abs(o.expected_cents)
+    if o.verdict.startswith("Fill"):
+        return f"Next week (NY/NJ): likely up ~{cents:.0f}¢/gal, so fill up today."
+    if o.verdict.startswith("Buy"):
+        return f"Next week (NY/NJ): likely down ~{cents:.0f}¢/gal, so buy only what you need."
+    return f"Next week (NY/NJ): no strong signal ({o.expected_cents:+.0f}¢/gal), fill when convenient."
+
+
 def outlook_lines(o: UsOutlook) -> list[str]:
-    """Plain-text lines: verdict first, model record last. The HTML block renders the same content."""
+    """Longer plain-text lines for the CLI and the dashboard JSON: verdict first, model record last."""
     direction = "rise" if o.p_up >= 0.5 else "fall"
     p_dir = o.p_up if o.p_up >= 0.5 else 1 - o.p_up
-    lines = [
-        f"{o.verdict}.",
-        f"Next week (NY/NJ average): {p_dir:.0%} chance prices {direction}, expected {o.expected_cents:+.1f}¢/gal "
-        f"(typical error ±{o.band_cents:.1f}¢). Confidence: {o.confidence}.",
-        o.detail,
-    ]
+    call = (f"{p_dir:.0%} chance prices {direction}, expected {o.expected_cents:+.1f}¢/gal "
+            f"(typical error ±{o.band_cents:.1f}¢). Confidence: {o.confidence}."
+            if o.direction_ok else "no reliable direction.")
+    lines = [f"{o.verdict}.", f"Next week (NY/NJ average): {call}", o.detail]
     def tag(pct):
         return "low" if pct >= 70 else "high" if pct <= 30 else "about average"
     if o.station_pct is not None:
@@ -247,19 +259,6 @@ def outlook_lines(o: UsOutlook) -> list[str]:
     lines.append(f"Model record since {EVAL_FROM}: right {o.wf.hit_rate:.0%} of {o.wf.n} weeks vs "
                  f"{o.wf.base_hit_rate:.0%} for always guessing the usual direction.{record}")
     return lines
-
-
-def outlook_html(o: UsOutlook) -> str:
-    colour = {"Fill": "#047857", "Buy": "#b45309"}.get(o.verdict.split()[0], "#334155")
-    lines = outlook_lines(o)
-    rest = "".join(f"<div style='margin-top:4px;'>{html_lib.escape(line)}</div>" for line in lines[1:-1])
-    return f"""
-      <div style="padding:14px 18px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:12px;line-height:1.6;color:#334155;">
-        <div style="font-weight:800;font-size:13px;margin-bottom:4px;color:#0f172a;">🔮 ML Fill-Up Outlook (EIA week of {o.week:%b %d})</div>
-        <div style="font-weight:700;font-size:14px;color:{colour};">{html_lib.escape(lines[0])}</div>
-        {rest}
-        <div style="margin-top:6px;font-size:11px;color:#64748b;">{html_lib.escape(lines[-1])} Source: EIA weekly retail &amp; NY Harbor wholesale.</div>
-      </div>"""
 
 
 if __name__ == "__main__":

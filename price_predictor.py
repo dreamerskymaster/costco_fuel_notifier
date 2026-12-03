@@ -147,29 +147,17 @@ def run_daily(today: date, today_price: float | None, weekly_expected_c: float |
 
 def tomorrow_line(made: dict) -> str:
     """One compact email line. No daily direction: the model never beat 'no change'."""
-    return (f"Tomorrow: ~${float(made['predicted']):.3f} "
-            f"(range ${float(made['low']):.3f}–${float(made['high']):.3f}); likely flat.")
+    return (f"Tomorrow (Norwalk): ~${float(made['predicted']):.2f} "
+            f"(80% range ${float(made['low']):.2f}–${float(made['high']):.2f}), likely flat.")
 
 
-def model_record_line(lr: Learned) -> str:
-    """One footer line, under fifteen words."""
+def record_phrase(lr: Learned) -> str:
+    """The daily model's part of the footer: its live range record, a few words."""
     if lr.graded >= MIN_GRADED:
-        return (f"Model: miss {lr.mae_c:.1f}¢, in range {lr.in_range_rate:.0%}; "
-                f"no reliable daily direction.")
-    return f"Model: learning ({lr.graded}/{MIN_GRADED} days graded)."
+        return f"daily range held {lr.in_range_rate:.0%} ({min(lr.graded, RANGE_WINDOW)} days)"
+    return f"daily model learning ({lr.graded}/{MIN_GRADED} days)"
 
 
 def summary_lines(graded: dict | None, made: dict | None, lr: Learned) -> list[str]:
-    lines = []
-    if graded:
-        lines.append(f"Yesterday's call: ${float(graded['predicted']):.3f} → actual ${float(graded['actual']):.3f}. "
-                     f"{graded['note']}.")
-    if made:
-        lines.append(tomorrow_line(made))
-    if lr.graded >= MIN_GRADED:
-        lines.append(f"Last {min(lr.graded, RANGE_WINDOW)} days: average miss {lr.mae_c:.1f}¢, inside range "
-                     f"{lr.in_range_rate:.0%}. No reliable daily direction; range ±{lr.hi_c:.0f}¢, "
-                     f"sized from recent daily jumps.")
-    else:
-        lines.append(f"Learning: {lr.graded}/{MIN_GRADED} days graded so far; confidence uses a 60% prior until then.")
-    return lines
+    """Email/dashboard lines: just tomorrow's call. The grade lives in the CSV and the Sheet."""
+    return [tomorrow_line(made)] if made else []
