@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03T10:15:11+00:00",
+ "fetched_at": "2026-12-03T13:15:13+00:00",
  "source": "mac",
  "stations": [
   {
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 03, 04:05 AM",
+   "last_updated": "Dec 03, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608"
   },
@@ -51,7 +51,7 @@
    "net_price": 3.31,
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 05:55 PM",
    "waze_link": "https://waze.com/ul?q=Delta+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07657"
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 04:02 AM",
+   "last_updated": "Dec 03, 07:02 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657"
   },
@@ -88,9 +88,27 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 03, 04:05 AM",
+   "last_updated": "Dec 03, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002"
+  },
+  {
+   "name": "Fuel Express",
+   "zip": "07047",
+   "city": "North Bergen",
+   "state": "NJ",
+   "area_label": "North Bergen (Tonnelle Ave)",
+   "distance": "N/A",
+   "price": 3.46,
+   "formatted_price": "$3.46",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.32,
+   "formatted_net_price": "$3.32",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 03, 08:00 AM",
+   "waze_link": "https://waze.com/ul?q=Fuel+Express+07047&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+Express+07047"
   },
   {
    "name": "Fuel 4",
@@ -160,7 +178,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 04:22 AM",
+   "last_updated": "Dec 03, 07:02 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601"
   },
@@ -214,7 +232,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 06:39 PM",
+   "last_updated": "Dec 03, 05:49 AM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
   },
@@ -232,7 +250,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 06:36 PM",
+   "last_updated": "Dec 03, 05:42 AM",
    "waze_link": "https://waze.com/ul?q=Fuel+4+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+4+07306"
   },
@@ -268,7 +286,7 @@
    "formatted_net_price": "$3.43",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 06:36 PM",
+   "last_updated": "Dec 03, 05:47 AM",
    "waze_link": "https://waze.com/ul?q=Exxon+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07306"
   },
@@ -285,8 +303,8 @@
    "net_price": 3.44,
    "formatted_net_price": "$3.44",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 03:44 PM",
+   "stale": false,
+   "last_updated": "Dec 03, 05:36 AM",
    "waze_link": "https://waze.com/ul?q=Speedway+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Speedway+07305"
   },
@@ -357,8 +375,8 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 03:23 PM",
+   "stale": false,
+   "last_updated": "Dec 03, 05:50 AM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
   },
@@ -376,7 +394,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 12:00 AM",
+   "last_updated": "Dec 03, 05:41 AM",
    "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306"
   },
@@ -412,7 +430,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 04:02 AM",
+   "last_updated": "Dec 03, 07:02 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002"
   },
@@ -430,7 +448,7 @@
    "formatted_net_price": "$3.47",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 06:40 PM",
+   "last_updated": "Dec 03, 05:49 AM",
    "waze_link": "https://waze.com/ul?q=Shell+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07047"
   },
@@ -537,8 +555,8 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 06:09 AM",
+   "stale": false,
+   "last_updated": "Dec 03, 06:11 AM",
    "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
   },
@@ -807,8 +825,8 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 04:32 PM",
+   "stale": false,
+   "last_updated": "Dec 03, 05:25 AM",
    "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
   },
@@ -861,8 +879,8 @@
    "net_price": 3.72,
    "formatted_net_price": "$3.72",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 03:48 PM",
+   "stale": false,
+   "last_updated": "Dec 03, 05:33 AM",
    "waze_link": "https://waze.com/ul?q=GetGo+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=GetGo+07305"
   },
@@ -903,24 +921,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10801"
   },
   {
-   "name": "BP",
-   "zip": "10801",
-   "city": "New Rochelle",
-   "state": "NY",
-   "area_label": "New Rochelle (Costco)",
-   "distance": "N/A",
-   "price": 3.99,
-   "formatted_price": "$3.99",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.83,
-   "formatted_net_price": "$3.83",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 11:37 AM",
-   "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
-  },
-  {
    "name": "Gulf",
    "zip": "10801",
    "city": "New Rochelle",
@@ -937,6 +937,24 @@
    "last_updated": "Dec 02, 09:59 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
+  },
+  {
+   "name": "BP",
+   "zip": "10801",
+   "city": "New Rochelle",
+   "state": "NY",
+   "area_label": "New Rochelle (Costco)",
+   "distance": "N/A",
+   "price": 3.99,
+   "formatted_price": "$3.99",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.83,
+   "formatted_net_price": "$3.83",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 02, 11:37 AM",
+   "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
   },
   {
    "name": "CITGO",
@@ -1041,7 +1059,7 @@
    "net_price": 4.18,
    "formatted_net_price": "$4.18",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10801"
@@ -1059,7 +1077,7 @@
    "net_price": 4.21,
    "formatted_net_price": "$4.21",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
