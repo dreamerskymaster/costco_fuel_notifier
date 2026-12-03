@@ -8,6 +8,7 @@ from __future__ import annotations
 import unittest
 from dataclasses import replace
 from datetime import date, timedelta
+from unittest import mock
 
 import numpy as np
 
@@ -57,6 +58,23 @@ class MlCoreTests(unittest.TestCase):
         self.assertFalse(ml_core.has_direction_edge(wf))          # +4 pp is not enough
         self.assertTrue(ml_core.has_direction_edge(replace(wf, hit_rate=0.71)))  # +5 pp
         self.assertFalse(ml_core.has_direction_edge(replace(wf, n=49, hit_rate=0.80)))
+
+    def test_walk_forward_trains_only_on_resolved_labels(self):
+        # A 10-row label is unknown for 9 rows after it is made; no refit may train on those rows.
+        rng = np.random.default_rng(4)
+        X, y = rng.normal(size=(300, 2)), (rng.random(300) < 0.5).astype(float)
+        seen = []
+        real = ml_core.fit_logit
+        with mock.patch.object(ml_core, "fit_logit", side_effect=lambda Xs, ys, l2: seen.append(len(ys)) or real(Xs, ys, l2)):
+            ml_core.walk_forward(X, y, start=200, step=10, horizon=10)
+        self.assertEqual(seen[:-1], [t - 9 for t in range(200, 300, 10)])   # last call is the final full fit
+        self.assertEqual(seen[-1], 300)
+
+    def test_gas_weekly_direction_needs_the_gate(self):
+        wf = ml_core.WalkForward(np.array([]), np.array([]), n=900, hit_rate=0.58,
+                                 base_hit_rate=0.56, brier=0.2, brier_base=0.25, skill=0.2)
+        self.assertTrue(wf.has_edge)                               # the old, weaker test passes
+        self.assertEqual(ml_core.confidence_label(0.95, wf), "Low")   # the 5-point gate does not
 
 
 EIA_FIXTURE = """

@@ -139,21 +139,29 @@ RELIABILITY_EDGES = (0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 1.0)
 
 
 def walk_forward(X: np.ndarray, y: np.ndarray, start: int, step: int = 4, l2: float = 1.0,
-                 sample: np.ndarray | None = None) -> WalkForward:
+                 sample: np.ndarray | None = None, horizon: int = 1) -> WalkForward:
     """Expanding-window evaluation; refits every `step` rows.
 
     `sample` optionally restricts scoring to a subset of rows (e.g. non-overlapping
     horizons) so overlapping targets do not inflate the record.
+
+    `horizon` is how many rows after row i its label becomes known (1 for "next
+    week"; 10 for a 2-week FX move on daily rows). A model scoring row t may only
+    train on rows whose outcome had happened by then, i.e. rows < t - horizon + 1.
+    Training on y[:t] with a 10-day label let the last nine rows peek at prices
+    after t; for USD/INR that flattered the 2-week record by ~3 points.
     """
+    embargo = max(int(horizon), 1) - 1
     prob = np.full(len(y), np.nan)
     for t in range(start, len(y), step):
-        scaler = Scaler.fit(X[:t])
-        w = fit_logit(scaler(X[:t]), y[:t], l2)
+        end = t - embargo
+        scaler = Scaler.fit(X[:end])
+        w = fit_logit(scaler(X[:end]), y[:end], l2)
         prob[t:t + step] = predict_logit(w, scaler(X[t:t + step]))
 
     rows = np.arange(start, len(y)) if sample is None else np.asarray([i for i in sample if i >= start])
     p, yy = prob[rows], y[rows]
-    clim = np.array([y[:i].mean() for i in rows])
+    clim = np.array([y[:i - embargo].mean() for i in rows])
     brier, brier_base = float(np.mean((p - yy) ** 2)), float(np.mean((clim - yy) ** 2))
     calls = p > 0.5
     reliability = []
@@ -185,8 +193,11 @@ def has_direction_edge(wf: WalkForward | None,
 
 
 def confidence_label(p: float, wf: WalkForward | None) -> str:
-    """'High' / 'Medium' / 'Low' from how far p is from a coin flip and whether the model has an edge."""
-    if wf is None or not wf.has_edge:
+    """'High' / 'Medium' / 'Low' from how far p is from a coin flip and whether the model has an edge.
+
+    A model that fails the direction gate is always 'Low', whatever its Brier skill.
+    """
+    if wf is None or not wf.has_edge or not has_direction_edge(wf):
         return "Low"
     lean = abs(p - 0.5)
     record = wf.track_record(p)

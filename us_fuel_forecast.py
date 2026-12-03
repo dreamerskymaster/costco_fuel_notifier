@@ -153,6 +153,8 @@ def forecast(best_price: float | None = None, tank_gal: float = 18.5,
     station_pct, station_days = _station_percentile(station_history, best_station, best_price)
 
     confidence = ml_core.confidence_label(p_up, wf)
+    if not ml_core.has_direction_edge(wf):   # same 5-point / 50-window gate as every other direction call
+        p_up = 0.5
     verdict, detail = _verdict(p_up, expected * 100, confidence, tank_gal, station_pct, regional_pct)
     return UsOutlook(weeks[-1], float(R[-1]), p_up, expected * 100, mae * 100, confidence,
                      wf.track_record(p_up), wf, regional_pct, station_pct, station_days, verdict, detail)

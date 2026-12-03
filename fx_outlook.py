@@ -92,7 +92,7 @@ def forecast(closes: list[float]) -> FxOutlook | None:
         X = np.array([_features(L, t) for t in rows])
         y = np.array([float(L[t + H] > L[t]) for t in rows])
         start = EVAL_FROM_ROW
-        wf = ml_core.walk_forward(X, y, start, step=H, l2=5.0, sample=np.arange(start, len(y), H))
+        wf = ml_core.walk_forward(X, y, start, step=H, l2=5.0, sample=np.arange(start, len(y), H), horizon=H)
         p_model = float(ml_core.predict_logit(wf.weights, wf.scaler(np.array([_features(L, len(L) - 1)])))[0])
         # A direction is shown only when the 5-point / 50-window edge gate passes;
         # otherwise the email leads with the range and says there is no direction.
