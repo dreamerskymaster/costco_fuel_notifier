@@ -181,6 +181,20 @@ class FxOutlookTests(unittest.TestCase):
             self.assertIn("send on schedule", out)
             self.assertIn("Send on day one", inbound)
 
+    def test_range_holds_about_80pct_through_a_volatility_jump(self):
+        rng = np.random.default_rng(11)
+        sig = np.r_[np.full(800, 0.002), np.full(700, 0.006)]          # calm, then three times as wild
+        L = np.log(80) + np.cumsum(rng.normal(0.0001, sig))
+        for H in fx_outlook.HORIZONS.values():
+            rec = fx_outlook.calibrated_range(L, H)
+            after = rec.covered[900:]                                   # the wild regime only
+            self.assertTrue(0.74 <= np.nanmean(rec.covered) <= 0.86, (H, np.nanmean(rec.covered)))
+            self.assertTrue(0.72 <= np.nanmean(after) <= 0.88, (H, np.nanmean(after)))
+        o = fx_outlook.forecast(list(np.exp(L)))
+        for v in o.views:
+            self.assertAlmostEqual(np.log(v.high / o.spot), np.log(o.spot / v.low), places=9)   # centred on spot
+            self.assertGreater(v.coverage_n, 500)
+
     def test_short_history_returns_none(self):
         self.assertIsNone(fx_outlook.forecast(self._walk(n=300)))
 

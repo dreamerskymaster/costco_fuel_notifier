@@ -5,17 +5,20 @@ recent volatility estimates P(USD/INR is higher in ~2 weeks and ~1 month). It is
 evaluated walk-forward on non-overlapping windows, and the email prints that
 record beside the probability.
 
-What the record says (ECB data 2021-2026, scored walk-forward): direction is close
-to unforecastable. At 2 weeks the model was right 66.2% of 65 non-overlapping
-windows against 64.6% for the majority guess (+1.5 points); at 1 month it was
-worse than the majority (69.0% vs 72.4%, 29 windows). Neither clears the
-5-point / 50-window bar, so the email shows no direction probability at all.
+What the record says (ECB data Dec 2021 - Dec 2026, walk-forward, training only
+on windows whose outcome was already known): direction is unforecastable. At 2
+weeks the model was right 59.4% of 64 non-overlapping windows against 64.1% for
+the majority guess; at 1 month 58.6% vs 69.0% over 29. Neither clears the
+5-point / 50-window bar, so no email shows a direction probability.
 
-What does work is the range: a split-conformal band on de-meaned moves, centred
-on the local trend, covered 82% of 2-week and 80% of 1-month outcomes walk-forward.
-An earlier spot-centred 10th/90th-percentile band covered only 78% and 66%. So
-the email leads with the calibrated range and says plainly when there is no
-reliable direction.
+What does work is the range. Each band is centred on today's rate (centring it on
+the recent trend would smuggle in the direction call the model cannot make) and
+scaled by the last 20 days' volatility. Its width is a split-conformal quantile of
+past volatility-scaled moves, and the quantile level is nudged after every
+resolved forecast (adaptive conformal inference, Gibbs & Candes 2021) so misses
+stay near 20% when volatility shifts. Walk-forward from the first scored window
+it covered 79% of 2-week and 78% of 1-month outcomes (daily origins). The old
+10th/90th-percentile band covered 66%/66%, and Part B's trend-centred band 72%/74%.
 """
 
 from __future__ import annotations
@@ -28,10 +31,12 @@ import numpy as np
 import ml_core
 
 HORIZONS = {"2 weeks": 10, "1 month": 22}   # trading days
-RANGE_LOOKBACK = 750                        # ~3 years of daily closes
 EVAL_FROM_ROW = 500                         # first scored row, after two years of training
-RANGE_QUANTILE = 0.85                       # conformal band on detrended moves
-TREND_LOOKBACK = 60                         # local slope used to centre the range
+RANGE_LOOKBACK = 750                        # past resolved forecasts that calibrate the band (~3 years)
+RANGE_TARGET = 0.80                         # the "80% range"
+VOL_WINDOW = 20                             # trailing daily volatility that scales each band
+ACI_GAMMA = 0.01                            # step of the adaptive level update
+RANGE_WARMUP = 150                          # first origin with enough volatility history
 
 
 def _features(L: np.ndarray, t: int) -> list[float]:
@@ -41,25 +46,46 @@ def _features(L: np.ndarray, t: int) -> list[float]:
             r[-20:].std(), L[t] - L[t - 130:t + 1].max()]
 
 
-def _trend_move(L: np.ndarray, t: int, horizon: int) -> float:
-    """Local log drift over `horizon` days, from a line fitted to the last 60 closes."""
-    window = L[max(0, t - TREND_LOOKBACK + 1):t + 1]
-    slope = np.polyfit(np.arange(len(window)), window, 1)[0]
-    return float(slope * horizon)
+@dataclass
+class RangeRecord:
+    half: float                 # today's half-width, in log points
+    level: float                # current conformal level after adaptation
+    covered: np.ndarray         # per origin: 1 inside, 0 outside, NaN unscored/unresolved
 
 
-def _band(L: np.ndarray, t: int, horizon: int) -> tuple[float, float]:
-    """Calibrated log-change band around the local trend.
+def calibrated_range(L: np.ndarray, horizon: int, target: float = RANGE_TARGET,
+                     gamma: float = ACI_GAMMA) -> RangeRecord:
+    """Spot-centred band `today ± half` for the log move over `horizon` days.
 
-    Realised H-day moves are de-meaned and turned into a split-conformal band at
-    `RANGE_QUANTILE`; the band is re-centred on the local trend instead of today's
-    spot. Walk-forward this covers 82% at 2 weeks and 80% at 1 month (the old
-    spot-centred 10/90 band covered 78% and 66%).
+    Replays the whole series so the band shown today is produced exactly as every
+    band in its own record was. At origin t only moves that had finished by t are
+    used: scores |L[j+H] - L[j]| / vol_j for j <= t - H, the last RANGE_LOOKBACK of
+    them. The level starts at `target` and after each resolved forecast moves by
+    gamma * (miss rate target - missed), which pulls long-run coverage to `target`
+    even when the scores are not exchangeable.
     """
-    moves = (L[horizon:t + 1] - L[:t + 1 - horizon])[-RANGE_LOOKBACK:]
-    centre = _trend_move(L, t, horizon)
-    half = ml_core.conformal_quantile(moves - moves.mean(), RANGE_QUANTILE)
-    return centre - half, centre + half
+    L = np.asarray(L, float)
+    n, H = len(L), int(horizon)
+    r1 = np.diff(L)
+    vol = np.full(n, np.nan)
+    for t in range(VOL_WINDOW, n):
+        vol[t] = max(float(r1[t - VOL_WINDOW:t].std(ddof=1)), 1e-12) * np.sqrt(H)
+    score = np.full(n, np.nan)
+    score[:n - H] = np.abs(L[H:] - L[:n - H]) / vol[:n - H]
+    covered = np.full(n, np.nan)
+    alpha = 1.0 - target
+    a, half = alpha, float("nan")
+    first = RANGE_WARMUP + H + 50
+    for t in range(first, n):
+        if t - H >= first:                       # origin t-H has just resolved
+            a += gamma * (alpha - (1.0 - covered[t - H]))
+        cal = score[max(RANGE_WARMUP, t - H - RANGE_LOOKBACK + 1):t - H + 1]
+        cal = cal[~np.isnan(cal)]
+        level = min(max(1.0 - a, 0.5), 0.99)
+        half = ml_core.conformal_quantile(cal, level) * vol[t]
+        if t + H < n:
+            covered[t] = float(abs(L[t + H] - L[t]) <= half)
+    return RangeRecord(half, min(max(1.0 - a, 0.5), 0.99), covered)
 
 
 @dataclass
@@ -73,6 +99,8 @@ class HorizonView:
     confidence: str
     wf: ml_core.WalkForward
     direction_ok: bool = False  # passes the 5-point / 50-window edge gate
+    coverage: float | None = None   # walk-forward share of outcomes the range held (scored origins)
+    coverage_n: int = 0
 
 
 @dataclass
@@ -99,13 +127,13 @@ def forecast(closes: list[float]) -> FxOutlook | None:
         direction_ok = ml_core.has_direction_edge(wf)
         base = float(y[-RANGE_LOOKBACK:].mean())
         p_up = p_model if direction_ok else base
-        lo, hi = _band(L, len(L) - 1, H)
-        # Keep today's level inside the displayed range: a band entirely above spot
-        # would read as a prediction rather than a range.
-        lo, hi = min(lo, 0.0), max(hi, 0.0)
-        views.append(HorizonView(label, H, p_up, float(np.exp(L[-1] + lo)), float(np.exp(L[-1] + hi)),
+        rec = calibrated_range(L, H)
+        scored = rec.covered[130 + start:]
+        scored = scored[~np.isnan(scored)]
+        views.append(HorizonView(label, H, p_up, float(np.exp(L[-1] - rec.half)), float(np.exp(L[-1] + rec.half)),
                                  base, ml_core.confidence_label(p_up, wf) if direction_ok else "Low",
-                                 wf, direction_ok))
+                                 wf, direction_ok,
+                                 float(scored.mean()) if len(scored) else None, int(len(scored))))
     return FxOutlook(float(np.exp(L[-1])), views)
 
 
