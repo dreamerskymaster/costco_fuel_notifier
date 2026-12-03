@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-03T10:15:11+00:00",
- "generated_at": "2026-12-03T10:15:36+00:00",
+ "fetched_at": "2026-12-03T13:15:13+00:00",
+ "generated_at": "2026-12-03T13:15:41+00:00",
  "best": {
   "name": "Delta",
   "price": 3.37,
@@ -14,17 +14,7 @@
   "area": "Hackensack (Rt 17 Corridor)"
  },
  "home": {
-  "cheapest": {
-   "name": "Shell",
-   "price": 4.39,
-   "net_price": 4.21,
-   "best_card": "Citi 4% / Amex 3%",
-   "card_note": "Standalone Gas Station",
-   "last_updated": "Dec 02, 07:10 PM",
-   "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854",
-   "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes"
-  },
+  "cheapest": null,
   "low_90d": {
    "date": "2026-12-01",
    "price": 3.69
@@ -228,10 +218,6 @@
    [
     "2026-12-02",
     3.69
-   ],
-   [
-    "2026-12-03",
-    4.39
    ]
   ],
   "nj_costco": [
@@ -466,7 +452,7 @@
    "net_price": 3.25,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 04:05 AM",
+   "last_updated": "Dec 03, 08:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -479,7 +465,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 04:05 AM",
+   "last_updated": "Dec 03, 08:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -490,23 +476,6 @@
   }
  ],
  "areas": [
-  {
-   "label": "Norwalk (Home)",
-   "zip": "06854",
-   "stations": [
-    {
-     "name": "Shell",
-     "price": 4.39,
-     "net_price": 4.21,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 07:10 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854",
-     "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes"
-    }
-   ]
-  },
   {
    "label": "New Rochelle (Costco)",
    "zip": "10801",
@@ -521,17 +490,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801",
      "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes"
-    },
-    {
-     "name": "Mobil",
-     "price": 4.35,
-     "net_price": 4.18,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 07:10 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10801",
-     "waze_link": "https://waze.com/ul?q=Mobil+10801&navigate=yes"
     }
    ]
   },
@@ -540,23 +498,12 @@
    "zip": "07657",
    "stations": [
     {
-     "name": "Delta",
-     "price": 3.45,
-     "net_price": 3.31,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 05:55 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07657",
-     "waze_link": "https://waze.com/ul?q=Delta+07657&navigate=yes"
-    },
-    {
      "name": "QuickChek",
      "price": 3.45,
      "net_price": 3.31,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 04:02 AM",
+     "last_updated": "Dec 03, 07:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657",
      "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes"
@@ -584,7 +531,7 @@
      "net_price": 3.25,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 04:05 AM",
+     "last_updated": "Dec 03, 08:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
      "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -623,7 +570,7 @@
      "net_price": 3.39,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 04:22 AM",
+     "last_updated": "Dec 03, 07:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601",
      "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes"
@@ -657,12 +604,34 @@
    "zip": "07047",
    "stations": [
     {
+     "name": "Fuel Express",
+     "price": 3.46,
+     "net_price": 3.32,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 08:00 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+Express+07047",
+     "waze_link": "https://waze.com/ul?q=Fuel+Express+07047&navigate=yes"
+    },
+    {
      "name": "BP",
      "price": 3.53,
      "net_price": 3.39,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 06:39 PM",
+     "last_updated": "Dec 03, 05:49 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047",
+     "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.59,
+     "net_price": 3.45,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 05:50 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047",
      "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes"
@@ -673,7 +642,7 @@
      "net_price": 3.47,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 06:40 PM",
+     "last_updated": "Dec 03, 05:49 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07047",
      "waze_link": "https://waze.com/ul?q=Shell+07047&navigate=yes"
@@ -685,17 +654,6 @@
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
      "last_updated": "Dec 02, 09:42 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047",
-     "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes"
-    },
-    {
-     "name": "BP",
-     "price": 3.73,
-     "net_price": 3.58,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 10:02 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047",
      "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes"
@@ -740,7 +698,7 @@
      "net_price": 3.39,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 06:36 PM",
+     "last_updated": "Dec 03, 05:42 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+4+07306",
      "waze_link": "https://waze.com/ul?q=Fuel+4+07306&navigate=yes"
@@ -751,7 +709,7 @@
      "net_price": 3.43,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 02, 06:36 PM",
+     "last_updated": "Dec 03, 05:47 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07306",
      "waze_link": "https://waze.com/ul?q=Exxon+07306&navigate=yes"
@@ -762,7 +720,7 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 12:00 AM",
+     "last_updated": "Dec 03, 05:41 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306",
      "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes"
@@ -781,6 +739,34 @@
    ]
   },
   {
+   "label": "Jersey City (Route 440)",
+   "zip": "07305",
+   "stations": [
+    {
+     "name": "Speedway",
+     "price": 3.58,
+     "net_price": 3.44,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 05:36 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Speedway+07305",
+     "waze_link": "https://waze.com/ul?q=Speedway+07305&navigate=yes"
+    },
+    {
+     "name": "GetGo",
+     "price": 3.87,
+     "net_price": 3.72,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 05:33 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=GetGo+07305",
+     "waze_link": "https://waze.com/ul?q=GetGo+07305&navigate=yes"
+    }
+   ]
+  },
+  {
    "label": "Bayonne (Costco / ~4 mi South)",
    "zip": "07002",
    "stations": [
@@ -790,7 +776,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 04:05 AM",
+     "last_updated": "Dec 03, 08:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
      "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -801,10 +787,21 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 04:02 AM",
+     "last_updated": "Dec 03, 07:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002",
      "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.65,
+     "net_price": 3.5,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 06:11 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
+     "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
     },
     {
      "name": "Exxon",
@@ -816,6 +813,17 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07002",
      "waze_link": "https://waze.com/ul?q=Exxon+07002&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.79,
+     "net_price": 3.64,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 05:25 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
+     "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
     }
    ]
   }
