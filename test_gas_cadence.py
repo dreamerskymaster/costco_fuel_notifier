@@ -72,10 +72,20 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual(made["dir_pred"], "flat")
         _, again, _ = pp.run_daily(d0, 3.950, 7.0)           # later run same day keeps the morning call
         self.assertEqual(again["predicted"], made["predicted"])
-        graded, _, lr = pp.run_daily(d0 + timedelta(days=1), 3.990, 7.0)
-        self.assertAlmostEqual(float(graded["error_c"]), 9.0, places=1)
+        graded, _, lr = pp.run_daily(d0 + timedelta(days=1), 4.050, 7.0)
+        self.assertAlmostEqual(float(graded["error_c"]), 15.0, places=1)
         self.assertIn("Missed high", graded["note"])
         self.assertEqual(lr.graded, 1)
+
+    def test_point_is_a_three_day_median_and_direction_is_flat(self):
+        rows = [{"target": "2026-10-06", "actual": "4.10"},
+                {"target": "2026-10-07", "actual": "3.90"}]
+        point = pp._robust_point(rows, date(2026, 10, 8), 4.00)
+        self.assertAlmostEqual(point, 4.00, places=3)       # median(4.10, 3.90, 4.00)
+        _, made, _ = pp.run_daily(date(2026, 10, 8), 4.00, None)
+        self.assertEqual(made["dir_pred"], "flat")          # never claims a direction
+        self.assertIn("likely flat", pp.tomorrow_line(made))
+        self.assertLessEqual(len(pp.model_record_line(pp.learn(pp.load())).split()), 15)
 
     def test_range_is_sized_from_recent_jumps(self):
         day, price = date(2026, 9, 1), 4.30

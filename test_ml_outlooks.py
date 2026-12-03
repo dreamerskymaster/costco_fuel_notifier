@@ -6,6 +6,7 @@ Run with `python -m unittest -v test_ml_outlooks`.
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from datetime import date, timedelta
 
 import numpy as np
@@ -13,6 +14,7 @@ import numpy as np
 import fx_outlook
 import india_fuel
 import ml_core
+import price_predictor
 import us_fuel_forecast
 
 
@@ -40,6 +42,21 @@ class MlCoreTests(unittest.TestCase):
         wf = ml_core.walk_forward(X, y, start=200, step=25)
         self.assertTrue(np.isnan(wf.prob[:200]).all())
         self.assertFalse(np.isnan(wf.prob[200:]).any())
+
+    def test_conformal_band_covers_the_nominal_share(self):
+        rng = np.random.default_rng(9)
+        residuals = rng.normal(size=2000)
+        half = ml_core.conformal_quantile(residuals, 0.80)
+        self.assertGreaterEqual(np.mean(np.abs(residuals) <= half), 0.78)
+        self.assertLessEqual(np.mean(np.abs(residuals) <= half), 0.83)
+        self.assertEqual(ml_core.conformal_quantile([], 0.8), 0.0)
+
+    def test_direction_edge_needs_five_points_over_fifty_windows(self):
+        wf = ml_core.WalkForward(np.array([]), np.array([]), n=65, hit_rate=0.70,
+                                 base_hit_rate=0.66, brier=0.0, brier_base=1.0, skill=0.1)
+        self.assertFalse(ml_core.has_direction_edge(wf))          # +4 pp is not enough
+        self.assertTrue(ml_core.has_direction_edge(replace(wf, hit_rate=0.71)))  # +5 pp
+        self.assertFalse(ml_core.has_direction_edge(replace(wf, n=49, hit_rate=0.80)))
 
 
 EIA_FIXTURE = """
@@ -148,6 +165,16 @@ class FxOutlookTests(unittest.TestCase):
 
     def test_short_history_returns_none(self):
         self.assertIsNone(fx_outlook.forecast(self._walk(n=300)))
+
+    def test_no_direction_unless_the_edge_gate_passes(self):
+        o = fx_outlook.forecast(self._walk())
+        for v in o.views:
+            self.assertEqual(v.direction_ok, ml_core.has_direction_edge(v.wf))
+            line = fx_outlook.summary_line(v, o.spot, 3000)
+            self.assertIn(f"{v.low:.2f}–{v.high:.2f}", line)
+            if not v.direction_ok:
+                self.assertIn("no reliable direction", line)
+                self.assertNotIn("chance", line)
 
 
 if __name__ == "__main__":

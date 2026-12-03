@@ -15,9 +15,31 @@ BLAS raises spurious floating-point warnings from `@` (see CLAUDE.md landmines).
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
+
+# A direction/probability may only be shown when the model beats always guessing
+# the usual direction by this much, over this many non-overlapping test windows.
+# The old bar (any Brier skill above 0.02) let a 66% vs 65% result call itself a
+# real edge; at that margin the two are indistinguishable.
+MIN_DIRECTION_WINDOWS = 50
+MIN_DIRECTION_MARGIN = 0.05
+
+
+def conformal_quantile(values, level: float) -> float:
+    """Split-conformal quantile of |values|, with the finite-sample upward bump.
+
+    For a symmetric band `point ± q`, the interval covers at least `level` of
+    future absolute residuals when exchangeability holds. The `(n + 1)` term is
+    what stops a small calibration set from producing a too-narrow band.
+    """
+    a = np.sort(np.abs(np.asarray(values, dtype=float)))
+    if not len(a):
+        return 0.0
+    rank = math.ceil((len(a) + 1) * level)
+    return float(a[min(rank, len(a)) - 1])
 
 
 def _dot(X: np.ndarray, w: np.ndarray) -> np.ndarray:
@@ -101,6 +123,10 @@ class WalkForward:
     def has_edge(self) -> bool:
         return self.skill > 0.02 and self.hit_rate > self.base_hit_rate
 
+    @property
+    def direction_margin(self) -> float:
+        return self.hit_rate - self.base_hit_rate
+
     def track_record(self, p: float) -> tuple[float, int] | None:
         """How often the model was right when it last said something like `p`."""
         for lo, hi, hit, n in self.reliability:
@@ -148,6 +174,14 @@ def walk_forward(X: np.ndarray, y: np.ndarray, start: int, step: int = 4, l2: fl
         reliability=reliability,
         weights=fit_logit(scaler(X), y, l2), scaler=scaler,
     )
+
+
+def has_direction_edge(wf: WalkForward | None,
+                       min_windows: int = MIN_DIRECTION_WINDOWS,
+                       min_margin: float = MIN_DIRECTION_MARGIN) -> bool:
+    """May this model show a direction? Only with enough windows and a real margin."""
+    return (wf is not None and wf.n >= min_windows
+            and wf.direction_margin >= min_margin - 1e-9)
 
 
 def confidence_label(p: float, wf: WalkForward | None) -> str:

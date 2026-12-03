@@ -67,3 +67,39 @@ the 1-month range misses a quarter of outcomes.
 Capture for payday-sending is 51.9%. The percentile rule is kept: it is small
 but positive and avoids the drift term's "wait forever" failure. Timing remains
 secondary to provider choice.
+
+## Part B — after the changes
+
+Every change below was kept only because it improved the same walk-forward test.
+
+| Metric | Before | After | Kept? |
+| :--- | ---: | ---: | :--- |
+| Gas daily direction | 33.3% vs 41.7% flat baseline | **no direction claimed** | yes — it cannot beat "no change" |
+| Gas daily MAE | 10.27¢ vs 10.00¢ persistence | **9.29¢** (3-day median point) | yes |
+| Gas daily 80% range coverage | 62.5% | **79.2%** | yes |
+| Gas weekly direction | 77.0% vs 56.2% | 77.0% vs 56.2% | kept unchanged |
+| USD/INR 2-week direction | 66.2% vs 64.6% (+1.5 pp) | not shown (gate: +5 pp / 50 windows) | dropped |
+| USD/INR 1-month direction | 69.0% vs 72.4% (−3.4 pp, 29 windows) | not shown (gate fails twice) | dropped |
+| USD/INR 2-week range coverage | 78.2% | **82.1%** | yes |
+| USD/INR 1-month range coverage | 65.7% | **80.0%** | yes |
+| USD/INR timing rule | +₹94.6/mo percentile; −₹94.6/mo model | unchanged | kept |
+
+What changed:
+
+1. **Gas range.** Split-conformal band on recent absolute residuals, nominal 90%
+   because the live 80% band under-covered at 62.5% (fat-tailed step moves). The
+   minimum half-range rose from 2¢ to 2¢ with a 10¢ prior until 10 days are graded.
+2. **Gas daily point.** Median of the last three daily cheapest-Norwalk prices,
+   not just today. The series is a station-coverage artefact on thin days; the
+   median cut the miss to 9.29¢.
+3. **Gas daily direction.** Removed. The email says "likely flat" and carries only
+   the calibrated range.
+4. **Gas weekly.** Kept: nothing tried beat 77.0% vs 56.2%.
+5. **USD/INR direction gate.** `ml_core.has_direction_edge` requires ≥5 points over
+   ≥50 non-overlapping windows. Both horizons fail, so the brief shows only the
+   range and "no reliable direction".
+6. **USD/INR range.** Trend-centred split-conformal band (`RANGE_QUANTILE=0.85`)
+   replaces the spot-centred 10/90 quartiles.
+7. **Extra FX features tried and dropped.** 10/44-day momentum, 20-day volatility
+   and day-of-month: 2-week margin stayed at +1.5 pp and 1-month got worse
+   (−6.9 pp), so they were not added.

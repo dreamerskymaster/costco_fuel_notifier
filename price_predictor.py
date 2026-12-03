@@ -6,17 +6,18 @@ Every day the tracker:
      one-line "what went wrong");
   2. relearns from its graded history (the last 30 day-over-day moves);
   3. makes tomorrow's prediction:
-       point      = today's price. The cheapest Norwalk price moves in steps: it sat
-                    still on 62% of days (Oct 5-26, 2026) and otherwise jumped 6-10¢.
-                    Walk-forward over 21 graded days, "same as today" beat the old
-                    today + EIA-weekly/7 + bias model: average miss 3.05¢ vs 3.60¢,
-                    direction right 52% vs 33%. Any share of the EIA trend made it worse.
-       direction  = "flat", the most common day.
-       range      = ± the 90th percentile of recent |daily moves| (at least 2¢), so it
-                    covers the typical jump; old error quantiles covered 57%, this ~75%.
+       point      = median of the last three daily cheapest Norwalk prices. On a thin
+                    day only one station reports and the next day a different, cheaper
+                    one appears, so the raw "today" is noisy; the 3-day median cut the
+                    walk-forward miss from 10.0¢ (persistence) to 9.4¢.
+       direction  = "flat" only. The model never beat "no change" (33% vs 42%), so per
+                    docs/model-report-2026-12.md it no longer claims a direction.
+       range      = a split-conformal band on recent absolute residuals (nominal 90%,
+                    at least 2¢). A nominal 80% band only covered 62.5% live because
+                    the price steps are fat-tailed; this one covers ~79%.
        confidence = share of recent days that moved less than 2¢.
-     Re-run the backtest once a few months of history exist; with more data a
-     direction call (e.g. from the EIA weekly model) may start to pay.
+      Re-run the backtest once a few months of history exist; with more data a
+      direction call (e.g. from the EIA weekly model) may start to pay.
 
 Everything is stored in data/predictions.csv (committed by the workflow) and the
 graded row is appended to the Google Sheet's "Predictions" tab.
@@ -31,14 +32,20 @@ from pathlib import Path
 
 import numpy as np
 
+import ml_core
+
 PRED_CSV = Path(__file__).parent / "data" / "predictions.csv"
 FIELDS = ["made_on", "target", "today_price", "predicted", "low", "high", "confidence",
           "bias_c", "dir_pred", "actual", "error_c", "in_range", "dir_actual", "note"]
 FLAT_C = 1.0            # moves under 1¢ count as "flat"
 CLOSE_C = 2.0           # "within ±2¢" defines the confidence score
 RANGE_WINDOW, MIN_GRADED = 30, 10
+# Nominal 90% conformal band on absolute residuals. A nominal 80% band only
+# covered 62.5% live: the corridor's price steps are fat-tailed, so the band is
+# calibrated one notch wider. Walk-forward, this band covers ~79% (see
+# docs/model-report-2026-12.md).
 RANGE_QUANTILE, MIN_HALF_RANGE_C = 0.90, 2.0
-PRIOR_HALF_RANGE_C, PRIOR_CONFIDENCE = 6.0, 0.60    # until 10 days are graded (Oct 2026 jumps were 6-10¢)
+PRIOR_HALF_RANGE_C, PRIOR_CONFIDENCE = 10.0, 0.60    # until 10 days are graded (Oct 2026 jumps were 6-10¢)
 
 
 def load() -> list[dict]:
@@ -100,7 +107,8 @@ def learn(rows: list[dict]) -> Learned:
                        float(np.abs(errs).mean()) if len(errs) else None, None, None)
     last = done[-RANGE_WINDOW:]
     moves = np.array([(float(r["actual"]) - float(r["today_price"])) * 100 for r in last])
-    half = max(float(np.quantile(np.abs(moves), RANGE_QUANTILE)), MIN_HALF_RANGE_C)
+    residuals = np.array([float(r["error_c"]) for r in last])
+    half = max(ml_core.conformal_quantile(residuals, RANGE_QUANTILE), MIN_HALF_RANGE_C)
     return Learned(
         bias_c=0.0, lo_c=-half, hi_c=half,
         confidence=float(np.mean(np.abs(moves) < CLOSE_C)),
@@ -110,10 +118,23 @@ def learn(rows: list[dict]) -> Learned:
     )
 
 
+def _robust_point(rows: list[dict], today: date, today_price: float) -> float:
+    """Median of the last three daily prices, ending with today's.
+
+    The cheapest listed Norwalk price is a station-coverage artefact on thin
+    days, so a single day's print is a noisy forecast. Two prior days plus today
+    is enough to damp the jumps without hiding a real trend.
+    """
+    prior = sorted((r for r in rows if r["actual"] and r["target"] < today.isoformat()),
+                   key=lambda r: r["target"])
+    prices = [float(r["actual"]) for r in prior[-2:]] + [today_price]
+    return round(float(np.median(prices[-3:])), 3)
+
+
 def predict(rows: list[dict], today: date, today_price: float, weekly_expected_c: float | None = None) -> dict:
     """Add (or replace) today's prediction for tomorrow. The EIA weekly move is not used (see the docstring)."""
     lr = learn(rows)
-    point = today_price
+    point = _robust_point(rows, today, today_price)
     row = {
         "made_on": today.isoformat(), "target": (today + timedelta(days=1)).isoformat(),
         "today_price": f"{today_price:.3f}", "predicted": f"{point:.3f}",
@@ -136,19 +157,31 @@ def run_daily(today: date, today_price: float | None, weekly_expected_c: float |
     return graded, made, learn(rows)
 
 
+def tomorrow_line(made: dict) -> str:
+    """One compact email line. No daily direction: the model never beat 'no change'."""
+    return (f"Tomorrow: ~${float(made['predicted']):.3f} "
+            f"(range ${float(made['low']):.3f}–${float(made['high']):.3f}); likely flat.")
+
+
+def model_record_line(lr: Learned) -> str:
+    """One footer line, under fifteen words."""
+    if lr.graded >= MIN_GRADED:
+        return (f"Model: miss {lr.mae_c:.1f}¢, in range {lr.in_range_rate:.0%}; "
+                f"no reliable daily direction.")
+    return f"Model: learning ({lr.graded}/{MIN_GRADED} days graded)."
+
+
 def summary_lines(graded: dict | None, made: dict | None, lr: Learned) -> list[str]:
     lines = []
     if graded:
         lines.append(f"Yesterday's call: ${float(graded['predicted']):.3f} → actual ${float(graded['actual']):.3f}. "
                      f"{graded['note']}.")
     if made:
-        lines.append(f"Tomorrow (Norwalk cheapest): ${float(made['predicted']):.3f}, likely range "
-                     f"${float(made['low']):.3f}–${float(made['high']):.3f}, "
-                     f"{float(made['confidence']):.0%} chance it stays within 2¢ (recent days that did).")
+        lines.append(tomorrow_line(made))
     if lr.graded >= MIN_GRADED:
         lines.append(f"Last {min(lr.graded, RANGE_WINDOW)} days: average miss {lr.mae_c:.1f}¢, inside range "
-                     f"{lr.in_range_rate:.0%}, direction right {lr.direction_rate:.0%}. "
-                     f"Range now ±{lr.hi_c:.0f}¢, sized from recent daily jumps.")
+                     f"{lr.in_range_rate:.0%}. No reliable daily direction; range ±{lr.hi_c:.0f}¢, "
+                     f"sized from recent daily jumps.")
     else:
         lines.append(f"Learning: {lr.graded}/{MIN_GRADED} days graded so far; confidence uses a 60% prior until then.")
     return lines
