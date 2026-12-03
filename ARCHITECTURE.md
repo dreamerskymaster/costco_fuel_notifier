@@ -159,7 +159,7 @@ to explain lives here and in `AGENTS.md`:
   provider choice is certain money, timing is not.
 - **Ranges and direction (`fx_outlook.py`)**: the 2-week/1-month band is centred on
   today's rate, scaled by 20-day volatility and calibrated by adaptive conformal
-  inference (78–81% coverage walk-forward). A direction or probability is printed
+  inference (79% of 2-week and 78% of 1-month outcomes walk-forward). A direction or probability is printed
   only when `ml_core.has_direction_edge` passes: at least 5 points better than always
   guessing the usual direction over at least 50 non-overlapping windows. USD/INR
   fails at both horizons (59% vs 64%, 59% vs 69%); the gas weekly model passes (77%
