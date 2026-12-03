@@ -1,5 +1,6 @@
 import os
 import asyncio
+import html as html_lib
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 try:
@@ -81,8 +82,6 @@ ROUTE_NON_TOLL_SUNDAY = (
     f"&destination={urllib.parse.quote_plus(NORWALK_ORIGIN)}"
     "&travelmode=driving&avoid=tolls"
 )
-ROUTE_WAZE_DEST = f"https://waze.com/ul?q={urllib.parse.quote_plus(JERSEY_CITY_DEST)}&navigate=yes"
-ROUTE_WAZE_HOME = f"https://waze.com/ul?q={urllib.parse.quote_plus(NORWALK_ORIGIN)}&navigate=yes"
 
 # Pulling credentials from Environment Variables (GitHub Secrets)
 SENDER_EMAIL = (os.environ.get("SENDER_EMAIL") or "").strip()
@@ -343,173 +342,90 @@ def log_to_sheets(stations):
         return True
 
 
-def build_email_content(stations, mode: str, outlook=None, prediction_lines=None):
-    """
-    Builds customized plain text and responsive HTML content with NJ vs CT arbitrage tips.
+def _headline(mode: str, decision=None) -> tuple[str, str | None]:
+    """One line saying why this email exists, plus an optional route link."""
+    if mode == "FRIDAY_DEPARTURE":
+        return "Friday departure: fill up in NJ, not CT. Toll-free route:", ROUTE_NON_TOLL_FRIDAY
+    if mode == "SUNDAY_RETURN":
+        return "Sunday return: top off in NJ before crossing back. Toll-minimised route:", ROUTE_NON_TOLL_SUNDAY
+    if decision is not None and decision.reason == "low":
+        return f"New low: {decision.note}.", None
+    if decision is not None and decision.reason == "force":
+        return "Manual run: corridor prices right now.", None
+    return "Corridor prices right now.", None
+
+
+def _record_line(outlook=None, learned=None) -> str:
+    """The one footer line: each model's own record, under fifteen words."""
+    parts = []
+    if outlook is not None:
+        wf = outlook.wf
+        parts.append(f"weekly call right {wf.hit_rate:.0%} vs {wf.base_hit_rate:.0%}"
+                     if getattr(outlook, "direction_ok", True) else "weekly call has no edge")
+    if learned is not None:
+        parts.append(price_predictor.record_phrase(learned))
+    return ("Model: " + "; ".join(parts) + ".") if parts else ""
+
+
+def build_email_content(stations, mode: str, outlook=None, prediction_lines=None, decision=None, learned=None):
+    """Plain text and HTML for the digest: why, best fill, outlook, top 5 stations, model record.
+
+    Route steps, card rules and model methodology live in AGENTS.md / ARCHITECTURE.md,
+    not in the email (Ajith, Dec 2026: "reduce the amount of explanation").
     """
     ct_stations = [s for s in stations if s["state"] == "CT"]
     nj_stations = [s for s in stations if s["state"] == "NJ"]
-
     lowest_ct = min(ct_stations, key=lambda x: x["net_price"]) if ct_stations else None
     lowest_nj = min(nj_stations, key=lambda x: x["net_price"]) if nj_stations else None
-
-    price_diff = 0.0
     tank_savings = 0.0
     if lowest_ct and lowest_nj:
-        price_diff = round(lowest_ct["net_price"] - lowest_nj["net_price"], 2)
-        tank_savings = round(price_diff * TANK_CAPACITY_GAL, 2)  # Passat 18.5 gal tank
+        tank_savings = round((lowest_ct["net_price"] - lowest_nj["net_price"]) * TANK_CAPACITY_GAL, 2)
 
-    est_range_mi = int(TANK_CAPACITY_GAL * HWY_MPG)
-    round_trip_mi = int(COMMUTE_ONE_WAY_MI * 2)
-
-    # Route options based on mode
     if mode == "FRIDAY_DEPARTURE":
         subject = f"⛽ Friday Commute: Norwalk → Jersey City (100% Toll-Free Route + Save ~${tank_savings:.0f} in NJ!)"
-        banner_title = f"🚗 Friday Pre-Departure: Norwalk → 850 Westside Ave ({VEHICLE_NAME})"
-        banner_bg = "#ecfdf5"
-        banner_border = "#a7f3d0"
-        banner_text_color = "#065f46"
-        banner_body = f"""
-        • 🛣️ <strong>100% Toll-Free Route ($0.00 Tolls)</strong>: Keep NY E-ZPass in your glovebox!<br>
-          &nbsp;&nbsp;1. Take <strong>Merritt Pkwy (CT-15 S)</strong> → <strong>Hutchinson River Pkwy (NY-15 S)</strong> (Zero Tolls, completely bypasses the I-95 New Rochelle toll barrier).<br>
-          &nbsp;&nbsp;2. Cross Bronx Expy to <strong>George Washington Bridge (GWB)</strong> — <em>Westbound into New Jersey is 100% FREE!</em><br>
-          &nbsp;&nbsp;3. Exit GWB onto <strong>US-1&9 South (Tonnelle Ave)</strong> directly into Jersey City (Zero Tolls, completely bypasses the NJ Turnpike toll).<br>
-        • ⛽ <strong>State Fuel Arbitrage</strong>: Gas in NJ is <strong>${price_diff:.2f}/gal cheaper</strong> than Norwalk/CT!<br>
-        • 🔋 <strong>Passat Advantage</strong>: Your <strong>18.5-gal tank</strong> gives <strong>~{est_range_mi} miles of range</strong>. A round trip is only ~{round_trip_mi} miles, meaning you can do multiple weekend trips on one tank. <strong>Fill up 100% in NJ to save ~${tank_savings:.2f} per fill!</strong><br>
-        • 🏆 <strong>Top NJ Fill-up</strong>: <strong>Costco Bayonne (07002)</strong> (4.5 mi south of Westside Ave) or <strong>Costco Teterboro (07608)</strong> off Route 46/GWB.<br>
-        • 🛞 <strong>Tyre Check</strong>: {REC_TYRE_PSI}.
-        """
-        route_primary_btn = f'<a href="{ROUTE_NON_TOLL_FRIDAY}" style="background:#0284c7;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin-right:6px;">🛣️ Open 100% Toll-Free Route (Google Maps)</a>'
-        waze_btn = f'<a href="{ROUTE_WAZE_DEST}" style="background:#059669;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;">🧭 Waze to 850 Westside Ave</a>'
     elif mode == "SUNDAY_RETURN":
-        subject = f"⛽ Sunday Return Alert: Fill Up in NJ & Toll-Minimized Route to Norwalk!"
-        banner_title = f"🚗 Sunday Pre-Return: Jersey City → Norwalk, CT ({VEHICLE_NAME})"
-        banner_bg = "#eff6ff"
-        banner_border = "#bfdbfe"
-        banner_text_color = "#1e40af"
-        banner_body = f"""
-        • 🚨 <strong>Action Item</strong>: <strong>DO NOT cross back into NY/CT on an empty tank!</strong><br>
-        • 💰 <strong>Lock In NJ Rates</strong>: Top off your Passat's 18.5-gal tank at <strong>Costco Bayonne (07002)</strong> before leaving. You save <strong>${price_diff:.2f}/gal</strong> (~<strong>${tank_savings:.2f}</strong> on a full fill) versus Connecticut prices.<br>
-        • 🛣️ <strong>Toll-Minimized Return Route</strong>:<br>
-          &nbsp;&nbsp;1. Take <strong>US-1&9 North</strong> through Jersey City to GWB (Free, bypasses NJ Turnpike).<br>
-          &nbsp;&nbsp;2. Cross GWB Eastbound ($13.38 off-peak NY E-ZPass — <em>unavoidable Hudson River toll</em>).<br>
-          &nbsp;&nbsp;3. Cross Bronx to <strong>Hutchinson River Pkwy North → Merritt Pkwy (CT-15 N)</strong> (Zero Tolls, bypasses I-95 toll barrier) into Norwalk.<br>
-        • 🛞 <strong>Tyre Check</strong>: {REC_TYRE_PSI}.
-        """
-        route_primary_btn = f'<a href="{ROUTE_NON_TOLL_SUNDAY}" style="background:#0284c7;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin-right:6px;">🛣️ Open Toll-Minimized Route (Google Maps)</a>'
-        waze_btn = f'<a href="{ROUTE_WAZE_HOME}" style="background:#059669;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;">🧭 Waze to Norwalk Home</a>'
+        subject = "⛽ Sunday Return Alert: Fill Up in NJ & Toll-Minimized Route to Norwalk!"
     else:
         subject = f"⛽ Fuel Digest: Norwalk ↔ Jersey City Corridor ({VEHICLE_NAME})"
-        banner_title = f"📊 Corridor Fuel Arbitrage: CT vs NJ • {VEHICLE_NAME}"
-        banner_bg = "#f0f9ff"
-        banner_border = "#bae6fd"
-        banner_text_color = "#0369a1"
-        if lowest_ct and lowest_nj:
-            benchmark_html = (f"• 💰 <strong>Price Benchmark</strong>: Lowest CT Net: <strong>{lowest_ct['formatted_net_price']}</strong> "
-                              f"vs Lowest NJ Net: <strong>{lowest_nj['formatted_net_price']}</strong>.<br>\n"
-                              f"        • 💡 <strong>Savings</strong>: Filling up in NJ saves you <strong>${price_diff:.2f}/gal</strong> "
-                              f"(~<strong>${tank_savings:.2f}</strong> on an 18.5-gal Passat fill).<br>")
-        else:  # old prices are hidden, so overnight CT can have none
-            benchmark_html = ("• 💰 <strong>Price Benchmark</strong>: no current CT price to compare "
-                              f"(lowest NJ net {lowest_nj['formatted_net_price'] if lowest_nj else 'n/a'}).<br>")
-        banner_body = f"""
-        • 📍 <strong>Commute Route</strong>: Norwalk, CT ↔ 850 Westside Ave, Jersey City, NJ (~{COMMUTE_ONE_WAY_MI} miles each way).<br>
-        • 🚘 <strong>Vehicle Profile</strong>: {VEHICLE_NAME} • {TANK_CAPACITY_GAL} Gal Tank • {REC_TYRE_PSI}.<br>
-        {benchmark_html}
-        • 🛣️ <strong>Non-Toll Travel Tip</strong>: Use Merritt Pkwy (CT-15) + GWB (free westbound) + US-1&9 for a 100% toll-free Friday drive!
-        """
-        route_primary_btn = f'<a href="{ROUTE_NON_TOLL_FRIDAY}" style="background:#0284c7;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin-right:6px;">🛣️ Toll-Free Route (Maps)</a>'
-        waze_btn = f'<a href="{ROUTE_WAZE_DEST}" style="background:#059669;color:#ffffff;padding:8px 14px;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;">🧭 Waze Navigation</a>'
 
-    # Plain text summary
-    text_summary = f"{banner_title}\n\n"
-    if prediction_lines:
-        text_summary += "TOMORROW'S PRICE (self-graded daily):\n" + "".join(f"• {line}\n" for line in prediction_lines) + "\n"
-    if outlook:
-        text_summary += "ML FILL-UP OUTLOOK:\n" + "".join(f"• {line}\n" for line in us_fuel_forecast.outlook_lines(outlook)) + "\n"
-    if lowest_ct and lowest_nj:
-        text_summary += f"Lowest CT Price: {lowest_ct['formatted_net_price']} ({lowest_ct['name']})\n"
-        text_summary += f"Lowest NJ Price: {lowest_nj['formatted_net_price']} ({lowest_nj['name']})\n"
-        text_summary += f"NJ Arbitrage Savings: ${price_diff:.2f}/gal (~${tank_savings:.2f} on Passat's {TANK_CAPACITY_GAL}-gal tank)\n\n"
+    headline, route = _headline(mode, decision)
+    if lowest_nj:
+        best = (f"Best fill: {lowest_nj['name']}, {lowest_nj['area_label']}: {lowest_nj['formatted_net_price']} net "
+                f"with {lowest_nj['best_card']}")
+        best += (f"; best CT {lowest_ct['formatted_net_price']}; saves ${tank_savings:.2f} a tank."
+                 if lowest_ct else "; no current CT price.")
+    else:
+        best = "Best fill: no current NJ price."
+    outlook_lines = []
+    if outlook is not None:
+        outlook_lines.append(us_fuel_forecast.next_week_line(outlook))
+    outlook_lines += list(prediction_lines or [])
+    record = _record_line(outlook, learned)
+    top = stations[:5]
 
-    # Identify Costco vs Standalone Discounters in NJ
-    costco_nj = [s for s in nj_stations if "costco" in s["name"].lower()]
-    non_costco_nj = [s for s in nj_stations if "costco" not in s["name"].lower()]
-    lowest_costco = min(costco_nj, key=lambda x: x["net_price"]) if costco_nj else None
-    lowest_discounter = min(non_costco_nj, key=lambda x: x["net_price"]) if non_costco_nj else None
+    # ---- plain text
+    text = [headline + (f" {route}" if route else ""), best, *outlook_lines, "", "Top 5 (net of card reward):"]
+    for i, s in enumerate(top, 1):
+        text.append(f"{i}. {s['name']}, {s['area_label']}: {s['formatted_net_price']} net "
+                    f"(listed {s['formatted_price']}, {s['best_card']}) {s['maps_link']}")
+    if record:
+        text += ["", record]
+    text_summary = "\n".join(text) + "\n"
 
-    if lowest_costco and lowest_discounter:
-        text_summary += (
-            "SPOTLIGHT: COSTCO VS NJ COMMUTE DISCOUNTERS:\n"
-            f"• Costco NJ: {lowest_costco['name']} ({lowest_costco['area_label']}) - Listed {lowest_costco['formatted_price']} | Net {lowest_costco['formatted_net_price']} (Citi 4% Visa)\n"
-            f"• NJ Discounter: {lowest_discounter['name']} ({lowest_discounter['area_label']}) - Listed {lowest_discounter['formatted_price']} | Net {lowest_discounter['formatted_net_price']} (Citi 4% / Amex 3%)\n\n"
-        )
-
-    text_summary += f"VEHICLE: {VEHICLE_NAME} | Tyre: {REC_TYRE_PSI}\n"
-    text_summary += f"NON-TOLL ROUTE: {ROUTE_NON_TOLL_FRIDAY}\n\n"
-    text_summary += "TOP 20 FUEL STATIONS (Sorted by Net Discounted Price):\n"
-    for s in stations[:20]:
-        text_summary += (
-            f"• {s['name']} - {s['area_label']} [{s['state']}]: Listed {s['formatted_price']} | "
-            f"Net {s['formatted_net_price']} ({s['best_card']})\n"
-            f"  Maps: {s['maps_link']} | Waze: {s['waze_link']}\n\n"
-        )
-
-    # HTML table rows (Top 20 stations)
-    html_rows = ""
-    for idx, s in enumerate(stations[:20]):
-        bg_color = "#f8fafc" if idx % 2 == 1 else "#ffffff"
-        
-        state_badge = (
-            '<span style="background-color:#dcfce7;color:#15803d;padding:2px 5px;border-radius:3px;font-size:10px;font-weight:700;">NJ</span>'
-            if s["state"] == "NJ"
-            else (
-                '<span style="background-color:#e0f2fe;color:#0369a1;padding:2px 5px;border-radius:3px;font-size:10px;font-weight:700;">CT</span>'
-                if s["state"] == "CT"
-                else '<span style="background-color:#fef3c7;color:#b45309;padding:2px 5px;border-radius:3px;font-size:10px;font-weight:700;">NY</span>'
-            )
-        )
-        is_costco = "costco" in s["name"].lower()
-        is_popular_discounter = any(b in s["name"].lower() for b in ["wawa", "quickchek", "delta", "fuel 4", "us gas", "speedway", "lukoil", "kearny gas"])
-        
-        type_icon = " 🌟" if is_costco else (" 🏪" if is_popular_discounter else "")
-
-        html_rows += f"""
-        <tr class="gb-row" style="background-color:{bg_color};border-bottom:1px solid #e2e8f0;">
-          <td class="gb-name" style="padding:10px 8px;font-weight:600;color:#0f172a;font-size:13px;">
-            {s['name']}{type_icon}<br>
-            <span style="font-size:11px;color:#64748b;font-weight:normal;">{state_badge} {s['area_label']}</span>
-          </td>
-          <td class="gb-listed" style="padding:10px 8px;color:#94a3b8;text-decoration:line-through;font-size:12px;white-space:nowrap;">
-            {s['formatted_price']}
-          </td>
-          <td class="gb-card" style="padding:10px 8px;font-size:12px;color:#0284c7;font-weight:600;white-space:nowrap;">
-            {s['best_card']}
-          </td>
-          <td class="gb-net" style="padding:10px 8px;white-space:nowrap;">
-            <span style="color:#15803d;font-weight:700;font-size:15px;">{s['formatted_net_price']}</span>
-          </td>
-          <td class="gb-nav" style="padding:10px 8px;text-align:right;white-space:nowrap;">
-            <a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;white-space:nowrap;font-size:11px;margin-right:4px;">📍 Maps</a>
-            <a href="{s['waze_link']}" style="background-color:#059669;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;white-space:nowrap;font-size:11px;">🚗 Waze</a>
-          </td>
-        </tr>
-        """
-
-    # Spotlight HTML Card
-    spotlight_html = ""
-    if lowest_costco and lowest_discounter:
-        spotlight_html = f"""
-        <div style="padding:14px 18px;background-color:#fffbeb;border-bottom:1px solid #fde68a;font-size:12px;line-height:1.6;color:#78350f;">
-          <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:#92400e;">
-            🏆 Costco vs NJ Commute Discounters (Decide for Yourself!)
-          </div>
-          • 🌟 <strong>Costco NJ Champion</strong>: <strong>{lowest_costco['name']}</strong> ({lowest_costco['area_label']}) — Listed <strong>{lowest_costco['formatted_price']}</strong> → Net <strong>{lowest_costco['formatted_net_price']}</strong> with <strong>Citi Costco Visa (4%)</strong>. <em>Requires Visa &amp; membership.</em><br>
-          • 🏪 <strong>Top NJ Discounter (No Membership)</strong>: <strong>{lowest_discounter['name']}</strong> ({lowest_discounter['area_label']}) — Listed <strong>{lowest_discounter['formatted_price']}</strong> → Net <strong>{lowest_discounter['formatted_net_price']}</strong> with <strong>Citi 4% / Amex 3%</strong>. <em>24/7 access, no lines.</em><br>
-          • ⛽ <strong>Tonnelle Ave / Rt 46 Corridor Picks</strong>: High-volume stations like <strong>Wawa</strong> (7408 Tonnelle Ave), <strong>Delta</strong> (5100 Tonnelle Ave), and <strong>QuickChek</strong> (Rt 46 Ridgefield &amp; Bayonne) sit directly along your toll-free route!
-        </div>
-        """
-
+    # ---- HTML (the gb-* classes let site/index.html turn each row into a card on phones)
+    esc = html_lib.escape
+    route_html = (f' <a href="{route}" style="color:#0284c7;font-weight:700;">Open in Maps</a>' if route else "")
+    rows = "".join(f"""
+        <tr class="gb-row" style="border-bottom:1px solid #e2e8f0;">
+          <td class="gb-name" style="padding:8px 8px 8px 18px;font-weight:600;color:#0f172a;font-size:13px;">{esc(s['name'])}<br>
+            <span style="font-size:11px;color:#64748b;font-weight:normal;">{s['state']} · {esc(s['area_label'])}</span></td>
+          <td class="gb-listed" style="padding:8px;color:#94a3b8;text-decoration:line-through;font-size:12px;white-space:nowrap;">{s['formatted_price']}</td>
+          <td class="gb-card" style="padding:8px;font-size:12px;color:#0284c7;white-space:nowrap;">{esc(s['best_card'])}</td>
+          <td class="gb-net" style="padding:8px;white-space:nowrap;color:#15803d;font-weight:700;font-size:15px;">{s['formatted_net_price']}</td>
+          <td class="gb-nav" style="padding:8px 18px 8px 8px;text-align:right;white-space:nowrap;"><a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;font-size:11px;">Maps</a></td>
+        </tr>""" for s in top)
+    para = "margin:0 0 6px 0;"
+    outlook_html = "".join(f"<p style='{para}'>{esc(line)}</p>" for line in outlook_lines)
     html_content = f"""<!DOCTYPE html>
 <html>
   <head>
@@ -517,67 +433,18 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
   <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#334155;margin:0;padding:12px;background-color:#f8fafc;">
-    <div style="max-width:720px;margin:0 auto;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);">
-
-      <!-- Header -->
-      <div style="background:linear-gradient(135deg, #0284c7, #1e3a8a);padding:20px;color:#ffffff;">
-        <span style="background:rgba(255,255,255,0.2);color:#ffffff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
-          Norwalk ↔ Jersey City Fuel Tracker
-        </span>
-        <h2 style="margin:8px 0 4px 0;font-size:20px;font-weight:800;">
-          ⛽ Fuel Digest &amp; Weekend Arbitrage
-        </h2>
-        <p style="margin:0;font-size:12px;opacity:0.9;">
-          CT (Norwalk/Stamford) → NY (New Rochelle) → NJ (GWB/Rt 46 → Tonnelle Ave → Jersey City → Bayonne)
-        </p>
+    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;">
+      <div style="background:#0369a1;padding:12px 18px;color:#ffffff;font-size:15px;font-weight:800;">⛽ Fuel Digest · Norwalk ↔ Jersey City</div>
+      <div style="padding:14px 18px;font-size:13px;line-height:1.5;">
+        <p style="{para}font-weight:700;color:#0f172a;">{esc(headline)}{route_html}</p>
+        <p style="{para}">{esc(best)}</p>
+        {outlook_html}
       </div>
-
-      <!-- ML Fill-Up Outlook -->
-      {us_fuel_forecast.outlook_html(outlook) if outlook else ""}
-      {_prediction_html(prediction_lines) if prediction_lines else ""}
-
-      <!-- Strategy Callout Banner -->
-      <div style="padding:14px 18px;background-color:{banner_bg};border-bottom:1px solid {banner_border};color:{banner_text_color};font-size:12px;line-height:1.6;">
-        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">
-          {banner_title}
-        </div>
-        {banner_body}
-        <div style="margin-top:10px;">
-          {route_primary_btn}
-          {waze_btn}
-        </div>
-      </div>
-
-      <!-- Costco vs NJ Discounters Spotlight -->
-      {spotlight_html}
-
-      <!-- Card Savings Banner -->
-      <div style="padding:10px 18px;background-color:#f1f5f9;border-bottom:1px solid #e2e8f0;font-size:11px;color:#475569;">
-        💳 <strong>Card Optimization Applied</strong>: Net prices include <strong>4% Citi Costco Anywhere Visa</strong> (at Costco &amp; standalone pumps) or <strong>3% Amex Blue Cash Preferred</strong>. Supermarket gas earns 1%.
-      </div>
-
-      <!-- Table Container (Top 20 Ranked Pumps) -->
-      <div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
-        <table class="gb-table" style="width:100%;border-collapse:collapse;text-align:left;min-width:540px;">
-          <thead>
-            <tr style="background-color:#f8fafc;border-bottom:2px solid #e2e8f0;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">
-              <th style="padding:10px 8px;">Station &amp; Area</th>
-              <th style="padding:10px 8px;">Listed</th>
-              <th style="padding:10px 8px;">Best Card</th>
-              <th style="padding:10px 8px;">Net Price</th>
-              <th style="padding:10px 8px;text-align:right;">Navigate</th>
-            </tr>
-          </thead>
-          <tbody>
-            {html_rows}
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Footer -->
-      <div style="padding:12px 18px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;text-align:center;">
-        Costco &amp; Fuel Notifier • Commute Edition for {RECEIVER_EMAIL} • 🌟 Costco &nbsp; 🏪 24/7 Top Discounter
-      </div>
+      <table class="gb-table" style="width:100%;border-collapse:collapse;text-align:left;">
+        <tbody>{rows}
+        </tbody>
+      </table>
+      <div style="padding:10px 18px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;">{esc(record)}</div>
     </div>
   </body>
 </html>"""
@@ -645,15 +512,6 @@ def _open_spreadsheet(gc):
     if SHEET_ID:
         return gc.open_by_key(SHEET_ID)
     return gc.open(SHEET_NAME)
-
-
-def _prediction_html(lines) -> str:
-    body = "".join(f"<div style='margin-top:3px;'>• {line}</div>" for line in lines)
-    return f"""
-      <div style="padding:12px 18px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:12px;line-height:1.6;color:#334155;">
-        <div style="font-weight:800;font-size:13px;color:#0f172a;">🎯 Tomorrow's Norwalk price (graded every day)</div>
-        {body}
-      </div>"""
 
 
 def log_prediction(row: dict) -> None:
@@ -778,7 +636,8 @@ async def main():
         log_prediction(graded)
     prediction_lines = price_predictor.summary_lines(graded, made, learned)
 
-    subject, text_summary, html_content = build_email_content(stations, mode, outlook, prediction_lines)
+    subject, text_summary, html_content = build_email_content(stations, mode, outlook, prediction_lines,
+                                                              decision=decision, learned=learned)
     try:  # the phone dashboard is an extra too; it shows this same email, address scrubbed
         gas_dashboard.write(stations, fetched_at, us_fuel_forecast.load_station_history(), zip_order=ZIP_CODES,
                             outlook_lines=us_fuel_forecast.outlook_lines(outlook) if outlook else [],
@@ -791,7 +650,6 @@ async def main():
     if decision.send:
         if decision.reason == "low":
             subject = f"📉 Norwalk low: ${home_price:.3f}/gal — " + subject.lstrip("⛽ ")
-            text_summary = f"WHY THIS EMAIL: {decision.note}.\n\n" + text_summary
 
         print("Sending fuel price digest email...")
         sent = send_email_smtp(subject, text_summary, html_content)

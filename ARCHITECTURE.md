@@ -44,8 +44,8 @@ The **Costco & Fuel Price Notifier** is an automated dual-pipeline system design
   - Fetches GasBuddy CSRF token (`window.gbcsrf`) from `https://www.gasbuddy.com/home` using browser User-Agent headers.
   - Executes GraphQL queries (`LocationBySearchTerm`) against `https://www.gasbuddy.com/graphql`.
   - Filters stale prices (> 12 hours) with warning flags (`⚠️ Stale >12h`).
-  - Generates 1-tap Google Maps search links and Waze navigation links for every station.
-  - Automatically activates **Friday Pre-Departure (Norwalk → Jersey City)** and **Sunday Pre-Return (Jersey City → Norwalk)** arbitrage briefings, advising when to hold off on filling in CT to capture NJ's ~$0.40–$0.60/gal cheaper prices.
+  - Builds a Google Maps search link (and a Waze link, kept in the snapshot/dashboard data) for every station; the email shows one Maps link per station.
+  - Automatically activates **Friday Pre-Departure (Norwalk → Jersey City)** and **Sunday Pre-Return (Jersey City → Norwalk)** alerts, whose headline carries the one toll-free / toll-minimised route link.
 
 - **Google Sheets Trend Logger**:
   - Authenticates via GCP Service Account key (`GCP_SERVICE_ACCOUNT` secret or `service_account.json`).
@@ -130,6 +130,49 @@ History has three independent paths (Frankfurter → Yahoo → on-disk cache) an
 ### 3.4 Alerting
 
 Fires on: level above `ALERT_PERCENTILE` (default 85th), a new 52-week high, the deadline arriving, or a provider's promotional spread visibly expiring. `ALERT_COOLDOWN_DAYS` (default 3) stops a sustained good level from mailing every three hours; the deadline overrides the cooldown.
+
+---
+
+### 3.5 Why the emails say so little (Dec 2026)
+
+Ajith asked to "reduce the amount of explanation in the emails", so the US gas
+digest and the USD→INR brief now carry only decisions and numbers. What they used
+to explain lives here and in `AGENTS.md`:
+
+- **Gas digest** = headline (why this email), best NJ fill (net price, card, best
+  CT price, saving per 18.5-gal tank), next week's EIA call in ¢/gal, "Tomorrow
+  (Norwalk): ~$x (80% range)", the five cheapest stations with one Maps link each,
+  and one footer line with each model's record. Route steps, tyre pressure, vehicle
+  range and card rules are in `AGENTS.md`; the weekly model is described at the top
+  of `us_fuel_forecast.py`, the daily one in `price_predictor.py`.
+- **Daily price call**: "tomorrow = today" with no direction. Nothing tested beats it
+  (a 3-day median missed by 10.15¢ vs 10.00¢ over 48 graded days; the old model's
+  direction calls were right 33% vs 42% for always "flat"). The 80% range is a
+  split-conformal band at nominal 90% on the last 30 residuals, because the
+  cheapest-listed price jumps 20–70¢ on days the cheap stations' posts are hidden as
+  old; it covered 79% walk-forward.
+- **USD→INR brief** = best provider and what it lands on $3,000 (best of N, worst),
+  the switch gain if `CURRENT_PROVIDER` is not the best, HOLD/SEND with the level
+  the rule waits for (the 85th percentile of the last 12 months), deadline and
+  business days left, policy dates inside the window, the calibrated 2-week range,
+  the top five providers, and one footer line. The order is the 3.1 finding:
+  provider choice is certain money, timing is not.
+- **Ranges and direction (`fx_outlook.py`)**: the 2-week/1-month band is centred on
+  today's rate, scaled by 20-day volatility and calibrated by adaptive conformal
+  inference (79% of 2-week and 78% of 1-month outcomes walk-forward). A direction or probability is printed
+  only when `ml_core.has_direction_edge` passes: at least 5 points better than always
+  guessing the usual direction over at least 50 non-overlapping windows. USD/INR
+  fails at both horizons (59% vs 64%, 59% vs 69%); the gas weekly model passes (77%
+  vs 56% over 986 weeks). Full numbers: `docs/model-report-2026-12.md`.
+- **Dropped from the FX email**: model internals (trend, AR(1) φ, half-life — see
+  3.2), the 52-week bar and percentile table, the DXY/Brent/Nifty card (a stronger
+  dollar and dearer crude push USD/INR up; context only, not a model input), the
+  uncalibrated AR(1) "80% of paths" band, and the "All-in" definition (total cost
+  vs a zero-fee mid-market transfer; quotes are Wise's comparison feed, so confirm
+  in the app before sending).
+
+Previews of both emails, before and after, are in `docs/previews/`
+(`scripts/preview_emails.py` regenerates them without sending anything).
 
 ---
 

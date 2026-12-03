@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html as html_lib
 import json
 import smtplib
 import ssl
@@ -38,7 +39,7 @@ import fx_outlook
 import fx_providers as provider_module
 from fx_backtest import BacktestResult, run_backtest
 from fx_config import DATA_DIR, HISTORY_CSV, STATE_JSON, Config, load_events
-from fx_signals import Decision, Stats, TrendModel, compute_stats, decide, fit_trend_model
+from fx_signals import TRADING_DAYS, Decision, Stats, compute_stats, decide, fit_trend_model
 
 HISTORY_FIELDS = [
     "date",
@@ -239,308 +240,152 @@ def _card(title: str, body: str, colour: str = ACCENT) -> str:
     </td></tr>"""
 
 
-def _range_bar(stats: Stats) -> str:
-    span = stats.high_52w - stats.low_52w
-    position = 0.0 if span <= 0 else max(0.0, min(1.0, (stats.spot - stats.low_52w) / span))
-    filled = int(round(position * 100))
-    return f"""
-    <table width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 4px 0;">
-      <tr>
-        <td style="background:{GOOD};height:10px;width:{filled}%;border-radius:5px 0 0 5px;"></td>
-        <td style="background:#e5e7eb;height:10px;width:{100 - filled}%;border-radius:0 5px 5px 0;"></td>
-      </tr>
-    </table>
-    <table width="100%" cellpadding="0" cellspacing="0">
-      <tr style="font:400 11px/1.3 -apple-system,sans-serif;color:{MUTED};">
-        <td align="left">52w low {stats.low_52w:.2f}</td>
-        <td align="right">52w high {stats.high_52w:.2f}</td>
-      </tr>
-    </table>"""
+def send_target(closes: list[float], percentile: float, window: int = TRADING_DAYS) -> float | None:
+    """The rate the timing rule waits for: today's rate must be above this to beat
+    `percentile`% of the last `window` closes (same count as compute_stats)."""
+    prior = np.sort(np.asarray(closes[-window:-1], dtype=float))
+    needed = int(np.ceil(percentile / 100.0 * min(window, len(closes))))
+    if needed <= 0 or needed > len(prior):
+        return None
+    return float(prior[needed - 1])
 
 
-def _provider_table(report: provider_module.ProviderReport, config: Config) -> str:
-    if not report.views:
-        return f"<span style='color:{WARN};'>Provider comparison feed unavailable this run.</span>"
-    rows = []
-    for index, view in enumerate(report.views):
-        quote = view.quote
-        highlight = "background:#f0fdf4;" if index == 0 else ""
-        flag = " 🏆" if index == 0 else ""
-        if view.promo_expired:
-            flag += " ⚠️"
-        name = f"{view.display_name}{flag}"
-        if view.display_name.lower().startswith(config.current_provider.lower()[:5]):
-            name += " <span style='color:" + MUTED + ";'>(yours)</span>"
-        delta = "—" if index == 0 else f"-{inr(abs(view.inr_vs_best))}"
-        rows.append(
-            f"""<tr style="{highlight}">
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;">{name}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;" align="right">{quote.rate:.3f}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;" align="right">${quote.fee:,.2f}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;" align="right">{view.total_cost_pct:.2f}%</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;font-weight:600;" align="right">₹{inr(quote.received_inr)}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;color:{BAD};" align="right">{delta}</td>
-            </tr>"""
-        )
-    return f"""
-    <table width="100%" cellpadding="0" cellspacing="0" style="font:400 12px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;">
-      <tr style="background:#f9fafb;font-weight:600;color:{MUTED};">
-        <td style="padding:6px 8px;">Provider</td>
-        <td style="padding:6px 8px;" align="right">Rate</td>
-        <td style="padding:6px 8px;" align="right">Fee</td>
-        <td style="padding:6px 8px;" align="right">All-in</td>
-        <td style="padding:6px 8px;" align="right">You get</td>
-        <td style="padding:6px 8px;" align="right">vs best</td>
-      </tr>
-      {''.join(rows)}
-    </table>
-    <p style="margin:10px 0 0 0;font:400 11px/1.5 -apple-system,sans-serif;color:{MUTED};">
-      "All-in" is the total cost versus a zero-fee mid-market transfer, so spread and fee are
-      compared on one number. Quotes come from Wise's public comparison feed and are collected
-      on their cadence, not live to the second &mdash; confirm in-app before sending.
-    </p>"""
+def _short_date(raw: str) -> str:
+    return datetime.strptime(raw, "%Y-%m-%d").strftime("%b %d")
 
 
-def build_html(
+def _rupees(value: float) -> str:
+    return f"{'+' if value >= 0 else '-'}₹{inr(abs(value))}"
+
+
+def brief_lines(
     spot: fx_data.SpotQuote,
     stats: Stats,
-    model: TrendModel,
     decision: Decision,
     report: provider_module.ProviderReport,
     backtest: BacktestResult,
-    context: dict,
     events: list[dict],
     config: Config,
     alerts: list[str],
     fx_view: "fx_outlook.FxOutlook | None" = None,
-) -> str:
-    verdict_colour = {"SEND_NOW": GOOD, "HOLD": WARN, "FORCED_SEND": BAD}[decision.verdict]
-    verdict_text = {
-        "SEND_NOW": "Send now",
-        "HOLD": "Hold for a better level",
-        "FORCED_SEND": "Send today — window closing",
-    }[decision.verdict]
+    target: float | None = None,
+    payday: date | None = None,
+    today: date | None = None,
+) -> dict:
+    """Everything the brief says, as short lines. build_text and build_html render the same dict.
 
-    best = report.best
-    mine = report.find(config.current_provider)
-    cards: list[str] = []
+    The reasoning behind each line (why provider choice leads, how the timing rule
+    and the range were tested) is in ARCHITECTURE.md, not in the email.
+    """
+    today = today or local_today()
+    out: dict = {"head": f"USD/INR {stats.spot:.2f} mid-market · ${config.send_amount:,.0f} ≈ "
+                         f"₹{inr(config.send_amount * stats.spot)}"}
+    out["why"] = f"Why now: {' '.join(alerts)}" if alerts else ""
 
-    if alerts:
-        cards.append(
-            _card(
-                "⚡ WHY YOU ARE GETTING THIS NOW",
-                "".join(f"<div style='margin:0 0 6px 0;'>• {reason}</div>" for reason in alerts),
-                BAD,
-            )
-        )
-
-    # --- 1. the certain saving, which is the whole point ---
+    best, mine = report.best, report.find(config.current_provider)
     if best:
-        switch_note = ""
-        if mine and mine is not best:
-            gap = best.quote.received_inr - mine.quote.received_inr
-            if gap > 0:
-                switch_note = (
-                    f"<div style='margin-top:10px;padding:10px;background:#f0fdf4;border-radius:6px;'>"
-                    f"Switching from <b>{mine.display_name}</b> to <b>{best.display_name}</b> adds "
-                    f"<b style='color:{GOOD};'>₹{inr(gap)}</b> on this transfer "
-                    f"(₹{inr(gap * 12)} a year at ${config.send_amount:,.0f}/month). "
-                    f"This is a certain gain, unlike waiting for a better rate.</div>"
-                )
-        elif mine is best:
-            switch_note = (
-                f"<div style='margin-top:10px;padding:10px;background:#f0fdf4;border-radius:6px;'>"
-                f"<b>{mine.display_name}</b> is already the best of the {len(report.views)} providers "
-                f"quoted. Nothing to change.</div>"
-            )
-        cards.append(
-            _card(
-                "① BEST WAY TO SEND — decided, not predicted",
-                f"""<div style="font:700 26px/1.2 -apple-system,sans-serif;color:{INK};">
-                      {best.display_name} → ₹{inr(best.quote.received_inr)}
-                    </div>
-                    <div style="color:{MUTED};margin-top:4px;">
-                      on ${config.send_amount:,.0f} &nbsp;·&nbsp; rate {best.quote.rate:.3f} &nbsp;·&nbsp;
-                      fee ${best.quote.fee:,.2f} &nbsp;·&nbsp; all-in cost {best.total_cost_pct:.2f}%
-                    </div>
-                    <div style="color:{MUTED};margin-top:6px;">
-                      Worst provider quoted would deliver ₹{inr(report.worst.quote.received_inr)} —
-                      a spread of <b>₹{inr(report.spread_inr)}</b> on the same dollars.
-                    </div>
-                    {switch_note}""",
-                GOOD,
-            )
-        )
+        yours = " (yours)" if mine is best else ""
+        out["send"] = (f"Send with: {best.display_name}{yours} → ₹{inr(best.quote.received_inr)} on "
+                       f"${config.send_amount:,.0f} (best of {len(report.views)}; worst ₹{inr(report.worst.quote.received_inr)})")
+        gap = best.quote.received_inr - mine.quote.received_inr if mine and mine is not best else 0.0
+        out["switch"] = (f"Switching from {mine.display_name} adds ₹{inr(gap)} (₹{inr(gap * 12)} a year)."
+                         if gap > 0 else "")
+    else:
+        out["send"] = "Send with: provider feed unavailable this run; compare in your app."
+        out["switch"] = ""
 
-    # --- 2. the timing call, with its measured track record attached ---
-    events_in_window = [
-        event
-        for event in events
-        if decision.deadline >= event.get("date", "") >= local_today().isoformat()
+    window = f"deadline {_short_date(decision.deadline)}, {decision.days_left} business days left"
+    if payday and today < payday:
+        window = f"window opens {payday:%b %d}, " + window
+    if decision.verdict == "HOLD":
+        bar = f" for above {target:.2f}" if target else ""
+        out["timing"] = f"Timing: HOLD{bar} ({config.alert_percentile:.0f}th percentile of 12 months); {window}."
+    elif decision.verdict == "FORCED_SEND":
+        out["timing"] = f"Timing: SEND TODAY, the window closes ({_short_date(decision.deadline)})."
+    else:
+        level = stats.percentile.get(TRADING_DAYS)
+        why = f"beats {level:.0f}% of 12 months" if level is not None and level >= config.alert_percentile \
+            else "waiting is not worth the risk"
+        out["timing"] = f"Timing: SEND now ({why}); {window}."
+
+    upcoming = sorted((e for e in events if today.isoformat() <= e.get("date", "") <= decision.deadline),
+                      key=lambda e: e["date"])
+    out["events"] = ("Next events: " + " · ".join(f"{_short_date(e['date'])} {e['label']}" for e in upcoming)
+                     if upcoming else "Next events: none before the deadline.")
+
+    two_weeks = fx_view.views[0] if fx_view and fx_view.views else None
+    out["outlook"] = (fx_outlook.summary_line(two_weeks, fx_view.spot, config.send_amount)
+                      if two_weeks else "Outlook: unavailable this run.")
+
+    out["providers"] = [
+        (view.display_name + (" (yours)" if mine is view else "") + (" ⚠️ worse than usual" if view.promo_expired else ""),
+         view.quote.received_inr, view.inr_vs_best)
+        for view in report.views[:5]
     ]
-    event_note = ""
-    if events_in_window:
-        listed = "; ".join(f"{e['date']} {e['label']}" for e in events_in_window)
-        event_note = (
-            f"<div style='margin-top:8px;color:{WARN};'>Inside this window: {listed}. "
-            f"Policy days are the most likely source of a sharp move either way.</div>"
-        )
-    cards.append(
-        _card(
-            "② TIMING — take a strong level, do not forecast",
-            f"""<div style="font:700 22px/1.2 -apple-system,sans-serif;color:{verdict_colour};">
-                  {verdict_text}
-                </div>
-                <div style="margin-top:8px;">
-                  Spot <b>{stats.spot:.3f}</b> versus a risk-adjusted value of waiting of
-                  <b>{decision.reservation_rate:.3f}</b> ({signed_pct(decision.edge_pct)}).
-                </div>
-                <div style="color:{MUTED};margin-top:6px;">
-                  {decision.days_left} business day(s) of flexibility left, deadline
-                  <b>{decision.deadline}</b>. Model median at deadline
-                  {decision.expected_rate_at_deadline:.2f}, with 80% of paths between
-                  {decision.forecast_low:.2f} and {decision.forecast_high:.2f}
-                  (±₹{inr(config.send_amount * (decision.forecast_high - decision.forecast_low) / 2)}
-                  on ${config.send_amount:,.0f}).
-                </div>
-                {event_note}
-                <div style="margin-top:10px;padding:10px;background:#fffbeb;border-radius:6px;font-size:13px;">
-                  <b>Track record of the rule in use:</b> {' '.join(backtest.summary_lines()[:3])}
-                  Perfect hindsight timing was worth only
-                  ₹{inr(sum(config.send_amount * (m.best_rate - m.naive_rate) for m in backtest.months) / max(backtest.n, 1))}
-                  a month, so treat this as a nudge, never a forecast.
-                </div>""",
-            verdict_colour,
-        )
-    )
+    out["caption"] = (f"Top {len(out['providers'])} of {len(report.views)} (Wise comparison feed; confirm in app):"
+                      if report.views else "")
 
-    # --- 2b. direction outlook, with its own record ---
-    if fx_view:
-        cards.append(_card("🔮 WILL USD/INR RISE OR FALL? (ML outlook)",
-                           fx_outlook.outlook_html(fx_view, config.send_amount, "usd_to_inr", MUTED), ACCENT))
+    record = f"Model: timing rule {_rupees(backtest.inr_gain_per_month)}/month vs payday over {backtest.n} months"
+    if two_weeks and two_weeks.coverage is not None:
+        record += f"; 2-week range held {two_weeks.coverage:.0%}"
+    out["footer"] = record + "."
+    return out
 
-    # --- 3. provider detail ---
-    cards.append(_card("③ ALL PROVIDERS", _provider_table(report, config), ACCENT))
 
-    # --- 4. where the level sits ---
-    percentile_rows = "".join(
-        f"<tr><td style='padding:2px 0;color:{MUTED};'>Better than last {window}d</td>"
-        f"<td align='right'><b>{value:.0f}%</b></td></tr>"
-        for window, value in sorted(stats.percentile.items())
-    )
-    ma_rows = "".join(
-        f"<tr><td style='padding:2px 0;color:{MUTED};'>vs {window}-day average</td>"
-        f"<td align='right'><b>{signed_pct(stats.vs_ma_pct(window))}</b></td></tr>"
-        for window in sorted(stats.ma)
-    )
-    cards.append(
-        _card(
-            "④ WHERE THIS LEVEL SITS",
-            f"""{_range_bar(stats)}
-                <table width="100%" style="font:400 13px/1.5 -apple-system,sans-serif;margin-top:10px;">
-                  {percentile_rows}{ma_rows}
-                  <tr><td style="padding:2px 0;color:{MUTED};">30-day / 90-day change</td>
-                      <td align="right"><b>{signed_pct(stats.change.get(30))} / {signed_pct(stats.change.get(90))}</b></td></tr>
-                  <tr><td style="padding:2px 0;color:{MUTED};">Realised volatility (60d, annualised)</td>
-                      <td align="right"><b>{stats.realized_vol_pct:.1f}%</b></td></tr>
-                </table>""",
-            ACCENT,
-        )
-    )
+def subject_line(stats: Stats, decision: Decision, report: provider_module.ProviderReport, alerts: list[str]) -> str:
+    verdict_tag = {"SEND_NOW": "SEND", "HOLD": "HOLD", "FORCED_SEND": "SEND TODAY"}[decision.verdict]
+    prefix = "⚡ " if alerts else ""
+    best_name = report.best.display_name if report.best else "rate only"
+    return f"{prefix}USD→INR ₹{stats.spot:.2f} · {verdict_tag} · {best_name}"
 
-    # --- 5. what is pushing the pair ---
-    if context:
-        marker_rows = "".join(
-            f"<tr><td style='padding:2px 0;color:{MUTED};'>{marker['label']}</td>"
-            f"<td align='right'><b>{marker['last']:,.2f}</b></td>"
-            f"<td align='right' style='color:{MUTED};'>1m {signed_pct(marker.get('change_1m'), 1)}</td>"
-            f"<td align='right' style='color:{MUTED};'>3m {signed_pct(marker.get('change_3m'), 1)}</td></tr>"
-            for marker in context.values()
-        )
-        cards.append(
-            _card(
-                "⑤ WHAT IS DRIVING THE PAIR",
-                f"""<table width="100%" style="font:400 13px/1.5 -apple-system,sans-serif;">{marker_rows}</table>
-                    <p style="margin:8px 0 0 0;font:400 11px/1.5 -apple-system,sans-serif;color:{MUTED};">
-                      A stronger dollar and costlier crude both tend to push USD/INR up: India imports
-                      roughly 85% of its oil and pays in dollars. Equity outflows work the same way.
-                      Context for the level, not inputs to the model above.
-                    </p>""",
-                ACCENT,
-            )
-        )
 
-    # --- 6. model internals, so the advice is auditable ---
-    half_life = (
-        f"{model.half_life_days:.0f} days" if model.half_life_days and model.stationary else "not measurable"
-    )
-    cards.append(
-        _card(
-            "⑥ MODEL INTERNALS",
-            f"""<table width="100%" style="font:400 13px/1.5 -apple-system,sans-serif;">
-                  <tr><td style="color:{MUTED};">Trend used (shrunk from fitted)</td>
-                      <td align="right"><b>{model.annual_drift_pct:+.1f}%/yr</b>
-                      <span style="color:{MUTED};">(fitted {model.annual_drift_pct_unshrunk:+.1f}%)</span></td></tr>
-                  <tr><td style="color:{MUTED};">Mean-reversion half-life</td><td align="right"><b>{half_life}</b></td></tr>
-                  <tr><td style="color:{MUTED};">AR(1) persistence φ</td><td align="right"><b>{model.phi:.3f}</b></td></tr>
-                  <tr><td style="color:{MUTED};">Stretch vs own trend</td><td align="right"><b>{model.stretch_pct:+.2f}%</b></td></tr>
-                  <tr><td style="color:{MUTED};">Innovation vol / trend fit R²</td>
-                      <td align="right"><b>{model.annual_vol_pct:.1f}%/yr · {model.r_squared:.2f}</b></td></tr>
-                  <tr><td style="color:{MUTED};">Observations fitted</td><td align="right"><b>{model.n_obs}</b></td></tr>
-                </table>
-                <p style="margin:8px 0 0 0;font:400 11px/1.5 -apple-system,sans-serif;color:{MUTED};">
-                  Trend plus AR(1) reversion in log space, solved as an optimal-stopping problem by
-                  backward induction over the remaining window under CRRA risk aversion
-                  (γ={config.risk_aversion:g}). The fitted trend is deliberately halved: extrapolating
-                  years of depreciation at full strength is how you talk yourself into waiting forever.
-                  {'Reversion was not measurable in this sample, so the level signal is weak.' if not model.stationary else ''}
-                </p>""",
-            MUTED,
-        )
-    )
+def build_text(parts: dict) -> str:
+    # The subject already carries the rate, so the text part starts with the decision.
+    lines = [parts["why"], parts["send"], parts["switch"], parts["timing"],
+             parts["events"], parts["outlook"], parts["caption"]]
+    lines += [f"{i}. {name}: ₹{inr(got)}" + ("" if i == 1 else f" ({_rupees(-abs(vs))})")
+              for i, (name, got, vs) in enumerate(parts["providers"], 1)]
+    lines.append(parts["footer"])
+    return "\n".join(line for line in lines if line) + "\n"
 
-    footer_events = "".join(
-        f"<div>• {event['date']} — <b>{event['label']}</b> "
-        f"<span style='color:{MUTED};'>{event.get('detail','')}</span></div>"
-        for event in events[:5]
-    )
 
+def build_html(parts: dict, decision: Decision) -> str:
+    esc = html_lib.escape
+    colour = {"SEND_NOW": GOOD, "HOLD": WARN, "FORCED_SEND": BAD}[decision.verdict]
+    p = "margin:0 0 8px 0;"
+    body = []
+    if parts["why"]:
+        body.append(f"<p style='{p}color:{BAD};font-weight:600;'>{esc(parts['why'])}</p>")
+    body.append(f"<p style='{p}font-weight:700;font-size:16px;'>{esc(parts['send'])}</p>")
+    if parts["switch"]:
+        body.append(f"<p style='{p}color:{GOOD};font-weight:600;'>{esc(parts['switch'])}</p>")
+    body.append(f"<p style='{p}color:{colour};font-weight:700;'>{esc(parts['timing'])}</p>")
+    body.append(f"<p style='{p}'>{esc(parts['events'])}</p>")
+    body.append(f"<p style='{p}'>{esc(parts['outlook'])}</p>")
+    best_row = ' style="background:#f0fdf4;"'
+    rows = "".join(
+        f"<tr{best_row if i == 0 else ''}>"
+        f"<td style='padding:4px 6px;border-bottom:1px solid #f3f4f6;'>{esc(name)}</td>"
+        f"<td style='padding:4px 6px;border-bottom:1px solid #f3f4f6;font-weight:600;' align='right'>₹{inr(got)}</td>"
+        f"<td style='padding:4px 6px;border-bottom:1px solid #f3f4f6;color:{BAD};' align='right'>"
+        f"{'best' if i == 0 else esc(_rupees(-abs(vs)))}</td></tr>"
+        for i, (name, got, vs) in enumerate(parts["providers"]))
+    table = (f"<div style='font-size:12px;color:{MUTED};margin:4px 0;'>{esc(parts['caption'])}</div>"
+             f"<table width='100%' cellpadding='0' cellspacing='0' style='font:400 13px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;'>{rows}</table>"
+             if rows else "")
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>USD → INR remittance brief</title></head>
 <body style="margin:0;padding:0;background:#f3f4f6;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:18px 0;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:16px 0;">
 <tr><td align="center">
-<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-  <tr><td style="padding:0 0 16px 0;">
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:{ACCENT};border-radius:10px;">
-      <tr><td style="padding:18px;text-align:center;color:#ffffff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;">
-        <div style="font:600 13px/1.4 -apple-system,sans-serif;opacity:.85;letter-spacing:.5px;">USD → INR REMITTANCE BRIEF</div>
-        <div style="font:700 40px/1.1 -apple-system,sans-serif;margin:8px 0 2px 0;">₹{stats.spot:.3f}</div>
-        <div style="font:400 13px/1.4 -apple-system,sans-serif;opacity:.9;">
-          {('day ' + signed_pct(spot.day_change_pct)) if spot.day_change_pct is not None else 'mid-market'}
-          &nbsp;·&nbsp; ${config.send_amount:,.0f} ≈ ₹{inr(config.send_amount * stats.spot)} at mid-market
-        </div>
-        <div style="font:400 11px/1.4 -apple-system,sans-serif;opacity:.75;margin-top:6px;">
-          {spot.source} &nbsp;·&nbsp; {spot.as_of.strftime('%Y-%m-%d %H:%M UTC')}
-        </div>
-      </td></tr>
-    </table>
+<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;">
+  <tr><td style="background:{ACCENT};color:#ffffff;padding:12px 16px;border-radius:10px 10px 0 0;font:600 14px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;">{esc(parts['head'])}</td></tr>
+  <tr><td style="padding:14px 16px;font:400 14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:{INK};">
+    {''.join(body)}
+    {table}
   </td></tr>
-  {''.join(cards)}
-  <tr><td style="padding:0 0 18px 0;">
-    <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:10px;">
-      <tr><td style="padding:14px;background:#ffffff;font:400 12px/1.6 -apple-system,sans-serif;color:{MUTED};">
-        <b style="color:{INK};">Policy dates to keep in view</b>
-        {footer_events or '<div>No dates loaded.</div>'}
-        <div style="margin-top:10px;">
-          Data: Yahoo Finance (USDINR=X), open.er-api.com, Wise public comparison API.
-          Rates are informational, not a recommendation to trade. Verify the rate in your
-          provider's app before sending.
-        </div>
-      </td></tr>
-    </table>
-  </td></tr>
+  <tr><td style="padding:10px 16px;border-top:1px solid #e5e7eb;font:400 11px/1.4 -apple-system,sans-serif;color:{MUTED};">{esc(parts['footer'])}</td></tr>
 </table>
 </td></tr></table>
 </body></html>"""
@@ -550,7 +395,7 @@ def build_html(
 # delivery
 # --------------------------------------------------------------------------
 
-def send_email(config: Config, subject: str, html: str) -> None:
+def send_email(config: Config, subject: str, html: str, text: str | None = None) -> None:
     """Send the digest via SMTP, threading same-day messages into one conversation.
 
     The first email of each calendar day becomes the thread anchor (its
@@ -571,6 +416,8 @@ def send_email(config: Config, subject: str, html: str) -> None:
     message["Message-ID"] = mid
     for header_name, header_value in thread_headers.items():
         message[header_name] = header_value
+    if text:
+        message.attach(MIMEText(text, "plain"))
     message.attach(MIMEText(html, "html"))
 
     context = ssl.create_default_context()
@@ -639,11 +486,6 @@ def main(argv: list[str] | None = None) -> int:
     baselines = record_markups(state, preliminary, today.isoformat())
     report = provider_module.build_report(quotes, stats.spot, config.send_amount, baselines)
 
-    try:
-        context = fx_data.fetch_context_markers()
-    except fx_data.DataUnavailable:
-        context = {}
-
     backtest = run_backtest(
         dates,
         closes,
@@ -687,10 +529,14 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # the outlook is an extra; never let it cost the brief
         print(f"warning: FX outlook skipped ({exc})", file=sys.stderr)
         fx_view = None
-    html = build_html(spot, stats, model, decision, report, backtest, context, events, config, alerts, fx_view)
+    parts = brief_lines(spot, stats, decision, report, backtest, events, config, alerts, fx_view,
+                        target=send_target(closes, config.alert_percentile), payday=payday, today=today)
+    html, text = build_html(parts, decision), build_text(parts)
 
     if args.mode == "dry-run":
         Path("preview.html").write_text(html)
+        Path("preview.txt").write_text(text)
+        print(text)
         print(summary)
         print("\n".join(f"  · {line}" for line in decision.rationale))
         print("\nbacktest:")
@@ -699,14 +545,10 @@ def main(argv: list[str] | None = None) -> int:
             print("\nwarnings:")
             print("\n".join(f"  ! {w}" for w in report.warnings))
         print(f"\nalerts: {alerts or 'none'}")
-        print("\nwrote preview.html")
+        print("\nwrote preview.html and preview.txt")
         return 0
 
-    verdict_tag = {"SEND_NOW": "SEND", "HOLD": "HOLD", "FORCED_SEND": "SEND TODAY"}[decision.verdict]
-    prefix = "⚡ " if alerts else ""
-    best_name = report.best.display_name if report.best else "rate only"
-    subject = f"{prefix}USD→INR ₹{stats.spot:.2f} · {verdict_tag} · {best_name}"
-    send_email(config, subject, html)
+    send_email(config, subject_line(stats, decision, report, alerts), html, text)
 
     append_history(
         {

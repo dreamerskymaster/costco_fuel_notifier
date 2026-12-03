@@ -322,5 +322,89 @@ class AlertGateTests(unittest.TestCase):
         self.assertTrue(reasons)
 
 
+class ConciseBriefTests(unittest.TestCase):
+    """Part C (Dec 2026): about a dozen short lines, no methodology prose, same subject."""
+
+    def setUp(self) -> None:
+        import fx_outlook
+        from datetime import datetime, timezone
+        from fx_data import ProviderQuote, SpotQuote
+        from fx_providers import build_report
+        import usd_inr_tracker as t
+        self.t = t
+        self.dates, self.closes = synthetic_series(n=1300)
+        self.stats = compute_stats(self.closes)
+        self.config = Config()
+        self.config.current_provider = "Remitly"
+        self.decision = decide(self.stats, fit_trend_model(self.closes), 10, "2026-12-29", 10)
+        spot = self.stats.spot
+        quotes = [ProviderQuote(name, "moneyTransferProvider", spot * (1 - m), 0.0, 3000 * spot * (1 - m), m * 100)
+                  for name, m in [("Xoom", 0.001), ("Remitly", 0.002), ("Wise", 0.004), ("SBI", 0.005),
+                                  ("Chase", 0.03), ("Western Union", 0.0025), ("BofA", 0.035)]]
+        self.report = build_report(quotes, spot, 3000)
+        self.backtest = run_backtest(self.dates, self.closes)
+        self.view = fx_outlook.forecast(self.closes)
+        self.spot = SpotQuote(spot, "test", datetime(2026, 12, 3, tzinfo=timezone.utc))
+        self.events = [{"date": "2026-12-09", "label": "FOMC decision"},
+                       {"date": "2026-12-05", "label": "RBI MPC decision"},
+                       {"date": "2027-02-01", "label": "after the deadline"}]
+
+    def parts(self, alerts=()):
+        return self.t.brief_lines(self.spot, self.stats, self.decision, self.report, self.backtest, self.events,
+                                  self.config, list(alerts), self.view,
+                                  target=self.t.send_target(self.closes, 85.0),
+                                  payday=date(2026, 12, 15), today=date(2026, 12, 3))
+
+    def test_send_target_is_the_percentile_bar(self) -> None:
+        bar = self.t.send_target(self.closes, 85.0)
+        above = compute_stats(self.closes[:-1] + [bar + 1e-6]).percentile[252]
+        below = compute_stats(self.closes[:-1] + [bar - 1e-6]).percentile[252]
+        self.assertGreaterEqual(above, 85.0)
+        self.assertLess(below, 85.0)
+
+    def test_about_twelve_short_lines(self) -> None:
+        text = self.t.build_text(self.parts())
+        lines = text.strip().splitlines()
+        self.assertLessEqual(len(lines), 12, text)
+        self.assertTrue(lines[0].startswith("Send with: Xoom (PayPal) → ₹"))
+        self.assertIn("(best of 7; worst ₹", lines[0])
+        self.assertEqual(lines[1], f"Switching from Remitly adds ₹{inr(self.report.best.quote.received_inr - self.report.find('remitly').quote.received_inr)} "
+                                   f"(₹{inr(12 * (self.report.best.quote.received_inr - self.report.find('remitly').quote.received_inr))} a year).")
+        self.assertTrue(lines[2].startswith("Timing: "))
+        self.assertIn("deadline Dec 29, 10 business days left", lines[2])
+        self.assertIn("window opens Dec 15", lines[2])
+        self.assertEqual(lines[3], "Next events: Dec 05 RBI MPC decision · Dec 09 FOMC decision")
+        self.assertTrue(lines[4].startswith("Next 2 weeks: "))
+        self.assertEqual(sum(1 for x in lines if x[:2] in {"1.", "2.", "3.", "4.", "5.", "6."}), 5)
+        self.assertLessEqual(len(lines[-1].split()), 15)
+        self.assertTrue(lines[-1].startswith("Model: timing rule"))
+        for word in ("backward induction", "AR(1)", "half-life", "DXY", "52w", "All-in"):
+            self.assertNotIn(word, text)
+        self.assertLessEqual(len(self.t.build_text(self.parts(["Rate beats 90% of the year."])).strip().splitlines()), 13)
+
+    def test_direction_only_when_the_gate_passes(self) -> None:
+        line = self.parts()["outlook"]
+        v = self.view.views[0]
+        if v.direction_ok:
+            self.assertIn("chance", line)
+        else:
+            self.assertIn("no reliable direction", line)
+            self.assertNotIn("chance", line)
+        self.assertNotIn("80% of paths", self.t.build_html(self.parts(), self.decision))
+
+    def test_subject_unchanged_and_text_part_sent(self) -> None:
+        from unittest import mock
+        self.assertEqual(self.t.subject_line(self.stats, self.decision, self.report, []),
+                         f"USD→INR ₹{self.stats.spot:.2f} · {'HOLD' if self.decision.verdict == 'HOLD' else 'SEND'} · Xoom (PayPal)")
+        self.config.sender_email, self.config.sender_password = "me@example.com", "x"
+        with mock.patch("smtplib.SMTP") as smtp, \
+                mock.patch.object(self.t.email_thread, "get_thread_headers", return_value={}), \
+                mock.patch.object(self.t.email_thread, "mark_sent", return_value="<id@x>"):
+            self.t.send_email(self.config, "s", "<p>h</p>", "plain body")
+            raw = smtp.return_value.__enter__.return_value.sendmail.call_args.args[2]
+        self.assertIn("text/plain", raw)
+        self.assertIn("text/html", raw)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -18,6 +18,7 @@ __pycache__/
 !data/gas_dashboard.json
 data/cache/
 preview.html
+preview.txt
 inr_usd_preview.html
 .venv/
 

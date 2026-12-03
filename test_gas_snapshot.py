@@ -109,5 +109,63 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual([s["name"] for s in area["stations"]], ["S1", "S2", "S3", "S4", "S5"])
 
 
+class ConciseEmailTests(unittest.TestCase):
+    """Part C (Dec 2026): headline, best fill, outlook, top 5 with one link each, one short footer."""
+
+    def stations(self):
+        out = []
+        for i in range(12):
+            s = station(f"Pump{i}", "07002" if i % 3 else "06854", 3.20 + i / 50, f"Area {i}")
+            s["state"] = "CT" if s["zip"] == "06854" else "NJ"
+            out.append(s)
+        return sorted(out, key=lambda s: s["net_price"])
+
+    def render(self, mode="REGULAR", decision=None, outlook="weekly"):
+        import gas_tracker
+        import price_predictor as pp
+        from types import SimpleNamespace
+        o = SimpleNamespace(wf=SimpleNamespace(hit_rate=0.77, base_hit_rate=0.56), direction_ok=True,
+                            expected_cents=-11.3, verdict="Buy only what you need — prices are likely to ease")
+        made = {"predicted": "3.690", "low": "3.306", "high": "4.074"}
+        learned = pp.Learned(0.0, -38.4, 38.4, 0.4, 48, 14.3, 0.667, 0.33)
+        return gas_tracker.build_email_content(self.stations(), mode, o if outlook else None,
+                                               pp.summary_lines(None, made, learned), decision=decision,
+                                               learned=learned)
+
+    def test_subjects_are_unchanged(self):
+        self.assertEqual(self.render()[0], "⛽ Fuel Digest: Norwalk ↔ Jersey City Corridor (Volkswagen Passat (2013 SE))")
+        self.assertTrue(self.render("FRIDAY_DEPARTURE")[0].startswith("⛽ Friday Commute: Norwalk → Jersey City (100% Toll-Free Route + Save ~$"))
+        self.assertEqual(self.render("SUNDAY_RETURN")[0], "⛽ Sunday Return Alert: Fill Up in NJ & Toll-Minimized Route to Norwalk!")
+
+    def test_body_is_short_with_top_five_and_one_link_each(self):
+        for mode in ("REGULAR", "FRIDAY_DEPARTURE", "SUNDAY_RETURN"):
+            _, text, html = self.render(mode)
+            lines = [x for x in text.splitlines() if x.strip()]
+            self.assertLessEqual(len(lines), 11, text)
+            self.assertEqual(html.count('class="gb-row"'), 5)
+            self.assertEqual(html.count("maps.google.com/x"), 5)
+            self.assertEqual(text.count("maps.google.com/x"), 5)
+            self.assertNotIn("waze", (text + html).lower())
+            self.assertNotIn("Pump5", text)                      # 6th cheapest is not listed
+            self.assertTrue(lines[1].startswith("Best fill: Pump1"))    # cheapest NJ, not the CT pump
+            self.assertIn("best CT $", lines[1])
+            self.assertIn("a tank", lines[1])
+
+    def test_tomorrow_has_no_direction_and_footer_is_short(self):
+        _, text, _ = self.render()
+        lines = [x for x in text.splitlines() if x.strip()]
+        self.assertEqual(lines[2], "Next week (NY/NJ): likely down ~11¢/gal, so buy only what you need.")
+        self.assertEqual(lines[3], "Tomorrow (Norwalk): ~$3.69 (80% range $3.31–$4.07), likely flat.")
+        self.assertEqual(lines[-1], "Model: weekly call right 77% vs 56%; daily range held 67% (30 days).")
+        self.assertLessEqual(len(lines[-1].split()), 15)
+        self.assertLessEqual(len(self.render(outlook=None)[1].splitlines()[-1].split()), 15)
+
+    def test_headline_says_why(self):
+        import gas_cadence
+        low = gas_cadence.Decision(True, "low", "Norwalk $3.690/gal is the lowest in 60 logged days (previous low $3.750)")
+        self.assertTrue(self.render(decision=low)[1].startswith("New low: Norwalk $3.690/gal"))
+        self.assertIn("avoid=tolls", self.render("SUNDAY_RETURN")[1].splitlines()[0])
+
+
 if __name__ == "__main__":
     unittest.main()

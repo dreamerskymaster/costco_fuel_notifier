@@ -6,13 +6,16 @@ Run with `python -m unittest -v test_ml_outlooks`.
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from datetime import date, timedelta
+from unittest import mock
 
 import numpy as np
 
 import fx_outlook
 import india_fuel
 import ml_core
+import price_predictor
 import us_fuel_forecast
 
 
@@ -40,6 +43,38 @@ class MlCoreTests(unittest.TestCase):
         wf = ml_core.walk_forward(X, y, start=200, step=25)
         self.assertTrue(np.isnan(wf.prob[:200]).all())
         self.assertFalse(np.isnan(wf.prob[200:]).any())
+
+    def test_conformal_band_covers_the_nominal_share(self):
+        rng = np.random.default_rng(9)
+        residuals = rng.normal(size=2000)
+        half = ml_core.conformal_quantile(residuals, 0.80)
+        self.assertGreaterEqual(np.mean(np.abs(residuals) <= half), 0.78)
+        self.assertLessEqual(np.mean(np.abs(residuals) <= half), 0.83)
+        self.assertEqual(ml_core.conformal_quantile([], 0.8), 0.0)
+
+    def test_direction_edge_needs_five_points_over_fifty_windows(self):
+        wf = ml_core.WalkForward(np.array([]), np.array([]), n=65, hit_rate=0.70,
+                                 base_hit_rate=0.66, brier=0.0, brier_base=1.0, skill=0.1)
+        self.assertFalse(ml_core.has_direction_edge(wf))          # +4 pp is not enough
+        self.assertTrue(ml_core.has_direction_edge(replace(wf, hit_rate=0.71)))  # +5 pp
+        self.assertFalse(ml_core.has_direction_edge(replace(wf, n=49, hit_rate=0.80)))
+
+    def test_walk_forward_trains_only_on_resolved_labels(self):
+        # A 10-row label is unknown for 9 rows after it is made; no refit may train on those rows.
+        rng = np.random.default_rng(4)
+        X, y = rng.normal(size=(300, 2)), (rng.random(300) < 0.5).astype(float)
+        seen = []
+        real = ml_core.fit_logit
+        with mock.patch.object(ml_core, "fit_logit", side_effect=lambda Xs, ys, l2: seen.append(len(ys)) or real(Xs, ys, l2)):
+            ml_core.walk_forward(X, y, start=200, step=10, horizon=10)
+        self.assertEqual(seen[:-1], [t - 9 for t in range(200, 300, 10)])   # last call is the final full fit
+        self.assertEqual(seen[-1], 300)
+
+    def test_gas_weekly_direction_needs_the_gate(self):
+        wf = ml_core.WalkForward(np.array([]), np.array([]), n=900, hit_rate=0.58,
+                                 base_hit_rate=0.56, brier=0.2, brier_base=0.25, skill=0.2)
+        self.assertTrue(wf.has_edge)                               # the old, weaker test passes
+        self.assertEqual(ml_core.confidence_label(0.95, wf), "Low")   # the 5-point gate does not
 
 
 EIA_FIXTURE = """
@@ -77,7 +112,10 @@ class UsFuelTests(unittest.TestCase):
         self.assertIn(o.confidence, {"Low", "Medium", "High"})
         lines = us_fuel_forecast.outlook_lines(o)
         self.assertTrue(lines[-1].startswith("Model record since"))
-        self.assertIn("ML Fill-Up Outlook", us_fuel_forecast.outlook_html(o))
+        self.assertTrue(o.direction_ok)
+        self.assertIn("¢/gal", us_fuel_forecast.next_week_line(o))
+        self.assertEqual(us_fuel_forecast.next_week_line(replace(o, direction_ok=False)),
+                         "Next week (NY/NJ): no reliable direction.")
 
     def test_verdict_is_proportionate(self):
         verdict, detail = us_fuel_forecast._verdict(0.8, 2.0, "Medium", 18.5, None, 20)
@@ -146,8 +184,32 @@ class FxOutlookTests(unittest.TestCase):
             self.assertIn("send on schedule", out)
             self.assertIn("Send on day one", inbound)
 
+    def test_range_holds_about_80pct_through_a_volatility_jump(self):
+        rng = np.random.default_rng(11)
+        sig = np.r_[np.full(800, 0.002), np.full(700, 0.006)]          # calm, then three times as wild
+        L = np.log(80) + np.cumsum(rng.normal(0.0001, sig))
+        for H in fx_outlook.HORIZONS.values():
+            rec = fx_outlook.calibrated_range(L, H)
+            after = rec.covered[900:]                                   # the wild regime only
+            self.assertTrue(0.74 <= np.nanmean(rec.covered) <= 0.86, (H, np.nanmean(rec.covered)))
+            self.assertTrue(0.72 <= np.nanmean(after) <= 0.88, (H, np.nanmean(after)))
+        o = fx_outlook.forecast(list(np.exp(L)))
+        for v in o.views:
+            self.assertAlmostEqual(np.log(v.high / o.spot), np.log(o.spot / v.low), places=9)   # centred on spot
+            self.assertGreater(v.coverage_n, 500)
+
     def test_short_history_returns_none(self):
         self.assertIsNone(fx_outlook.forecast(self._walk(n=300)))
+
+    def test_no_direction_unless_the_edge_gate_passes(self):
+        o = fx_outlook.forecast(self._walk())
+        for v in o.views:
+            self.assertEqual(v.direction_ok, ml_core.has_direction_edge(v.wf))
+            line = fx_outlook.summary_line(v, o.spot, 3000)
+            self.assertIn(f"{v.low:.2f}–{v.high:.2f}", line)
+            if not v.direction_ok:
+                self.assertIn("no reliable direction", line)
+                self.assertNotIn("chance", line)
 
 
 if __name__ == "__main__":
