@@ -53,8 +53,11 @@ SENDER_EMAIL="me@gmail.com" SENDER_PASSWORD="pass" RECEIVER_EMAIL="me@gmail.com"
 # 3. Run Mumbai Fuel Tracker locally
 SENDER_EMAIL="me@gmail.com" SENDER_PASSWORD="pass" MUMBAI_RECEIVER_EMAIL="dad@gmail.com" python mumbai_gas_tracker.py
 
-# 4. USD→INR remittance brief — render to preview.html without sending
+# 4. USD→INR remittance brief — render to preview.html + preview.txt without sending
 python usd_inr_tracker.py --mode dry-run
+
+# 4a. Both short emails (gas digest + USD→INR brief) into docs/previews/, nothing sent or written
+python scripts/preview_emails.py
 
 # 4b. Send it, or stay silent unless a threshold is crossed
 SENDER_EMAIL="me@gmail.com" SENDER_PASSWORD="pass" FX_RECEIVER_EMAIL="me@gmail.com" python usd_inr_tracker.py --mode digest
