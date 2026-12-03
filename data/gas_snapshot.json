@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03T04:15:10+00:00",
+ "fetched_at": "2026-12-03T07:15:14+00:00",
  "source": "mac",
  "stations": [
   {
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 02, 11:04 PM",
+   "last_updated": "Dec 03, 02:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608"
   },
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 10:05 PM",
+   "last_updated": "Dec 03, 01:04 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657"
   },
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 02, 11:04 PM",
+   "last_updated": "Dec 03, 02:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002"
   },
@@ -105,7 +105,7 @@
    "net_price": 3.33,
    "formatted_net_price": "$3.33",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 12:52 PM",
    "waze_link": "https://waze.com/ul?q=Fuel+4+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+4+07601"
@@ -147,6 +147,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07601"
   },
   {
+   "name": "QuickChek",
+   "zip": "07601",
+   "city": "Hackensack",
+   "state": "NJ",
+   "area_label": "Hackensack (Rt 17 Corridor)",
+   "distance": "N/A",
+   "price": 3.53,
+   "formatted_price": "$3.53",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.39,
+   "formatted_net_price": "$3.39",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 03, 01:03 AM",
+   "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601"
+  },
+  {
    "name": "Lukoil",
    "zip": "07601",
    "city": "Hackensack",
@@ -163,24 +181,6 @@
    "last_updated": "Dec 01, 06:15 PM",
    "waze_link": "https://waze.com/ul?q=Lukoil+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Lukoil+07601"
-  },
-  {
-   "name": "QuickChek",
-   "zip": "07601",
-   "city": "Hackensack",
-   "state": "NJ",
-   "area_label": "Hackensack (Rt 17 Corridor)",
-   "distance": "N/A",
-   "price": 3.53,
-   "formatted_price": "$3.53",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.39,
-   "formatted_net_price": "$3.39",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 02, 11:01 PM",
-   "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601"
   },
   {
    "name": "Fuel Stop",
@@ -249,7 +249,7 @@
    "net_price": 3.41,
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 12:06 PM",
    "waze_link": "https://waze.com/ul?q=Unbranded+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Unbranded+07601"
@@ -309,24 +309,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07601"
   },
   {
-   "name": "Wawa",
-   "zip": "07601",
-   "city": "Hackensack",
-   "state": "NJ",
-   "area_label": "Hackensack (Rt 17 Corridor)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.45,
-   "formatted_net_price": "$3.45",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 02, 12:54 PM",
-   "waze_link": "https://waze.com/ul?q=Wawa+07601&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Wawa+07601"
-  },
-  {
    "name": "Sunoco",
    "zip": "07601",
    "city": "Hackensack",
@@ -343,6 +325,24 @@
    "last_updated": "Dec 02, 09:41 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+07601"
+  },
+  {
+   "name": "Wawa",
+   "zip": "07601",
+   "city": "Hackensack",
+   "state": "NJ",
+   "area_label": "Hackensack (Rt 17 Corridor)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 02, 12:54 PM",
+   "waze_link": "https://waze.com/ul?q=Wawa+07601&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Wawa+07601"
   },
   {
    "name": "BP",
@@ -376,7 +376,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 03:35 PM",
+   "last_updated": "Dec 03, 12:00 AM",
    "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306"
   },
@@ -412,7 +412,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 02, 10:05 PM",
+   "last_updated": "Dec 03, 01:04 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002"
   },
@@ -465,7 +465,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 01:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07601"
@@ -501,7 +501,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 12:39 PM",
    "waze_link": "https://waze.com/ul?q=Shell+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07306"
@@ -555,7 +555,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 11:28 AM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
@@ -753,7 +753,7 @@
    "net_price": 3.62,
    "formatted_net_price": "$3.62",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 01:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07601"
@@ -825,7 +825,7 @@
    "net_price": 3.65,
    "formatted_net_price": "$3.65",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 11:25 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+07657"
@@ -915,7 +915,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 02, 11:37 AM",
    "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
