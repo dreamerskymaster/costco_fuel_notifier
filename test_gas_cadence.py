@@ -77,12 +77,11 @@ class PredictorTests(unittest.TestCase):
         self.assertIn("Missed high", graded["note"])
         self.assertEqual(lr.graded, 1)
 
-    def test_point_is_a_three_day_median_and_direction_is_flat(self):
-        rows = [{"target": "2026-10-06", "actual": "4.10"},
-                {"target": "2026-10-07", "actual": "3.90"}]
-        point = pp._robust_point(rows, date(2026, 10, 8), 4.00)
-        self.assertAlmostEqual(point, 4.00, places=3)       # median(4.10, 3.90, 4.00)
-        _, made, _ = pp.run_daily(date(2026, 10, 8), 4.00, None)
+    def test_point_is_today_and_direction_is_flat(self):
+        pp.run_daily(date(2026, 10, 6), 4.10, None)
+        pp.run_daily(date(2026, 10, 7), 3.90, None)
+        _, made, _ = pp.run_daily(date(2026, 10, 8), 4.05, None)
+        self.assertAlmostEqual(float(made["predicted"]), 4.05, places=3)   # a 3-day median lost to this
         self.assertEqual(made["dir_pred"], "flat")          # never claims a direction
         self.assertIn("likely flat", pp.tomorrow_line(made))
         self.assertLessEqual(len(pp.model_record_line(pp.learn(pp.load())).split()), 15)

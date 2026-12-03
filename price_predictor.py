@@ -6,18 +6,20 @@ Every day the tracker:
      one-line "what went wrong");
   2. relearns from its graded history (the last 30 day-over-day moves);
   3. makes tomorrow's prediction:
-       point      = median of the last three daily cheapest Norwalk prices. On a thin
-                    day only one station reports and the next day a different, cheaper
-                    one appears, so the raw "today" is noisy; the 3-day median cut the
-                    walk-forward miss from 10.0¢ (persistence) to 9.4¢.
-       direction  = "flat" only. The model never beat "no change" (33% vs 42%), so per
-                    docs/model-report-2026-12.md it no longer claims a direction.
-       range      = a split-conformal band on recent absolute residuals (nominal 90%,
-                    at least 2¢). A nominal 80% band only covered 62.5% live because
-                    the price steps are fat-tailed; this one covers ~79%.
+       point      = today's price ("tomorrow = today"). Nothing tried beats it on the
+                    48 graded days to 2026-12-01: a 3-day median missed by 10.15¢ vs
+                    10.00¢, and the old today + EIA/7 + bias model by 10.27¢.
+       direction  = "flat" only, i.e. no direction claim. The old model called a
+                    direction right 33% of days vs 42% for always "flat".
+       range      = a split-conformal band on the last 30 residuals, nominal 90%,
+                    at least 2¢. Since Nov 2026 the cheapest listed price jumps 20-70¢
+                    on days when the cheap stations' posts are over 12 h old and hidden,
+                    so the residuals are fat-tailed; a nominal-80% band covered 75%
+                    walk-forward and the live 90th-percentile band 62.5%. This one
+                    covered 79% (38 of 48). See docs/model-report-2026-12.md.
        confidence = share of recent days that moved less than 2¢.
-      Re-run the backtest once a few months of history exist; with more data a
-      direction call (e.g. from the EIA weekly model) may start to pay.
+     Re-run scripts/measure_models.py once a few months of history exist; with more
+     data a direction call (e.g. from the EIA weekly model) may start to pay.
 
 Everything is stored in data/predictions.csv (committed by the workflow) and the
 graded row is appended to the Google Sheet's "Predictions" tab.
@@ -40,10 +42,9 @@ FIELDS = ["made_on", "target", "today_price", "predicted", "low", "high", "confi
 FLAT_C = 1.0            # moves under 1¢ count as "flat"
 CLOSE_C = 2.0           # "within ±2¢" defines the confidence score
 RANGE_WINDOW, MIN_GRADED = 30, 10
-# Nominal 90% conformal band on absolute residuals. A nominal 80% band only
-# covered 62.5% live: the corridor's price steps are fat-tailed, so the band is
-# calibrated one notch wider. Walk-forward, this band covers ~79% (see
-# docs/model-report-2026-12.md).
+# Nominal 90% conformal band on absolute residuals: the residuals are fat-tailed,
+# so a nominal 80% band covered only 75% walk-forward; this one covered 79% of the
+# 48 graded days (docs/model-report-2026-12.md). With so few days that is ±6 points.
 RANGE_QUANTILE, MIN_HALF_RANGE_C = 0.90, 2.0
 PRIOR_HALF_RANGE_C, PRIOR_CONFIDENCE = 10.0, 0.60    # until 10 days are graded (Oct 2026 jumps were 6-10¢)
 
@@ -118,23 +119,10 @@ def learn(rows: list[dict]) -> Learned:
     )
 
 
-def _robust_point(rows: list[dict], today: date, today_price: float) -> float:
-    """Median of the last three daily prices, ending with today's.
-
-    The cheapest listed Norwalk price is a station-coverage artefact on thin
-    days, so a single day's print is a noisy forecast. Two prior days plus today
-    is enough to damp the jumps without hiding a real trend.
-    """
-    prior = sorted((r for r in rows if r["actual"] and r["target"] < today.isoformat()),
-                   key=lambda r: r["target"])
-    prices = [float(r["actual"]) for r in prior[-2:]] + [today_price]
-    return round(float(np.median(prices[-3:])), 3)
-
-
 def predict(rows: list[dict], today: date, today_price: float, weekly_expected_c: float | None = None) -> dict:
     """Add (or replace) today's prediction for tomorrow. The EIA weekly move is not used (see the docstring)."""
     lr = learn(rows)
-    point = _robust_point(rows, today, today_price)
+    point = today_price
     row = {
         "made_on": today.isoformat(), "target": (today + timedelta(days=1)).isoformat(),
         "today_price": f"{today_price:.3f}", "predicted": f"{point:.3f}",
