@@ -138,15 +138,15 @@ def forecast(closes: list[float]) -> FxOutlook | None:
 
 
 def summary_line(v: HorizonView, spot: float, amount_usd: float) -> str:
-    """One compact line: calibrated range, with a direction only if it passed the gate."""
+    """One compact line for the USD→INR brief: calibrated range, direction only if it passed the gate."""
     spread_inr = amount_usd * (v.high - v.low) / 2
-    line = f"{v.label}: {v.low:.2f}–{v.high:.2f} (±₹{spread_inr:,.0f})"
+    line = f"Next {v.label}: {v.low:.2f}–{v.high:.2f} (80% range, ±₹{spread_inr:,.0f} on ${amount_usd:,.0f})"
     if v.direction_ok:
         lean = "higher" if v.p_up >= 0.5 else "lower"
         p = v.p_up if v.p_up >= 0.5 else 1 - v.p_up
-        line += f", {p:.0%} chance {lean} than {spot:.2f}."
+        line += f"; {p:.0%} chance {lean} than {spot:.2f}."
     else:
-        line += ", no reliable direction."
+        line += "; no reliable direction."
     return line
 
 
