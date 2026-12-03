@@ -1,0 +1,12 @@
+Send with: Xoom (PayPal) → ₹2,78,689 on $3,000 (best of 10; worst ₹2,69,166)
+Switching from Remitly adds ₹563 (₹6,751 a year).
+Timing: HOLD for above 95.76 (85th percentile of 12 months); window opens Dec 15, deadline Dec 29, 10 business days left.
+Next events: Dec 05 RBI MPC decision (approximate) · Dec 09 FOMC decision
+Next 2 weeks: 91.10–95.11 (80% range, ±₹6,011 on $3,000); no reliable direction.
+Top 5 of 10 (Wise comparison feed; confirm in app):
+1. Xoom (PayPal): ₹2,78,689
+2. Western Union: ₹2,78,340 (-₹349)
+3. Remitly (yours): ₹2,78,126 (-₹563)
+4. SBI (bank): ₹2,77,631 (-₹1,058)
+5. WorldRemit ⚠️ worse than usual: ₹2,77,488 (-₹1,201)
+Model: timing rule +₹95/month vs payday over 46 months; 2-week range held 79%.
