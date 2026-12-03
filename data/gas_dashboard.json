@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-03T16:15:11+00:00",
- "generated_at": "2026-12-03T16:15:44+00:00",
+ "fetched_at": "2026-12-03T19:15:11+00:00",
+ "generated_at": "2026-12-03T19:15:38+00:00",
  "best": {
   "name": "Delta",
   "price": 3.37,
@@ -14,7 +14,17 @@
   "area": "Hackensack (Rt 17 Corridor)"
  },
  "home": {
-  "cheapest": null,
+  "cheapest": {
+   "name": "Global",
+   "price": 3.69,
+   "net_price": 3.54,
+   "best_card": "Citi 4% / Amex 3%",
+   "card_note": "Standalone Gas Station",
+   "last_updated": "Dec 03, 12:07 PM",
+   "stale": false,
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
+   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
+  },
   "low_90d": {
    "date": "2026-12-01",
    "price": 3.69
@@ -217,6 +227,10 @@
    ],
    [
     "2026-12-02",
+    3.69
+   ],
+   [
+    "2026-12-03",
     3.69
    ]
   ],
@@ -452,7 +466,7 @@
    "net_price": 3.25,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 10:05 AM",
+   "last_updated": "Dec 03, 02:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -465,7 +479,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 10:05 AM",
+   "last_updated": "Dec 03, 02:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -477,16 +491,33 @@
  ],
  "areas": [
   {
+   "label": "Norwalk (Home)",
+   "zip": "06854",
+   "stations": [
+    {
+     "name": "Global",
+     "price": 3.69,
+     "net_price": 3.54,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 12:07 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
+     "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
+    }
+   ]
+  },
+  {
    "label": "Ridgefield (Rt 46 / GWB Exit)",
    "zip": "07657",
    "stations": [
     {
      "name": "QuickChek",
-     "price": 3.45,
-     "net_price": 3.31,
+     "price": 3.42,
+     "net_price": 3.28,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:01 AM",
+     "last_updated": "Dec 03, 01:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657",
      "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes"
@@ -503,7 +534,7 @@
      "net_price": 3.25,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 10:05 AM",
+     "last_updated": "Dec 03, 02:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
      "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -531,7 +562,7 @@
      "net_price": 3.39,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:01 AM",
+     "last_updated": "Dec 03, 01:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601",
      "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes"
@@ -542,10 +573,21 @@
      "net_price": 3.41,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 04:23 AM",
+     "last_updated": "Dec 03, 12:48 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Unbranded+07601",
      "waze_link": "https://waze.com/ul?q=Unbranded+07601&navigate=yes"
+    },
+    {
+     "name": "Shell",
+     "price": 3.65,
+     "net_price": 3.5,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 02:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07601",
+     "waze_link": "https://waze.com/ul?q=Shell+07601&navigate=yes"
     }
    ]
   },
@@ -642,7 +684,7 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 05:41 AM",
+     "last_updated": "Dec 03, 02:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306",
      "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes"
@@ -698,7 +740,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 10:05 AM",
+     "last_updated": "Dec 03, 02:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
      "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -709,10 +751,21 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:01 AM",
+     "last_updated": "Dec 03, 01:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002",
      "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.59,
+     "net_price": 3.45,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 12:18 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
+     "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
     },
     {
      "name": "BP",
@@ -726,22 +779,21 @@
      "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
     },
     {
-     "name": "BP",
-     "price": 3.79,
-     "net_price": 3.64,
+     "name": "Shell",
+     "price": 3.69,
+     "net_price": 3.54,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 05:25 AM",
+     "last_updated": "Dec 03, 12:10 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
-     "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07002",
+     "waze_link": "https://waze.com/ul?q=Shell+07002&navigate=yes"
     }
    ]
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk cheapest): $4.390, likely range $3.948–$4.832, 40% chance it stays within 2¢ (recent days that did).",
-  "Last 30 days: average miss 16.4¢, inside range 67%, direction right 30%. Range now ±44¢, sized from recent daily jumps."
+  "Tomorrow (Norwalk): ~$4.39 (80% range $3.95–$4.83), likely flat."
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
