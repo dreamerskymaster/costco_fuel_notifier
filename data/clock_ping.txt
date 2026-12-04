@@ -1,0 +1,1 @@
+clock ping: init

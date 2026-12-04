@@ -5,13 +5,13 @@ on:
   # pushes data/gas_snapshot.json (mac/gas_fetch.sh, ~every 3 h while awake). That push runs this.
   push:
     branches: [main]
-    paths: ['data/gas_snapshot.json']
+    paths: ['data/gas_snapshot.json', 'data/clock_ping.txt']
   schedule:
     # Daily watchdog: fails (so GitHub emails) when the Mac hasn't pushed for 24 h
     - cron: '0 14 * * *'
-    # Friday/Sunday catch-up: sends the weekend trip alert from the last Mac prices (up to 12 h
-    # old) if the Mac slept through the window. 17:30/20:30 UTC = 12:30/3:30 PM EST, 1:30/4:30 PM EDT.
-    - cron: '30 17,20 * * 5,0'
+    # Weekend catch-up: the PC (C:\Automations\scripts\gas_clock.ps1) pushes data/clock_ping.txt at
+    # Fri/Sun 12:31 and 15:31 ET; that push runs the catch-up. GitHub's cron was unreliable, and
+    # workflow_dispatch from outside needs a token the owner does not want to create.
 
   workflow_dispatch:
     inputs:
@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -58,6 +60,20 @@ jobs:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
         run: echo "$GCP_SERVICE_ACCOUNT" > service_account.json
 
+      - name: Did this push change the clock ping?
+        id: clock
+        run: |
+          catchup=false
+          before='${{ github.event.before }}'
+          after='${{ github.sha }}'
+          if [ -n "$before" ] && [ "$before" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$before^{commit}" 2>/dev/null; then
+            if git diff --name-only "$before" "$after" | grep -qx 'data/clock_ping.txt'; then
+              catchup=true
+            fi
+          fi
+          echo "catchup=$catchup" >> "$GITHUB_OUTPUT"
+
       - name: Run Gas Tracker
         env:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
@@ -67,7 +83,7 @@ jobs:
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           GAS_SNAPSHOT: data/gas_snapshot.json
-          WEEKEND_CATCHUP: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+          WEEKEND_CATCHUP: ${{ steps.clock.outputs.catchup }}
         run: python gas_tracker.py
 
       - name: Commit price history
