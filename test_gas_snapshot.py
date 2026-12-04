@@ -257,7 +257,11 @@ class CtNyEmailTests(unittest.TestCase):
         import gas_tracker
         self.assertIn("Friday Fill-up", self.render("FRIDAY_FILLUP")[0])
         self.assertTrue(self.render("FRIDAY_FILLUP")[1].startswith("Friday fill-up check"))
-        with mock.patch.dict(os.environ, {"COMMUTE_MODE": "sunday"}):
+        from datetime import datetime
+        monday = datetime(2026, 12, 7, 10, 0, tzinfo=gas_tracker.ET)   # fixed clock: not a Friday-afternoon
+        with mock.patch.dict(os.environ, {"COMMUTE_MODE": "sunday"}), \
+                mock.patch.object(gas_tracker, "datetime") as dt:
+            dt.now.return_value = monday
             self.assertEqual(gas_tracker.get_commute_mode(), "REGULAR")       # no Sunday NJ return
         with mock.patch.dict(os.environ, {"COMMUTE_MODE": "friday"}):
             self.assertEqual(gas_tracker.get_commute_mode(), "FRIDAY_FILLUP")
