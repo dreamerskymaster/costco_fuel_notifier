@@ -30,7 +30,7 @@
     1. Take **US-1&9 North** through Jersey City up to GWB (Free, bypasses NJ Turnpike).
     2. Cross GWB Eastbound ($13.38 off-peak NY E-ZPass — *unavoidable Hudson River crossing*).
     3. Cross Bronx to **Hutchinson River Parkway North → Merritt Parkway (CT-15 N)** into Norwalk (Free, bypasses I-95 toll barrier).
-- **Monitored ZIP Codes**:
+- **Monitored ZIP Codes** (NJ corridor; since 2026-12-04 the default is the CT/NY set in `gas_region.py`, flip `DEFAULT_REGION` back to `nj` for NJ trips):
   - `06854` (Norwalk, CT - Home)
   - `06901` (Stamford, CT - I-95 corridor)
   - `10801` (New Rochelle, NY - Costco New Rochelle)

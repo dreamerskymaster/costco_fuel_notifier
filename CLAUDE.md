@@ -5,6 +5,12 @@
 
 **Runs on GitHub Actions, except the US gas fetch.** GasBuddy turns away GitHub's runners (since 2026-10-26), so a Mac launchd job fetches those prices and pushes them (see pipeline 1). The only local checkout is the launchd clone `~/Projects/costco_fuel_notifier`; don't edit there, work in a fresh clone or worktree. Vehicles, routes, card rules and schedules live in `AGENTS.md` (`MEMORY.md` points there).
 
+## Status (2026-12-04) — CT/NY focus, NJ is a switch (branch `feat/ct-ny-focus`, draft PR)
+- Ajith: no NJ trips for ~2 months, so the digest watches Costco gas near Norwalk/Milford CT and nearby NY, plus 7-Eleven and Speedway. `gas_region.py` holds both areas; `DEFAULT_REGION = "ct_ny"`. **Back to NJ in February: change `DEFAULT_REGION` to `"nj"`** (env `GAS_REGION=nj` overrides locally). The PC fetch (`gas_fetch.ps1`) imports `ZIP_CODES` from the repo with no env var, so it follows after its next `git pull`; keep `GAS_REGION` unset on the PC.
+- CT/NY ZIPs: Norwalk 06854, Milford 06460, Stamford 06901, Bridgeport 06610, Brookfield 06804, Waterbury 06705, Port Chester 10573, Yonkers 10701, New Rochelle 10801, Nanuet 10954. Costco gas sites (OSM brand Costco, ZIP by nearest centroid): Milford, Brookfield, Waterbury, New Rochelle, Nanuet. GasBuddy decides what a ZIP search returns; a Costco shows only once priced (New Rochelle never has so far).
+- Email (CT/NY): best Costco fill, one line of all five Costco prices, cheapest 7-Eleven/Speedway, the line "Check the 7-Eleven (7Rewards) / Speedy Rewards app for your personal deals." (the repo can't see his personal deals; no phone numbers in code). Cadence: one Friday fill-up check (`FRIDAY_FILLUP`) plus the weekday Norwalk 90-day-low alert; no Sunday alert. Stations outside the region (an old snapshot) are ignored until the PC's next fetch.
+- Price Log Sheet columns for NJ/Bayonne/Teterboro stay (blank in CT/NY mode). Dashboard trend key `nj_costco` now holds the region's Costcos, labelled by `trend.costco_label`.
+
 ## Status (2026-12-03) — honest models, short emails (branch `feat/concise-emails-ml`)
 - US gas digest and USD→INR brief cut to ~12 lines each (headline/decision, top 5, one model-record footer); subjects unchanged. Removed explanations moved to `ARCHITECTURE.md` §3.5. Previews: `docs/previews/{before,after}_*` via `scripts/preview_emails.py` (sends nothing).
 - Model review (`docs/model-report-2026-12.md`, `scripts/measure_models.py`): walk-forward now trains only on resolved labels (`walk_forward(..., horizon=H)`); every direction needs `ml_core.has_direction_edge` (≥5 pp over the majority, ≥50 non-overlapping windows), so USD/INR shows no direction; FX 80% range = spot-centred, vol-scaled adaptive conformal (~79%); gas daily = tomorrow = today, conformal band (79%).
@@ -28,7 +34,7 @@
 ## Pipelines & Data Flow
 
 ### 1. US Fuel Notifier (`gas_tracker.py`)
-- **Coverage**: Norwalk, CT (`06854`) → Stamford, CT (`06901`) → New Rochelle, NY (`10801`) → Teterboro, NJ (`07608`) → Jersey City, NJ (`07306` / 850 Westside Ave) → Bayonne, NJ (`07002` / Costco). *Milford, CT (`06460`) removed.*
+- **Coverage** (`GAS_REGION=nj`; default is now `ct_ny`, see the 2026-12-04 status): Norwalk, CT (`06854`) → Stamford, CT (`06901`) → New Rochelle, NY (`10801`) → Teterboro, NJ (`07608`) → Jersey City, NJ (`07306` / 850 Westside Ave) → Bayonne, NJ (`07002` / Costco). *Milford, CT (`06460`) removed.*
 - **Vehicle Profile**: **Volkswagen Passat (2013 SE)** — 18.5 gal (70 L) tank, 31 mpg hwy, 570+ mile range, recommended cold tyre pressure 34 PSI (normal) / 38 PSI (loaded highway).
 - **Route Optimization (Non-Toll / E-ZPass Minimization)**:
   - **Friday (Norwalk → 850 Westside Ave, Jersey City)**: **100% Toll-Free ($0.00)** via Merritt Pkwy (CT-15 S) → Hutchinson River Pkwy (NY-15 S) → Cross Bronx/I-95 → GWB (Free westbound) → US-1&9 South/Tonnelle Ave directly to Westside Ave (bypassing I-95 New Rochelle toll barrier & NJ Turnpike).

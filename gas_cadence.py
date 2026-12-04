@@ -21,12 +21,14 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
+import gas_region
+
 STATE_JSON = Path(__file__).parent / "data" / "gas_state.json"
 HOME_ZIP = "06854"            # Norwalk
 LOW_LOOKBACK_DAYS = 90
 LOW_MIN_HISTORY_DAYS = 7      # don't call anything a "low" until a week of history exists
 LOW_MARGIN_USD = 0.005        # sub-cent wobbles are not a new low
-WEEKEND_MODES = ("FRIDAY_DEPARTURE", "SUNDAY_RETURN")
+WEEKEND_MODES = gas_region.get()["weekend_modes"]   # nj: Friday + Sunday alerts; ct_ny: one Friday fill-up check
 
 
 def load_state() -> dict:

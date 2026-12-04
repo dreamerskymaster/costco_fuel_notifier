@@ -14,6 +14,27 @@ from unittest import mock
 import gas_dashboard as gd
 import gas_snapshot as gs
 
+def gas_tracker_deals():
+    import gas_tracker
+    return gas_tracker.DEALS_NOTE
+
+
+def use_region(test, name):
+    """Run a test against one region (the code reads the region once, at import)."""
+    import gas_cadence, gas_region, gas_tracker
+    reg = gas_region.REGIONS[name]
+    for obj, attr, val in ((gas_tracker, "REGION", reg), (gas_tracker, "ZIP_CODES", reg["zip_codes"]),
+                           (gas_tracker, "ZIP_META", reg["zip_meta"]), (gd, "COSTCOS", reg["costcos"]),
+                           (gd, "NJ_COSTCO_ZIPS", reg["trend_costco_zips"]),
+                           (gd, "_REGION", reg), (gas_cadence, "WEEKEND_MODES", reg["weekend_modes"])):
+        p = mock.patch.object(obj, attr, val)
+        p.start()
+        test.addCleanup(p.stop)
+    p = mock.patch.dict(os.environ, {"GAS_REGION": name})
+    p.start()
+    test.addCleanup(p.stop)
+
+
 NOW = datetime(2026, 10, 29, 22, 30, tzinfo=timezone.utc)      # 6:30 PM ET
 
 
@@ -72,6 +93,9 @@ class SnapshotTests(unittest.TestCase):
 
 
 class DashboardTests(unittest.TestCase):
+    def setUp(self):
+        use_region(self, "nj")
+
     def history(self):
         rows = []
         for i in range(1, 100):
@@ -110,7 +134,10 @@ class DashboardTests(unittest.TestCase):
 
 
 class ConciseEmailTests(unittest.TestCase):
-    """Part C (Dec 2026): headline, best fill, outlook, top 5 with one link each, one short footer."""
+    """Part C (Dec 2026): headline, best fill, outlook, top 5 with one link each, one short footer. NJ region."""
+
+    def setUp(self):
+        use_region(self, "nj")
 
     def stations(self):
         out = []
@@ -141,7 +168,7 @@ class ConciseEmailTests(unittest.TestCase):
         for mode in ("REGULAR", "FRIDAY_DEPARTURE", "SUNDAY_RETURN"):
             _, text, html = self.render(mode)
             lines = [x for x in text.splitlines() if x.strip()]
-            self.assertLessEqual(len(lines), 11, text)
+            self.assertLessEqual(len(lines), 12, text)
             self.assertEqual(html.count('class="gb-row"'), 5)
             self.assertEqual(html.count("maps.google.com/x"), 5)
             self.assertEqual(text.count("maps.google.com/x"), 5)
@@ -154,8 +181,9 @@ class ConciseEmailTests(unittest.TestCase):
     def test_tomorrow_has_no_direction_and_footer_is_short(self):
         _, text, _ = self.render()
         lines = [x for x in text.splitlines() if x.strip()]
-        self.assertEqual(lines[2], "Next week (NY/NJ): likely down ~11¢/gal, so buy only what you need.")
-        self.assertEqual(lines[3], "Tomorrow (Norwalk): ~$3.69 (80% range $3.31–$4.07), likely flat.")
+        self.assertEqual(lines[2], gas_tracker_deals())
+        self.assertEqual(lines[3], "Next week (NY/NJ): likely down ~11¢/gal, so buy only what you need.")
+        self.assertEqual(lines[4], "Tomorrow (Norwalk): ~$3.69 (80% range $3.31–$4.07), likely flat.")
         self.assertEqual(lines[-1], "Model: weekly call right 77% vs 56%; daily range held 67% (30 days).")
         self.assertLessEqual(len(lines[-1].split()), 15)
         self.assertLessEqual(len(self.render(outlook=None)[1].splitlines()[-1].split()), 15)
@@ -165,6 +193,94 @@ class ConciseEmailTests(unittest.TestCase):
         low = gas_cadence.Decision(True, "low", "Norwalk $3.690/gal is the lowest in 60 logged days (previous low $3.750)")
         self.assertTrue(self.render(decision=low)[1].startswith("New low: Norwalk $3.690/gal"))
         self.assertIn("avoid=tolls", self.render("SUNDAY_RETURN")[1].splitlines()[0])
+
+
+class CtNyEmailTests(unittest.TestCase):
+    """Default region from 2026-12-04: Costco gas near Norwalk/Milford CT and NY, 7-Eleven/Speedway deals note."""
+
+    def setUp(self):
+        use_region(self, "ct_ny")
+        self.stations = sorted([
+            station("Costco", "06460", 3.39, "Milford (Costco)"),
+            station("Costco", "10801", 3.49, "New Rochelle (Costco)"),
+            station("Speedway", "06854", 3.59, "Norwalk (Home)", card="Citi 4% / Amex 3%"),
+            station("7-Eleven", "06901", 3.55, "Stamford (I-95)", card="Citi 4% / Amex 3%"),
+            station("Shell", "06854", 3.65, "Norwalk (Home)", card="Citi 4% / Amex 3%"),
+            station("Mobil", "10573", 3.70, "Port Chester (I-95)", card="Citi 4% / Amex 3%"),
+            station("Sunoco", "10701", 3.75, "Yonkers", card="Citi 4% / Amex 3%"),
+        ], key=lambda s: s["net_price"])
+        for s in self.stations:
+            s["state"] = "NY" if s["zip"].startswith("10") else "CT"
+
+    def render(self, mode="REGULAR", stations=None):
+        import gas_tracker
+        return gas_tracker.build_email_content(stations or self.stations, mode)
+
+    def test_region_lists_are_ct_ny_only(self):
+        import gas_region
+        reg = gas_region.REGIONS["ct_ny"]
+        self.assertTrue({"06854", "06460", "06901", "10573", "10701", "10801"} <= set(reg["zip_codes"]))
+        self.assertFalse([z for z in reg["zip_codes"] if z.startswith("07")])
+        self.assertTrue({z for z, _ in reg["costcos"]} <= set(reg["zip_codes"]))
+        self.assertEqual(gas_region.REGIONS["nj"]["zip_codes"][-1], "07002")      # NJ kept, just not selected
+
+    def test_default_region_is_ct_ny_and_env_switches_back(self):
+        import gas_region
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GAS_REGION", None)
+            self.assertEqual(gas_region.name(), "ct_ny")
+            os.environ["GAS_REGION"] = "NJ"
+            self.assertEqual(gas_region.name(), "nj")
+            os.environ["GAS_REGION"] = "bogus"
+            self.assertEqual(gas_region.name(), "ct_ny")
+
+    def test_digest_leads_with_costco_and_shows_brands_and_note(self):
+        subject, text, html = self.render()
+        lines = [x for x in text.splitlines() if x.strip()]
+        self.assertIn("Norwalk · Milford · NY", subject)
+        self.assertTrue(lines[1].startswith("Best Costco: Milford (Costco): $3.25 net"), lines[1])
+        self.assertIn("Milford, CT $3.39", lines[2])
+        self.assertIn("Brookfield, CT n/a", lines[2])
+        self.assertIn("Speedway $3.59", lines[3])
+        self.assertIn("7-Eleven $3.55", lines[3])
+        self.assertEqual(lines[4], "Check the 7-Eleven (7Rewards) / Speedy Rewards app for your personal deals.")
+        self.assertLessEqual(len(lines), 12, text)
+        self.assertIn("Speedy Rewards app", html)
+        self.assertNotRegex(text + html, r"\b\d{3}[-. ]\d{3}[-. ]\d{4}\b")           # no phone numbers
+
+    def test_no_costco_price_falls_back_to_cheapest(self):
+        rest = [s for s in self.stations if s["name"] != "Costco"]
+        _, text, _ = self.render(stations=rest)
+        self.assertIn("No current Costco price; cheapest is 7-Eleven", text)
+
+    def test_friday_fillup_mode_and_commute_mode(self):
+        import gas_tracker
+        self.assertIn("Friday Fill-up", self.render("FRIDAY_FILLUP")[0])
+        self.assertTrue(self.render("FRIDAY_FILLUP")[1].startswith("Friday fill-up check"))
+        from datetime import datetime
+        monday = datetime(2026, 12, 7, 10, 0, tzinfo=gas_tracker.ET)   # fixed clock: not a Friday-afternoon
+        with mock.patch.dict(os.environ, {"COMMUTE_MODE": "sunday"}), \
+                mock.patch.object(gas_tracker, "datetime") as dt:
+            dt.now.return_value = monday
+            self.assertEqual(gas_tracker.get_commute_mode(), "REGULAR")       # no Sunday NJ return
+        with mock.patch.dict(os.environ, {"COMMUTE_MODE": "friday"}):
+            self.assertEqual(gas_tracker.get_commute_mode(), "FRIDAY_FILLUP")
+
+    def test_pipeline_ignores_snapshot_stations_outside_the_region(self):
+        import gas_tracker
+        path = Path(tempfile.mkdtemp()) / "gas_snapshot.json"
+        gs.save([station("Costco", "07002", 3.45, "Bayonne (Costco)")], path)
+        with mock.patch.dict(os.environ, {"GAS_SNAPSHOT": str(path)}), \
+                mock.patch.object(gas_tracker, "log_to_sheets") as sheets:
+            self.assertEqual(asyncio.run(gas_tracker.main()), 0)             # waiting for the PC's next fetch
+        sheets.assert_not_called()
+
+    def test_dashboard_costco_list_and_trend_label(self):
+        board = gd.build(self.stations, NOW, [], zip_order=["06854", "06460"])
+        self.assertEqual([c["where"] for c in board["costco"]],
+                         ["Milford, CT", "Brookfield, CT", "Waterbury, CT", "New Rochelle, NY", "Nanuet, NY"])
+        self.assertEqual(board["trend"]["costco_label"], "CT/NY Costco")
+        self.assertNotIn("price", board["costco"][1])
 
 
 if __name__ == "__main__":

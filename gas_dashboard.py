@@ -12,13 +12,17 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import gas_region
+
 ET = ZoneInfo("America/New_York")
 DASHBOARD_JSON = Path(__file__).parent / "data" / "gas_dashboard.json"
 EMAIL_COPY = Path(__file__).parent / "data" / "gas_email.html"   # the digest as the page shows it
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-COSTCOS = (("07608", "Teterboro, NJ"), ("07002", "Bayonne, NJ"), ("10801", "New Rochelle, NY"))
+
+_REGION = gas_region.get()
+COSTCOS = _REGION["costcos"]
 HOME_ZIP = "06854"
-NJ_COSTCO_ZIPS = ("07002", "07608")    # Bayonne, Teterboro
+NJ_COSTCO_ZIPS = _REGION["trend_costco_zips"]    # nj: Bayonne, Teterboro; ct_ny: the region's Costcos (name kept for the page)
 TREND_DAYS = 90
 TOP_PER_AREA = 5
 STATION_FIELDS = ("name", "price", "net_price", "best_card", "card_note", "last_updated", "stale",
@@ -72,7 +76,7 @@ def build(stations: list[dict], fetched_at: datetime, history: list[dict], *, zi
             "low_90d": {"date": low[0], "price": low[1]} if low else None,
             "decision_note": decision_note,
         },
-        "trend": {"norwalk": norwalk, "nj_costco": nj_costco},
+        "trend": {"norwalk": norwalk, "nj_costco": nj_costco, "costco_label": _REGION["trend_label"]},
         "costco": costco,
         "areas": list(areas.values()),
         "prediction_lines": list(prediction_lines),
