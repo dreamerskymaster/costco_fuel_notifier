@@ -110,7 +110,7 @@ Set as repository **Variables** (not secrets), or as env vars locally. All optio
 │   ├── usd_inr_schedule.yml    # USD→INR daily brief (~08:11 ET)
 │   ├── usd_inr_alert.yml       # USD→INR threshold alerts (3-hourly poll)
 │   └── inr_usd_schedule.yml    # INR→USD Credila brief (daily check, sparse emails)
-├── gas_tracker.py          # US fuel tracker, GasBuddy parser & Sheets logger
+├── gas_tracker.py          # US fuel tracker, GasBuddy parser, Sheets logger & Supabase dual-write (`fuel_db.py`)
 ├── gas_cadence.py          # US email gate: weekend alerts + 90-day-low rule (state: data/gas_state.json)
 ├── price_predictor.py      # Self-graded next-day Norwalk price prediction
 ├── us_fuel_forecast.py     # EIA-based week-ahead fill-up outlook (77% vs 56% base rate)
@@ -156,3 +156,19 @@ Run all offline tests with `python -m unittest test_fx_signals test_fx_outbound 
 ## 📄 License
 
 MIT License. Free to use and adapt.
+
+## Supabase fuel schema (dual-write with the Google Sheet)
+
+The US tracker's Sheet logs are also written to Postgres schema `fuel` in the Supabase project "tracker" (`fuel_db.py`):
+
+| Table | Replaces tab | Natural key |
+|---|---|---|
+| `fuel.daily_cheapest` | Sheet1 (day's cheapest changes) | `(day, station, price)` |
+| `fuel.price_log` | Price Log (one row per run, ET minute) | `checked_at` |
+| `fuel.predictions` | Predictions (`price_predictor.FIELDS`) | `(made_on, target)` |
+
+- Role `fuel_writer` has SELECT + INSERT only; RLS is forced with policies for that role alone; `anon`/`authenticated` have nothing. The connection string (Session pooler, user `fuel_writer.<project ref>`) lives only in the `SUPABASE_FUEL_DB_URL` secret.
+- Every write is non-fatal and `ON CONFLICT DO NOTHING`; with the secret unset the whole module is a no-op.
+- `fuel-sheet-import.yml` (manual) copies the existing Sheet tabs in; safe to re-run.
+- **Cutover plan**: dual-write for about one week and compare row counts; then a follow-up PR drops `gspread` and the Sheet calls (`log_to_sheets`, `log_prediction`, `log_price_run`) and the `GCP_SERVICE_ACCOUNT` secret.
+- Merge note: PR #19 also edits `gas_tracker.py`; these changes are four one-line additions, so a rebase should be trivial.

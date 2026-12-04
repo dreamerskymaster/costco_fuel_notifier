@@ -233,3 +233,19 @@ Weighted sums in `fx_signals.py` are written as elementwise product plus reducti
 ### 7. USD→INR: Re-validating the Rules
 
 `fx_backtest.run_backtest(..., rule="model")` vs `rule="percentile"` compares the two. Re-run after any change to `fx_signals.py`. If the percentile rule stops beating the baseline, change the email's framing to match rather than quietly ignoring the finding. `python -m unittest test_fx_signals` covers the model invariants, window rollover and deadline enforcement (21 tests).
+
+## Supabase fuel schema (dual-write with the Google Sheet)
+
+The US tracker's Sheet logs are also written to Postgres schema `fuel` in the Supabase project "tracker" (`fuel_db.py`):
+
+| Table | Replaces tab | Natural key |
+|---|---|---|
+| `fuel.daily_cheapest` | Sheet1 (day's cheapest changes) | `(day, station, price)` |
+| `fuel.price_log` | Price Log (one row per run, ET minute) | `checked_at` |
+| `fuel.predictions` | Predictions (`price_predictor.FIELDS`) | `(made_on, target)` |
+
+- Role `fuel_writer` has SELECT + INSERT only; RLS is forced with policies for that role alone; `anon`/`authenticated` have nothing. The connection string (Session pooler, user `fuel_writer.<project ref>`) lives only in the `SUPABASE_FUEL_DB_URL` secret.
+- Every write is non-fatal and `ON CONFLICT DO NOTHING`; with the secret unset the whole module is a no-op.
+- `fuel-sheet-import.yml` (manual) copies the existing Sheet tabs in; safe to re-run.
+- **Cutover plan**: dual-write for about one week and compare row counts; then a follow-up PR drops `gspread` and the Sheet calls (`log_to_sheets`, `log_prediction`, `log_price_run`) and the `GCP_SERVICE_ACCOUNT` secret.
+- Merge note: PR #19 also edits `gas_tracker.py`; these changes are four one-line additions, so a rebase should be trivial.

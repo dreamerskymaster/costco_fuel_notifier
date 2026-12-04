@@ -16,6 +16,7 @@ import requests
 import gspread
 import re
 
+import fuel_db
 import gas_cadence
 import gas_dashboard
 import gas_snapshot
@@ -552,6 +553,7 @@ def log_price_run(stations, mode: str, emailed: str) -> bool:
         round(ct["net_price"] - nj["net_price"], 3) if nj and ct else "",
         emailed or "no",
     ]
+    fuel_db.log_price_run(row)  # Supabase dual-write (non-fatal, no-op without SUPABASE_FUEL_DB_URL)
     try:
         book = _open_spreadsheet(gspread.service_account(filename=SERVICE_ACCOUNT_FILE))
         try:
@@ -618,6 +620,7 @@ async def main():
 
     us_fuel_forecast.record_stations(stations, today)
     log_to_sheets(stations)
+    fuel_db.log_daily_cheapest(today, stations[0]["name"], stations[0]["zip"], stations[0]["price"])  # Supabase dual-write
 
     try:
         outlook = us_fuel_forecast.forecast(
@@ -634,6 +637,7 @@ async def main():
     if graded:
         print(f"Prediction graded: {graded['note']}")
         log_prediction(graded)
+        fuel_db.log_prediction(graded)
     prediction_lines = price_predictor.summary_lines(graded, made, learned)
 
     subject, text_summary, html_content = build_email_content(stations, mode, outlook, prediction_lines,
