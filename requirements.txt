@@ -6,3 +6,4 @@ backoff
 aiofiles
 numpy
 certifi
+psycopg[binary]

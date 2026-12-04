@@ -236,3 +236,19 @@ Weighted sums in `fx_signals.py` are written as elementwise product plus reducti
 
 ## 3.6 Region switch (2026-12-04)
 `gas_region.py` defines `REGIONS` (`ct_ny`, `nj`): ZIP list, ZIP metadata, the Costco rows the dashboard and email show, the Costco trend ZIPs and which commute modes may email. `gas_tracker`, `gas_dashboard` and `gas_cadence` read it once at import (`DEFAULT_REGION`, overridden by `GAS_REGION`). The fetch, the cloud run and the PC all share the repo default, so one line flips them together. In `ct_ny` the digest ranks Costco first and adds a 7-Eleven/Speedway line plus a pointer to their rewards apps; in `nj` the Norwalk-vs-NJ digest is unchanged apart from that same deals note.
+
+## Supabase fuel schema (dual-write with the Google Sheet)
+
+The US tracker's Sheet logs are also written to Postgres schema `fuel` in the Supabase project "tracker" (`fuel_db.py`):
+
+| Table | Replaces tab | Natural key |
+|---|---|---|
+| `fuel.daily_cheapest` | Sheet1 (day's cheapest changes) | `(day, station, price)` |
+| `fuel.price_log` | Price Log (one row per run, ET minute) | `checked_at` |
+| `fuel.predictions` | Predictions (`price_predictor.FIELDS`) | `(made_on, target)` |
+
+- Role `fuel_writer` has SELECT + INSERT only; RLS is forced with policies for that role alone; `anon`/`authenticated` have nothing. The connection string (Session pooler, user `fuel_writer.<project ref>`) lives only in the `SUPABASE_FUEL_DB_URL` secret.
+- Every write is non-fatal and `ON CONFLICT DO NOTHING`; with the secret unset the whole module is a no-op.
+- `fuel-sheet-import.yml` (manual) copies the existing Sheet tabs in; safe to re-run.
+- **Cutover plan**: dual-write for about one week and compare row counts; then a follow-up PR drops `gspread` and the Sheet calls (`log_to_sheets`, `log_prediction`, `log_price_run`) and the `GCP_SERVICE_ACCOUNT` secret.
+- Merge note: PR #19 also edits `gas_tracker.py`; these changes are four one-line additions, so a rebase should be trivial.

@@ -64,6 +64,7 @@ jobs:
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           GAS_SNAPSHOT: data/gas_snapshot.json
+          SUPABASE_FUEL_DB_URL: ${{ secrets.SUPABASE_FUEL_DB_URL }}
         run: python gas_tracker.py
 
       - name: Commit price history
