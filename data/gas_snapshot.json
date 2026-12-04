@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T13:15:08+00:00",
+ "fetched_at": "2026-12-04T16:15:11+00:00",
  "source": "mac",
  "stations": [
   {
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 04, 07:41 AM",
+   "last_updated": "Dec 04, 10:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608"
   },
@@ -75,6 +75,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07047"
   },
   {
+   "name": "Costco",
+   "zip": "07002",
+   "city": "Bayonne",
+   "state": "NJ",
+   "area_label": "Bayonne (Costco / ~4 mi South)",
+   "distance": "N/A",
+   "price": 3.39,
+   "formatted_price": "$3.39",
+   "best_card": "Citi Costco (4%)",
+   "net_price": 3.25,
+   "formatted_net_price": "$3.25",
+   "card_note": "Visa Only",
+   "stale": false,
+   "last_updated": "Dec 04, 11:04 AM",
+   "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002"
+  },
+  {
    "name": "QuickChek",
    "zip": "07657",
    "city": "Ridgefield",
@@ -88,7 +106,7 @@
    "formatted_net_price": "$3.28",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 07:01 AM",
+   "last_updated": "Dec 04, 10:00 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657"
   },
@@ -105,7 +123,7 @@
    "net_price": 3.29,
    "formatted_net_price": "$3.29",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 10:25 PM",
    "waze_link": "https://waze.com/ul?q=Delta+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07047"
@@ -145,24 +163,6 @@
    "last_updated": "Dec 03, 05:43 PM",
    "waze_link": "https://waze.com/ul?q=Lukoil+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Lukoil+07601"
-  },
-  {
-   "name": "Costco",
-   "zip": "07002",
-   "city": "Bayonne",
-   "state": "NJ",
-   "area_label": "Bayonne (Costco / ~4 mi South)",
-   "distance": "N/A",
-   "price": 3.45,
-   "formatted_price": "$3.45",
-   "best_card": "Citi Costco (4%)",
-   "net_price": 3.31,
-   "formatted_net_price": "$3.31",
-   "card_note": "Visa Only",
-   "stale": false,
-   "last_updated": "Dec 04, 07:04 AM",
-   "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002"
   },
   {
    "name": "Fuel Express",
@@ -250,7 +250,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 07:01 AM",
+   "last_updated": "Dec 04, 10:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601"
   },
@@ -393,7 +393,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 10:40 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+07601"
@@ -411,8 +411,8 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 04, 05:42 AM",
+   "stale": true,
+   "last_updated": "Dec 03, 12:13 PM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
   },
@@ -429,7 +429,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 09:10 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07306"
@@ -465,7 +465,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 10:40 PM",
    "waze_link": "https://waze.com/ul?q=Delta+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07002"
@@ -484,7 +484,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 07:01 AM",
+   "last_updated": "Dec 04, 10:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002"
   },
@@ -555,7 +555,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 10:40 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06854"
@@ -843,7 +843,7 @@
    "net_price": 3.6,
    "formatted_net_price": "$3.60",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 10:00 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07002"
@@ -951,7 +951,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 09:59 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
