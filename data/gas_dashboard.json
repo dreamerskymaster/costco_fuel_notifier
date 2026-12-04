@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-04T04:15:11+00:00",
- "generated_at": "2026-12-04T04:15:38+00:00",
+ "fetched_at": "2026-12-04T07:15:10+00:00",
+ "generated_at": "2026-12-04T07:15:34+00:00",
  "best": {
   "name": "Costco",
   "price": 3.39,
   "net_price": 3.25,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Dec 03, 09:06 PM",
+  "last_updated": "Dec 04, 01:06 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
   "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
@@ -29,7 +29,7 @@
    "date": "2026-12-03",
    "price": 3.65
   },
-  "decision_note": "Norwalk $3.650/gal is the lowest in 49 logged days (previous low $3.690)"
+  "decision_note": "no new Norwalk low"
  },
  "trend": {
   "norwalk": [
@@ -231,6 +231,10 @@
    ],
    [
     "2026-12-03",
+    3.65
+   ],
+   [
+    "2026-12-04",
     3.65
    ]
   ],
@@ -454,6 +458,10 @@
    [
     "2026-12-03",
     3.39
+   ],
+   [
+    "2026-12-04",
+    3.39
    ]
   ]
  },
@@ -466,7 +474,7 @@
    "net_price": 3.25,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 09:06 PM",
+   "last_updated": "Dec 04, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -479,7 +487,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 03, 09:06 PM",
+   "last_updated": "Dec 04, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -589,7 +597,7 @@
      "net_price": 3.28,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:04 PM",
+     "last_updated": "Dec 04, 01:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657",
      "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes"
@@ -617,7 +625,7 @@
      "net_price": 3.25,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 09:06 PM",
+     "last_updated": "Dec 04, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608",
      "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes"
@@ -656,21 +664,10 @@
      "net_price": 3.39,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:32 PM",
+     "last_updated": "Dec 04, 01:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601",
      "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes"
-    },
-    {
-     "name": "Unbranded",
-     "price": 3.55,
-     "net_price": 3.41,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 12:48 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Unbranded+07601",
-     "waze_link": "https://waze.com/ul?q=Unbranded+07601&navigate=yes"
     },
     {
      "name": "Wawa",
@@ -682,6 +679,17 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Wawa+07601",
      "waze_link": "https://waze.com/ul?q=Wawa+07601&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.59,
+     "net_price": 3.45,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 07:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07601",
+     "waze_link": "https://waze.com/ul?q=BP+07601&navigate=yes"
     }
    ]
   },
@@ -801,17 +809,6 @@
      "waze_link": "https://waze.com/ul?q=Exxon+07306&navigate=yes"
     },
     {
-     "name": "Broadway Diesel & Gas",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 02:01 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306",
-     "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes"
-    },
-    {
      "name": "Exxon",
      "price": 3.59,
      "net_price": 3.45,
@@ -832,6 +829,17 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Lukoil+07306",
      "waze_link": "https://waze.com/ul?q=Lukoil+07306&navigate=yes"
+    },
+    {
+     "name": "Shell",
+     "price": 3.65,
+     "net_price": 3.5,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 02:40 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07306",
+     "waze_link": "https://waze.com/ul?q=Shell+07306&navigate=yes"
     }
    ]
   },
@@ -884,7 +892,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 03, 09:06 PM",
+     "last_updated": "Dec 04, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002",
      "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes"
@@ -906,44 +914,44 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 10:06 PM",
+     "last_updated": "Dec 04, 01:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002",
      "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes"
     },
     {
-     "name": "BP",
-     "price": 3.59,
-     "net_price": 3.45,
+     "name": "Exxon",
+     "price": 3.75,
+     "net_price": 3.6,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 12:18 PM",
+     "last_updated": "Dec 03, 10:00 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07002",
+     "waze_link": "https://waze.com/ul?q=Exxon+07002&navigate=yes"
+    },
+    {
+     "name": "BP",
+     "price": 3.79,
+     "net_price": 3.64,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 03, 07:40 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002",
      "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes"
-    },
-    {
-     "name": "Shell",
-     "price": 3.69,
-     "net_price": 3.54,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 03, 12:10 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07002",
-     "waze_link": "https://waze.com/ul?q=Shell+07002&navigate=yes"
     }
    ]
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$4.39 (80% range $3.95–$4.83), likely flat."
+  "Tomorrow (Norwalk): ~$3.65 (80% range $2.95–$4.35), likely flat."
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
   "Next week (NY/NJ average): 100% chance prices fall, expected -11.3¢/gal (typical error ±3.1¢). Confidence: High.",
   "Expect about -11¢/gal next week; waiting on a full fill saves ~$2.08. Today's price is already low versus recent weeks, so filling now is reasonable.",
-  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 54 logged days.",
+  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 55 logged days.",
   "Model record since 2008: right 77% of 986 weeks vs 56% for always guessing the usual direction. When it leaned this hard before it was right 92% of 316 weeks."
  ]
 }
