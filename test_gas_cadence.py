@@ -6,8 +6,10 @@ import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 import gas_cadence as gc
+import gas_region
 import price_predictor as pp
 
 MON = date(2026, 10, 12)
@@ -45,13 +47,23 @@ class CadenceTests(unittest.TestCase):
         sat = date(2026, 10, 10)
         self.assertFalse(gc.decide("REGULAR", 3.50, history(30, end=sat), {}, sat).send)
 
+    def test_ct_ny_has_one_friday_fillup_and_no_sunday_alert(self):
+        fri, state = date(2026, 10, 9), {}
+        with mock.patch.object(gc, "WEEKEND_MODES", gas_region.REGIONS["ct_ny"]["weekend_modes"]):
+            d = gc.decide("FRIDAY_FILLUP", 3.95, [], state, fri)
+            self.assertEqual((d.send, d.reason), (True, "weekend"))
+            gc.mark_sent(state, d, "FRIDAY_FILLUP", 3.95, fri)
+            self.assertFalse(gc.decide("FRIDAY_FILLUP", 3.95, [], state, fri).send)
+            self.assertFalse(gc.decide("SUNDAY_RETURN", 3.95, [], state, fri + timedelta(days=2)).send)
+
     def test_weekend_alert_once_per_day(self):
         fri, state = date(2026, 10, 9), {}
-        d = gc.decide("FRIDAY_DEPARTURE", 3.95, [], state, fri)
-        self.assertEqual((d.send, d.reason), (True, "weekend"))
-        gc.mark_sent(state, d, "FRIDAY_DEPARTURE", 3.95, fri)
-        self.assertFalse(gc.decide("FRIDAY_DEPARTURE", 3.95, [], state, fri).send)
-        self.assertTrue(gc.decide("SUNDAY_RETURN", 3.95, [], state, fri + timedelta(days=2)).send)
+        with mock.patch.object(gc, "WEEKEND_MODES", gas_region.REGIONS["nj"]["weekend_modes"]):
+            d = gc.decide("FRIDAY_DEPARTURE", 3.95, [], state, fri)
+            self.assertEqual((d.send, d.reason), (True, "weekend"))
+            gc.mark_sent(state, d, "FRIDAY_DEPARTURE", 3.95, fri)
+            self.assertFalse(gc.decide("FRIDAY_DEPARTURE", 3.95, [], state, fri).send)
+            self.assertTrue(gc.decide("SUNDAY_RETURN", 3.95, [], state, fri + timedelta(days=2)).send)
 
     def test_force_always_sends(self):
         self.assertTrue(gc.decide("REGULAR", None, [], {}, MON, force=True).send)

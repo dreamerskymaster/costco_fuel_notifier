@@ -233,3 +233,6 @@ Weighted sums in `fx_signals.py` are written as elementwise product plus reducti
 ### 7. USD→INR: Re-validating the Rules
 
 `fx_backtest.run_backtest(..., rule="model")` vs `rule="percentile"` compares the two. Re-run after any change to `fx_signals.py`. If the percentile rule stops beating the baseline, change the email's framing to match rather than quietly ignoring the finding. `python -m unittest test_fx_signals` covers the model invariants, window rollover and deadline enforcement (21 tests).
+
+## 3.6 Region switch (2026-12-04)
+`gas_region.py` defines `REGIONS` (`ct_ny`, `nj`): ZIP list, ZIP metadata, the Costco rows the dashboard and email show, the Costco trend ZIPs and which commute modes may email. `gas_tracker`, `gas_dashboard` and `gas_cadence` read it once at import (`DEFAULT_REGION`, overridden by `GAS_REGION`). The fetch, the cloud run and the PC all share the repo default, so one line flips them together. In `ct_ny` the digest ranks Costco first and adds a 7-Eleven/Speedway line plus a pointer to their rewards apps; in `nj` the Norwalk-vs-NJ digest is unchanged apart from that same deals note.

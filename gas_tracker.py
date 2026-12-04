@@ -22,42 +22,17 @@ import gas_snapshot
 import price_predictor
 import us_fuel_forecast
 import email_thread  # shared threading + rate-change gating
+import gas_region
 
 # --- CONFIGURATION ---
-# Commute corridor: Norwalk, CT (Home) -> Stamford -> New Rochelle -> GWB/Route 46 -> Tonnelle Ave (US-1&9) -> Jersey City (Westside Ave) -> Bayonne
-# Covers Costco locations + top Northern NJ high-volume discounters (Fuel 4, Delta, Wawa, QuickChek, US Gas, Lukoil, Speedway)
-ZIP_CODES = [
-    # CT Home / Origin
-    "06854",  # Norwalk (Home)
-    "06901",  # Stamford (I-95)
-    # NY Corridor
-    "10801",  # New Rochelle (Costco NY)
-    # NJ GWB & Route 46 Descent (Non-Toll GWB Exit)
-    "07657",  # Ridgefield (US-1&9 / Rt 46 - US Gas, Delta, QuickChek)
-    "07608",  # Teterboro (Costco NJ)
-    "07601",  # Hackensack (Rt 17 Corridor - Fuel 4, QuickChek)
-    # NJ US-1&9 / Tonnelle Ave Non-Toll Route into Jersey City
-    "07047",  # North Bergen (Tonnelle Ave / Wawa, Delta, BP)
-    # NJ Jersey City & Neighboring Westside Commute Zones
-    "07032",  # Kearny (Rt 7 / Passaic Ave - 2 mi West of Westside Ave)
-    "07306",  # Jersey City (Westside Ave / JFK Blvd / Lukoil)
-    "07305",  # Jersey City (Route 440 Corridor / Speedway)
-    "07002",  # Bayonne (Costco NJ - ~4.5 mi South of Westside Ave)
-]
-
-ZIP_META = {
-    "06854": {"city": "Norwalk", "state": "CT", "label": "Norwalk (Home)"},
-    "06901": {"city": "Stamford", "state": "CT", "label": "Stamford (I-95)"},
-    "10801": {"city": "New Rochelle", "state": "NY", "label": "New Rochelle (Costco)"},
-    "07657": {"city": "Ridgefield", "state": "NJ", "label": "Ridgefield (Rt 46 / GWB Exit)"},
-    "07608": {"city": "Teterboro", "state": "NJ", "label": "Teterboro (Costco)"},
-    "07601": {"city": "Hackensack", "state": "NJ", "label": "Hackensack (Rt 17 Corridor)"},
-    "07047": {"city": "North Bergen", "state": "NJ", "label": "North Bergen (Tonnelle Ave)"},
-    "07032": {"city": "Kearny", "state": "NJ", "label": "Kearny (Rt 7 / ~2 mi West)"},
-    "07306": {"city": "Jersey City", "state": "NJ", "label": "Jersey City (Westside Ave)"},
-    "07305": {"city": "Jersey City", "state": "NJ", "label": "Jersey City (Route 440)"},
-    "07002": {"city": "Bayonne", "state": "NJ", "label": "Bayonne (Costco / ~4 mi South)"},
-}
+# The watched area is a switch (gas_region.py, GAS_REGION): "ct_ny" (default since 2026-12-04: Costco gas near
+# Norwalk / Milford CT and nearby NY) or "nj" (the Norwalk -> Jersey City corridor with Northern NJ discounters).
+REGION = gas_region.get()
+ZIP_CODES = REGION["zip_codes"]
+ZIP_META = REGION["zip_meta"]
+# Brands worth a line of their own: Costco (4% Citi) and the two chains whose phone-number deals the repo can't see.
+HIGHLIGHT_BRANDS = ("7-eleven", "speedway")
+DEALS_NOTE = "Check the 7-Eleven (7Rewards) / Speedy Rewards app for your personal deals."
 
 JERSEY_CITY_DEST = "850 Westside Ave, Jersey City, NJ"
 NORWALK_ORIGIN = "Norwalk, CT"
@@ -163,6 +138,11 @@ def get_commute_mode() -> str:
     - Otherwise: REGULAR
     """
     env_mode = (os.environ.get("COMMUTE_MODE") or "").strip().lower()
+    if gas_region.name() == "ct_ny":   # no NJ trips: one Friday fill-up check, no Sunday alert
+        if env_mode in ["friday", "friday_fillup", "friday_departure"]:
+            return "FRIDAY_FILLUP"
+        now_et = datetime.now(ET)
+        return "FRIDAY_FILLUP" if now_et.weekday() == 4 and 12 <= now_et.hour < 19 else "REGULAR"
     if env_mode in ["friday", "friday_departure"]:
         return "FRIDAY_DEPARTURE"
     if env_mode in ["sunday", "sunday_return"]:
@@ -344,15 +324,61 @@ def log_to_sheets(stations):
 
 def _headline(mode: str, decision=None) -> tuple[str, str | None]:
     """One line saying why this email exists, plus an optional route link."""
+    if mode == "FRIDAY_FILLUP":
+        return "Friday fill-up check: Costco gas near you first.", None
     if mode == "FRIDAY_DEPARTURE":
         return "Friday departure: fill up in NJ, not CT. Toll-free route:", ROUTE_NON_TOLL_FRIDAY
     if mode == "SUNDAY_RETURN":
         return "Sunday return: top off in NJ before crossing back. Toll-minimised route:", ROUTE_NON_TOLL_SUNDAY
     if decision is not None and decision.reason == "low":
         return f"New low: {decision.note}.", None
+    where = "corridor" if gas_region.name() == "nj" else "CT/NY"
     if decision is not None and decision.reason == "force":
-        return "Manual run: corridor prices right now.", None
-    return "Corridor prices right now.", None
+        return f"Manual run: {where} prices right now.", None
+    return f"{where[0].upper()}{where[1:]} prices right now.", None
+
+
+def _cheapest(stations, pred):
+    found = [s for s in stations if pred(s)]
+    return min(found, key=lambda s: s["net_price"]) if found else None
+
+
+def _brand_line(stations) -> str:
+    """Cheapest listed 7-Eleven and Speedway, so Ajith knows where to open the rewards app."""
+    parts = []
+    for brand in HIGHLIGHT_BRANDS:
+        s = _cheapest(stations, lambda s: brand in s["name"].lower())
+        if s:
+            parts.append(f"{s['name']} {s['formatted_price']} ({s['area_label']})")
+    return ("Deal chains: " + "; ".join(parts) + ".") if parts else ""
+
+
+def _ct_ny_lines(stations) -> tuple[str, list[str]]:
+    """CT/NY mode: the best Costco fill, one line of every Costco price, the 7-Eleven/Speedway line and the deals note."""
+    costco_zips = {z for z, _ in REGION["costcos"]}
+    costcos = [s for s in stations if "costco" in s["name"].lower() and s["zip"] in costco_zips]
+    best_costco = min(costcos, key=lambda s: s["net_price"]) if costcos else None
+    other = _cheapest(stations, lambda s: "costco" not in s["name"].lower())
+    if best_costco:
+        best = (f"Best Costco: {best_costco['area_label']}: {best_costco['formatted_net_price']} net "
+                f"with {best_costco['best_card']}")
+        if other:
+            best += f"; best non-Costco {other['formatted_net_price']} ({other['name']}, {other['area_label']})."
+        else:
+            best += "."
+    else:
+        cheapest = stations[0]
+        best = (f"No current Costco price; cheapest is {cheapest['name']}, {cheapest['area_label']}: "
+                f"{cheapest['formatted_net_price']} net.")
+    by_zip = {}
+    for s in costcos:
+        if s["zip"] not in by_zip or s["net_price"] < by_zip[s["zip"]]["net_price"]:
+            by_zip[s["zip"]] = s
+    costco_line = "Costco: " + " · ".join(
+        f"{where} {by_zip[z]['formatted_price']}" if z in by_zip else f"{where} n/a"
+        for z, where in REGION["costcos"]) + " (listed)."
+    return best, [costco_line, *[x for x in (_brand_line(stations),) if x], DEALS_NOTE]
+
 
 
 def _record_line(outlook=None, learned=None) -> str:
@@ -389,13 +415,21 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
         subject = f"⛽ Fuel Digest: Norwalk ↔ Jersey City Corridor ({VEHICLE_NAME})"
 
     headline, route = _headline(mode, decision)
-    if lowest_nj:
+    ct_ny = gas_region.name() == "ct_ny"
+    if ct_ny:
+        best, extra_lines = _ct_ny_lines(stations)
+        subject = (f"⛽ Friday Fill-up: Costco & CT/NY gas ({VEHICLE_NAME})" if mode == "FRIDAY_FILLUP"
+                   else f"⛽ Fuel Digest: {REGION['name']} ({VEHICLE_NAME})")
+    elif lowest_nj:
         best = (f"Best fill: {lowest_nj['name']}, {lowest_nj['area_label']}: {lowest_nj['formatted_net_price']} net "
                 f"with {lowest_nj['best_card']}")
         best += (f"; best CT {lowest_ct['formatted_net_price']}; saves ${tank_savings:.2f} a tank."
                  if lowest_ct else "; no current CT price.")
     else:
         best = "Best fill: no current NJ price."
+    if not ct_ny:
+        extra_lines = [_brand_line(stations), DEALS_NOTE]
+        extra_lines = [x for x in extra_lines if x]
     outlook_lines = []
     if outlook is not None:
         outlook_lines.append(us_fuel_forecast.next_week_line(outlook))
@@ -404,7 +438,7 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
     top = stations[:5]
 
     # ---- plain text
-    text = [headline + (f" {route}" if route else ""), best, *outlook_lines, "", "Top 5 (net of card reward):"]
+    text = [headline + (f" {route}" if route else ""), best, *extra_lines, *outlook_lines, "", "Top 5 (net of card reward):"]
     for i, s in enumerate(top, 1):
         text.append(f"{i}. {s['name']}, {s['area_label']}: {s['formatted_net_price']} net "
                     f"(listed {s['formatted_price']}, {s['best_card']}) {s['maps_link']}")
@@ -425,7 +459,7 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
           <td class="gb-nav" style="padding:8px 18px 8px 8px;text-align:right;white-space:nowrap;"><a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;font-size:11px;">Maps</a></td>
         </tr>""" for s in top)
     para = "margin:0 0 6px 0;"
-    outlook_html = "".join(f"<p style='{para}'>{esc(line)}</p>" for line in outlook_lines)
+    outlook_html = "".join(f"<p style='{para}'>{esc(line)}</p>" for line in [*extra_lines, *outlook_lines])
     html_content = f"""<!DOCTYPE html>
 <html>
   <head>
@@ -434,7 +468,7 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
   </head>
   <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#334155;margin:0;padding:12px;background-color:#f8fafc;">
     <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;">
-      <div style="background:#0369a1;padding:12px 18px;color:#ffffff;font-size:15px;font-weight:800;">⛽ Fuel Digest · Norwalk ↔ Jersey City</div>
+      <div style="background:#0369a1;padding:12px 18px;color:#ffffff;font-size:15px;font-weight:800;">⛽ Fuel Digest · {esc(REGION['name'])}</div>
       <div style="padding:14px 18px;font-size:13px;line-height:1.5;">
         <p style="{para}font-weight:700;color:#0f172a;">{esc(headline)}{route_html}</p>
         <p style="{para}">{esc(best)}</p>
@@ -588,12 +622,20 @@ async def main():
         fetched_at = datetime.fromisoformat(snap["fetched_at"])
         print(f"Using {len(stations)} station prices the Mac fetched {hours * 60:.0f} min ago.")
     else:
-        print("Fetching gas prices across Norwalk -> Jersey City corridor...")
+        print(f"Fetching gas prices for region {gas_region.name()} ({len(ZIP_CODES)} ZIPs)...")
         stations = await fetch_gas_prices()
         fetched_at = datetime.now(timezone.utc)
     if not stations:
         print("No stations found.")
         return 1
+    in_area = [s for s in stations if s.get("zip") in ZIP_CODES]
+    if len(in_area) < len(stations):
+        print(f"Ignoring {len(stations) - len(in_area)} stations outside region {gas_region.name()} "
+              f"(an older snapshot, until the PC's next fetch).")
+    if not in_area:
+        print(f"No stations in region {gas_region.name()} yet; waiting for the PC's next fetch. Nothing logged or sent.")
+        return 0
+    stations = in_area
     # Only current prices reach the email, dashboard, Sheet and history: GasBuddy keeps showing a
     # station's last report for days, and Ajith asked that old ones never be shown.
     fresh = [s for s in stations if not s.get("stale")]

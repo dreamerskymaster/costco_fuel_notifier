@@ -250,19 +250,20 @@ function render(b, snap, email) {
     `<div class="card"><p class="note">The email view appears after the next cloud run.</p></div>`);
 
   const trend = b.trend || {};
+  const costcoLabel = esc(trend.costco_label || "NJ Costco");
   parts.push(`<section class="card"><h2>Cheapest regular, last 90 days</h2>
-    <div class="legend"><span style="--c:${c1}">Norwalk</span><span style="--c:${c2}">NJ Costco</span></div>
+    <div class="legend"><span style="--c:${c1}">Norwalk</span><span style="--c:${c2}">${costcoLabel}</span></div>
     <div class="chart" id="trend"></div>
     <details><summary>Show as a table</summary><table id="trend-table"></table></details>
   </section>`);
   $("#app").innerHTML = parts.join("");
   if (email) mountEmail($("#email"), email);
 
-  const series = [{name: "Norwalk", color: c1, points: trend.norwalk || []}, {name: "NJ Costco", color: c2, points: trend.nj_costco || []}];
+  const series = [{name: "Norwalk", color: c1, points: trend.norwalk || []}, {name: costcoLabel, color: c2, points: trend.nj_costco || []}];
   chart($("#trend"), series);
   const nj = new Map(trend.nj_costco || []), nw = new Map(trend.norwalk || []);
   const days = [...new Set([...nw.keys(), ...nj.keys()])].sort().reverse();
-  $("#trend-table").innerHTML = `<tr><th>Day</th><th>Norwalk</th><th>NJ Costco</th></tr>` +
+  $("#trend-table").innerHTML = `<tr><th>Day</th><th>Norwalk</th><th>${costcoLabel}</th></tr>` +
     days.map(d => `<tr><td>${fmtDay(d)}</td><td>${usd(nw.get(d), 3)}</td><td>${usd(nj.get(d), 3)}</td></tr>`).join("");
 
   $("#foot").innerHTML = `Prices fetched ${esc(new Date(b.fetched_at).toLocaleString())} by the Mac · GasBuddy community reports ·
