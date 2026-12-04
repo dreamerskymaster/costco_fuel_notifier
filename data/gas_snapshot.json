@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T10:15:08+00:00",
+ "fetched_at": "2026-12-04T13:15:08+00:00",
  "source": "mac",
  "stations": [
   {
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 04, 05:04 AM",
+   "last_updated": "Dec 04, 07:41 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07608&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07608"
   },
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.28",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 04:03 AM",
+   "last_updated": "Dec 04, 07:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07657&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07657"
   },
@@ -141,7 +141,7 @@
    "net_price": 3.31,
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 05:43 PM",
    "waze_link": "https://waze.com/ul?q=Lukoil+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Lukoil+07601"
@@ -160,7 +160,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 04, 05:04 AM",
+   "last_updated": "Dec 04, 07:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+07002"
   },
@@ -196,7 +196,7 @@
    "formatted_net_price": "$3.33",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 09:35 PM",
+   "last_updated": "Dec 04, 07:17 AM",
    "waze_link": "https://waze.com/ul?q=Fuel+Stop+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+Stop+07047"
   },
@@ -219,6 +219,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+07601"
   },
   {
+   "name": "Broadway Diesel & Gas",
+   "zip": "07306",
+   "city": "Jersey City",
+   "state": "NJ",
+   "area_label": "Jersey City (Westside Ave)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 04, 06:03 AM",
+   "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306"
+  },
+  {
    "name": "QuickChek",
    "zip": "07601",
    "city": "Hackensack",
@@ -232,7 +250,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 04:03 AM",
+   "last_updated": "Dec 04, 07:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07601"
   },
@@ -249,8 +267,8 @@
    "net_price": 3.39,
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 05:49 AM",
+   "stale": false,
+   "last_updated": "Dec 04, 05:41 AM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
   },
@@ -268,7 +286,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 06:36 PM",
+   "last_updated": "Dec 04, 05:37 AM",
    "waze_link": "https://waze.com/ul?q=Fuel+4+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Fuel+4+07306"
   },
@@ -322,7 +340,7 @@
    "formatted_net_price": "$3.43",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 06:34 PM",
+   "last_updated": "Dec 04, 05:38 AM",
    "waze_link": "https://waze.com/ul?q=Exxon+07306&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07306"
   },
@@ -339,8 +357,8 @@
    "net_price": 3.44,
    "formatted_net_price": "$3.44",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 05:36 AM",
+   "stale": false,
+   "last_updated": "Dec 04, 05:30 AM",
    "waze_link": "https://waze.com/ul?q=Speedway+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Speedway+07305"
   },
@@ -357,7 +375,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=BP+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07601"
@@ -393,28 +411,10 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 05:50 AM",
+   "stale": false,
+   "last_updated": "Dec 04, 05:42 AM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
-  },
-  {
-   "name": "Broadway Diesel & Gas",
-   "zip": "07306",
-   "city": "Jersey City",
-   "state": "NJ",
-   "area_label": "Jersey City (Westside Ave)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.45,
-   "formatted_net_price": "$3.45",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 02:01 PM",
-   "waze_link": "https://waze.com/ul?q=Broadway+Diesel+%26+Gas+07306&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Broadway+Diesel+%26+Gas+07306"
   },
   {
    "name": "Exxon",
@@ -484,7 +484,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 04, 04:03 AM",
+   "last_updated": "Dec 04, 07:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+07002"
   },
@@ -501,8 +501,8 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 12:18 PM",
+   "stale": false,
+   "last_updated": "Dec 04, 06:09 AM",
    "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
   },
@@ -520,7 +520,7 @@
    "formatted_net_price": "$3.47",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 06:41 PM",
+   "last_updated": "Dec 04, 05:41 AM",
    "waze_link": "https://waze.com/ul?q=Shell+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07047"
   },
@@ -633,24 +633,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07306"
   },
   {
-   "name": "BP",
-   "zip": "07002",
-   "city": "Bayonne",
-   "state": "NJ",
-   "area_label": "Bayonne (Costco / ~4 mi South)",
-   "distance": "N/A",
-   "price": 3.65,
-   "formatted_price": "$3.65",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.5,
-   "formatted_net_price": "$3.50",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 03, 06:11 AM",
-   "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
-  },
-  {
    "name": "CITGO",
    "zip": "07047",
    "city": "North Bergen",
@@ -664,7 +646,7 @@
    "formatted_net_price": "$3.52",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 09:39 PM",
+   "last_updated": "Dec 04, 07:17 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+07047"
   },
@@ -681,7 +663,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 07:49 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
@@ -699,7 +681,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07601"
@@ -717,8 +699,8 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 09:40 PM",
+   "stale": false,
+   "last_updated": "Dec 04, 08:10 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+07601&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+07601"
   },
@@ -759,6 +741,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+07002"
   },
   {
+   "name": "BP",
+   "zip": "07002",
+   "city": "Bayonne",
+   "state": "NJ",
+   "area_label": "Bayonne (Costco / ~4 mi South)",
+   "distance": "N/A",
+   "price": 3.69,
+   "formatted_price": "$3.69",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.54,
+   "formatted_net_price": "$3.54",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 04, 05:16 AM",
+   "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
+  },
+  {
    "name": "Exxon",
    "zip": "07657",
    "city": "Ridgefield",
@@ -789,7 +789,7 @@
    "net_price": 3.58,
    "formatted_net_price": "$3.58",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 06:40 PM",
    "waze_link": "https://waze.com/ul?q=BP+07047&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07047"
@@ -849,24 +849,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07002"
   },
   {
-   "name": "Exxon",
-   "zip": "07047",
-   "city": "North Bergen",
-   "state": "NJ",
-   "area_label": "North Bergen (Tonnelle Ave)",
-   "distance": "N/A",
-   "price": 3.79,
-   "formatted_price": "$3.79",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.64,
-   "formatted_net_price": "$3.64",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 02, 07:39 AM",
-   "waze_link": "https://waze.com/ul?q=Exxon+07047&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07047"
-  },
-  {
    "name": "Wawa",
    "zip": "07032",
    "city": "Kearny",
@@ -897,28 +879,10 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07305"
-  },
-  {
-   "name": "BP",
-   "zip": "07002",
-   "city": "Bayonne",
-   "state": "NJ",
-   "area_label": "Bayonne (Costco / ~4 mi South)",
-   "distance": "N/A",
-   "price": 3.79,
-   "formatted_price": "$3.79",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.64,
-   "formatted_net_price": "$3.64",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 03, 07:40 PM",
-   "waze_link": "https://waze.com/ul?q=BP+07002&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+07002"
   },
   {
    "name": "Sunoco",
@@ -952,7 +916,7 @@
    "formatted_net_price": "$3.72",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 03, 07:40 PM",
+   "last_updated": "Dec 04, 05:28 AM",
    "waze_link": "https://waze.com/ul?q=GetGo+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=GetGo+07305"
   },
@@ -1041,7 +1005,7 @@
    "net_price": 3.93,
    "formatted_net_price": "$3.93",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+07032&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+07032"
@@ -1131,7 +1095,7 @@
    "net_price": 4.41,
    "formatted_net_price": "$4.41",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 03, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=Valero+07305&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+07305"
