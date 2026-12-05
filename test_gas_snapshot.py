@@ -68,10 +68,12 @@ class SnapshotTests(unittest.TestCase):
         gs.save([station("Shell", "06854", 4.09)], self.path, now=datetime.now(timezone.utc) - timedelta(hours=7))
         with mock.patch.dict(os.environ, {"GAS_SNAPSHOT": str(self.path)}), \
                 mock.patch.object(gas_tracker, "fetch_gas_prices") as fetch, \
-                mock.patch.object(gas_tracker, "log_to_sheets") as sheets:
+                mock.patch.object(gas_tracker, "log_to_sheets") as sheets, \
+                mock.patch.object(gas_tracker.fuel_db, "log_daily_cheapest") as fuel:
             self.assertEqual(asyncio.run(gas_tracker.main()), 1)
         fetch.assert_not_called()
         sheets.assert_not_called()
+        fuel.assert_not_called()
 
     def test_old_prices_never_logged_or_shown(self):
         import gas_tracker
@@ -80,9 +82,11 @@ class SnapshotTests(unittest.TestCase):
         gs.save([old], self.path)
         with mock.patch.dict(os.environ, {"GAS_SNAPSHOT": str(self.path)}), \
                 mock.patch.object(gas_tracker, "log_to_sheets") as sheets, \
+                mock.patch.object(gas_tracker.fuel_db, "log_daily_cheapest") as fuel, \
                 mock.patch.object(gas_tracker.gas_dashboard, "write") as board:
             self.assertEqual(asyncio.run(gas_tracker.main()), 0)       # overnight lull is not a failure
         sheets.assert_not_called()
+        fuel.assert_not_called()
         board.assert_not_called()
 
     def test_watchdog_exit_codes(self):
