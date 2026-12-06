@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T10:15:09+00:00",
+ "fetched_at": "2026-12-06T13:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 05:07 AM",
+   "last_updated": "Dec 06, 07:20 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 05:07 AM",
+   "last_updated": "Dec 06, 07:20 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -57,6 +57,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
   },
   {
+   "name": "Pilot",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.39,
+   "formatted_price": "$3.39",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.25,
+   "formatted_net_price": "$3.25",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 06, 07:31 AM",
+   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
+  },
+  {
    "name": "Sunoco",
    "zip": "06460",
    "city": "Milford",
@@ -75,24 +93,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
   },
   {
-   "name": "Pilot",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 06, 05:03 AM",
-   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
-  },
-  {
    "name": "Costco",
    "zip": "06460",
    "city": "Milford",
@@ -106,7 +106,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 05:07 AM",
+   "last_updated": "Dec 06, 07:15 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -231,7 +231,7 @@
    "net_price": 3.35,
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 05, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=Conoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10573"
@@ -250,7 +250,7 @@
    "formatted_net_price": "$3.35",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 05:07 AM",
+   "last_updated": "Dec 06, 07:20 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -412,7 +412,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 05:01 AM",
+   "last_updated": "Dec 06, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -465,8 +465,8 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 10:34 AM",
+   "stale": false,
+   "last_updated": "Dec 05, 09:10 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
   },
@@ -520,7 +520,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 04:03 AM",
+   "last_updated": "Dec 06, 07:11 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -609,7 +609,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 05, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -813,24 +813,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
   },
   {
-   "name": "Mobil",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.79,
-   "formatted_price": "$3.79",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.64,
-   "formatted_net_price": "$3.64",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 03:10 PM",
-   "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
-  },
-  {
    "name": "CITGO",
    "zip": "06460",
    "city": "Milford",
@@ -849,11 +831,11 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
-   "name": "CITGO",
-   "zip": "10954",
-   "city": "Nanuet",
-   "state": "NY",
-   "area_label": "Nanuet (Costco)",
+   "name": "Mobil",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
    "distance": "N/A",
    "price": 3.79,
    "formatted_price": "$3.79",
@@ -862,9 +844,9 @@
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
    "stale": true,
-   "last_updated": "Dec 04, 07:46 AM",
-   "waze_link": "https://waze.com/ul?q=CITGO+10954&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10954"
+   "last_updated": "Dec 04, 03:10 PM",
+   "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
   },
   {
    "name": "Conoco",
@@ -1005,7 +987,7 @@
    "net_price": 3.93,
    "formatted_net_price": "$3.93",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 05, 07:06 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
@@ -1077,7 +1059,7 @@
    "net_price": 4.12,
    "formatted_net_price": "$4.12",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 05, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
