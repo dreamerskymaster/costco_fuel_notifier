@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T16:15:12+00:00",
+ "fetched_at": "2026-12-06T19:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:05 AM",
+   "last_updated": "Dec 06, 02:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:05 AM",
+   "last_updated": "Dec 06, 02:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -75,24 +75,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
   },
   {
-   "name": "Pilot",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 06, 10:00 AM",
-   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
-  },
-  {
    "name": "Sunoco",
    "zip": "06460",
    "city": "Milford",
@@ -111,6 +93,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
   },
   {
+   "name": "Pilot",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.39,
+   "formatted_price": "$3.39",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.25,
+   "formatted_net_price": "$3.25",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 06, 01:46 PM",
+   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
+  },
+  {
    "name": "CITGO",
    "zip": "06804",
    "city": "Brookfield",
@@ -123,8 +123,8 @@
    "net_price": 3.25,
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 02:53 PM",
+   "stale": false,
+   "last_updated": "Dec 06, 01:34 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
@@ -142,7 +142,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 11:00 AM",
+   "last_updated": "Dec 06, 02:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -183,24 +183,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
   },
   {
-   "name": "CITGO",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.35,
-   "formatted_net_price": "$3.35",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 02:40 PM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
-  },
-  {
    "name": "Cumberland Farms",
    "zip": "06460",
    "city": "Milford",
@@ -217,6 +199,24 @@
    "last_updated": "Dec 06, 08:41 AM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
+  },
+  {
+   "name": "CITGO",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 05, 02:40 PM",
+   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
    "name": "Sunoco",
@@ -304,7 +304,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:05 AM",
+   "last_updated": "Dec 06, 02:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -325,24 +325,6 @@
    "last_updated": "Dec 05, 11:17 AM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
-  },
-  {
-   "name": "Gulf",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.57,
-   "formatted_price": "$3.57",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.43,
-   "formatted_net_price": "$3.43",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 01:53 PM",
-   "waze_link": "https://waze.com/ul?q=Gulf+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+06460"
   },
   {
    "name": "Gulf",
@@ -430,7 +412,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 11:00 AM",
+   "last_updated": "Dec 06, 02:00 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -489,6 +471,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
   },
   {
+   "name": "Sunoco",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 05, 10:34 AM",
+   "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
+  },
+  {
    "name": "CITGO",
    "zip": "10573",
    "city": "Port Chester",
@@ -507,24 +507,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10573"
   },
   {
-   "name": "Sunoco",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.45,
-   "formatted_net_price": "$3.45",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 09:10 PM",
-   "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
-  },
-  {
    "name": "QuickChek",
    "zip": "10954",
    "city": "Nanuet",
@@ -538,7 +520,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 10:00 AM",
+   "last_updated": "Dec 06, 01:00 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -577,24 +559,6 @@
    "last_updated": "Dec 05, 11:25 AM",
    "waze_link": "https://waze.com/ul?q=Gulf+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10954"
-  },
-  {
-   "name": "Cumberland Farms",
-   "zip": "06610",
-   "city": "Bridgeport",
-   "state": "CT",
-   "area_label": "Bridgeport",
-   "distance": "N/A",
-   "price": 3.63,
-   "formatted_price": "$3.63",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.48,
-   "formatted_net_price": "$3.48",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 12:06 PM",
-   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06610&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06610"
   },
   {
    "name": "Atlantis",
@@ -663,8 +627,8 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 10:10 AM",
+   "stale": false,
+   "last_updated": "Dec 06, 01:32 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
   },
@@ -753,8 +717,8 @@
    "net_price": 3.58,
    "formatted_net_price": "$3.58",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 10:23 AM",
+   "stale": false,
+   "last_updated": "Dec 06, 01:34 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
   },
@@ -775,6 +739,24 @@
    "last_updated": "Dec 05, 10:40 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
+  },
+  {
+   "name": "Shell",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.75,
+   "formatted_price": "$3.75",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.6,
+   "formatted_net_price": "$3.60",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 06, 11:34 AM",
+   "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
   {
    "name": "Shell",
@@ -922,24 +904,6 @@
   },
   {
    "name": "Shell",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.89,
-   "formatted_price": "$3.89",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.73,
-   "formatted_net_price": "$3.73",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 12:42 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
-  },
-  {
-   "name": "Shell",
    "zip": "06854",
    "city": "Norwalk",
    "state": "CT",
@@ -951,8 +915,8 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 04:10 PM",
+   "stale": false,
+   "last_updated": "Dec 06, 12:32 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
   },
@@ -987,7 +951,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 12:10 AM",
    "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
