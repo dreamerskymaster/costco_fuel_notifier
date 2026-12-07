@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T01:15:09+00:00",
+ "fetched_at": "2026-12-07T04:15:12+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 08:04 PM",
+   "last_updated": "Dec 06, 10:10 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 08:04 PM",
+   "last_updated": "Dec 06, 10:10 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -69,7 +69,7 @@
    "net_price": 3.25,
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 09:32 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 08:01 PM",
+   "last_updated": "Dec 06, 10:31 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -124,7 +124,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 08:04 PM",
+   "last_updated": "Dec 06, 10:11 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -177,7 +177,7 @@
    "net_price": 3.35,
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 08:41 AM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
@@ -201,24 +201,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
-   "name": "Sunoco",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.35,
-   "formatted_net_price": "$3.35",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 09:41 PM",
-   "waze_link": "https://waze.com/ul?q=Sunoco+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06804"
-  },
-  {
    "name": "Conoco",
    "zip": "10573",
    "city": "Port Chester",
@@ -237,6 +219,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10573"
   },
   {
+   "name": "Stop & Shop",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.39,
+   "formatted_price": "$3.39",
+   "best_card": "Base Rate (1%)",
+   "net_price": 3.36,
+   "formatted_net_price": "$3.36",
+   "card_note": "Supermarket Gas Excluded from 4%/3%",
+   "stale": false,
+   "last_updated": "Dec 06, 08:35 PM",
+   "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460"
+  },
+  {
    "name": "Costco",
    "zip": "10954",
    "city": "Nanuet",
@@ -250,7 +250,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 08:04 PM",
+   "last_updated": "Dec 06, 10:11 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -303,7 +303,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 08:38 AM",
    "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Maui+06460"
@@ -322,9 +322,27 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 08:00 PM",
+   "last_updated": "Dec 06, 10:08 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
+  },
+  {
+   "name": "Winzz",
+   "zip": "06705",
+   "city": "Waterbury",
+   "state": "CT",
+   "area_label": "Waterbury (Costco)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 06, 09:58 PM",
+   "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705"
   },
   {
    "name": "Mobil",
@@ -412,27 +430,9 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 07:01 PM",
+   "last_updated": "Dec 06, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
-  },
-  {
-   "name": "Stop & Shop",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Base Rate (1%)",
-   "net_price": 3.46,
-   "formatted_net_price": "$3.46",
-   "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "stale": false,
-   "last_updated": "Dec 06, 09:33 AM",
-   "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460"
   },
   {
    "name": "Gulf",
@@ -501,7 +501,7 @@
    "net_price": 3.52,
    "formatted_net_price": "$3.52",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 10:25 AM",
    "waze_link": "https://waze.com/ul?q=Ultimate+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Ultimate+10701"
@@ -541,24 +541,6 @@
    "last_updated": "Dec 05, 03:10 PM",
    "waze_link": "https://waze.com/ul?q=Valero+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+06705"
-  },
-  {
-   "name": "Winzz",
-   "zip": "06705",
-   "city": "Waterbury",
-   "state": "CT",
-   "area_label": "Waterbury (Costco)",
-   "distance": "N/A",
-   "price": 3.69,
-   "formatted_price": "$3.69",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.54,
-   "formatted_net_price": "$3.54",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 04, 09:58 PM",
-   "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705"
   },
   {
    "name": "Exxon",
@@ -753,8 +735,8 @@
    "net_price": 3.7,
    "formatted_net_price": "$3.70",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 09:58 PM",
+   "stale": false,
+   "last_updated": "Dec 06, 10:02 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
