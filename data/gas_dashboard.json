@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-07T10:15:08+00:00",
- "generated_at": "2026-12-07T10:15:36+00:00",
+ "fetched_at": "2026-12-07T13:15:10+00:00",
+ "generated_at": "2026-12-07T13:15:37+00:00",
  "best": {
   "name": "Costco",
   "price": 3.19,
   "net_price": 3.06,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Dec 07, 05:04 AM",
+  "last_updated": "Dec 07, 08:07 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
   "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
@@ -265,7 +265,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 07, 04:05 AM",
+   "last_updated": "Dec 07, 07:42 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -278,7 +278,7 @@
    "net_price": 3.06,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 07, 05:04 AM",
+   "last_updated": "Dec 07, 08:07 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -291,7 +291,7 @@
    "net_price": 3.12,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 07, 04:04 AM",
+   "last_updated": "Dec 07, 08:07 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -308,7 +308,7 @@
    "net_price": 3.41,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 07, 04:04 AM",
+   "last_updated": "Dec 07, 08:07 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -325,7 +325,7 @@
      "net_price": 3.25,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 07, 04:02 AM",
+     "last_updated": "Dec 07, 07:19 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -336,7 +336,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 07, 04:05 AM",
+     "last_updated": "Dec 07, 07:42 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -381,7 +381,7 @@
      "net_price": 3.06,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 07, 05:04 AM",
+     "last_updated": "Dec 07, 08:07 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -398,7 +398,7 @@
      "net_price": 3.12,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 07, 04:04 AM",
+     "last_updated": "Dec 07, 08:07 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -413,6 +413,17 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705",
      "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes"
+    },
+    {
+     "name": "Irving",
+     "price": 3.63,
+     "net_price": 3.48,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 07, 06:23 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705",
+     "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes"
     }
    ]
   },
@@ -443,7 +454,7 @@
      "net_price": 3.41,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 07, 04:04 AM",
+     "last_updated": "Dec 07, 08:07 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -454,7 +465,7 @@
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 07, 04:02 AM",
+     "last_updated": "Dec 07, 07:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
