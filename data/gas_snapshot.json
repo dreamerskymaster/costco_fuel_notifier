@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T04:15:12+00:00",
+ "fetched_at": "2026-12-07T07:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:10 PM",
+   "last_updated": "Dec 07, 01:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:10 PM",
+   "last_updated": "Dec 07, 02:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -57,6 +57,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
   },
   {
+   "name": "Pilot",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.39,
+   "formatted_price": "$3.39",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.25,
+   "formatted_net_price": "$3.25",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 07, 01:01 AM",
+   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
+  },
+  {
    "name": "Sunoco",
    "zip": "06460",
    "city": "Milford",
@@ -75,24 +93,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
   },
   {
-   "name": "Pilot",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 06, 10:31 PM",
-   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
-  },
-  {
    "name": "CITGO",
    "zip": "06804",
    "city": "Brookfield",
@@ -105,7 +105,7 @@
    "net_price": 3.25,
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 01:34 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
@@ -124,7 +124,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:11 PM",
+   "last_updated": "Dec 07, 02:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -250,7 +250,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 06, 10:11 PM",
+   "last_updated": "Dec 07, 02:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -430,7 +430,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 06, 10:09 PM",
+   "last_updated": "Dec 07, 01:02 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -519,7 +519,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 01:32 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
@@ -555,8 +555,8 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 04:09 PM",
+   "stale": false,
+   "last_updated": "Dec 07, 12:57 AM",
    "waze_link": "https://waze.com/ul?q=Exxon+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954"
   },
@@ -591,7 +591,7 @@
    "net_price": 3.58,
    "formatted_net_price": "$3.58",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 01:34 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
@@ -627,7 +627,7 @@
    "net_price": 3.6,
    "formatted_net_price": "$3.60",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 11:34 AM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -771,7 +771,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 06, 12:32 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
@@ -829,24 +829,6 @@
    "last_updated": "Dec 05, 07:06 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
-  },
-  {
-   "name": "Sunoco",
-   "zip": "10701",
-   "city": "Yonkers",
-   "state": "NY",
-   "area_label": "Yonkers",
-   "distance": "N/A",
-   "price": 4.09,
-   "formatted_price": "$4.09",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.93,
-   "formatted_net_price": "$3.93",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 12:10 AM",
-   "waze_link": "https://waze.com/ul?q=Sunoco+10701&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10701"
   },
   {
    "name": "Mobil",
