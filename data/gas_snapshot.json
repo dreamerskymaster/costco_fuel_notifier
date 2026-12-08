@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T22:15:09+00:00",
+ "fetched_at": "2026-12-08T01:15:08+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 05:04 PM",
+   "last_updated": "Dec 07, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 05:04 PM",
+   "last_updated": "Dec 07, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -63,14 +63,14 @@
    "state": "CT",
    "area_label": "Milford (Costco)",
    "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
+   "price": 3.36,
+   "formatted_price": "$3.36",
    "best_card": "Citi Costco (4%)",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
+   "net_price": 3.23,
+   "formatted_net_price": "$3.23",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 05:04 PM",
+   "last_updated": "Dec 07, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 04:46 PM",
+   "last_updated": "Dec 07, 07:15 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -201,24 +201,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
   },
   {
-   "name": "Conoco",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.35,
-   "formatted_net_price": "$3.35",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 05:40 PM",
-   "waze_link": "https://waze.com/ul?q=Conoco+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10573"
-  },
-  {
    "name": "Stop & Shop",
    "zip": "06460",
    "city": "Milford",
@@ -250,7 +232,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 05:04 PM",
+   "last_updated": "Dec 07, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -268,7 +250,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 04:00 PM",
+   "last_updated": "Dec 07, 07:31 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -327,24 +309,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705"
   },
   {
-   "name": "Mobil",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.45,
-   "formatted_net_price": "$3.45",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 06, 03:17 PM",
-   "waze_link": "https://waze.com/ul?q=Mobil+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573"
-  },
-  {
    "name": "Sunoco",
    "zip": "10573",
    "city": "Port Chester",
@@ -361,6 +325,24 @@
    "last_updated": "Dec 07, 11:53 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
+  },
+  {
+   "name": "Mobil",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 06, 03:17 PM",
+   "waze_link": "https://waze.com/ul?q=Mobil+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573"
   },
   {
    "name": "BP",
@@ -412,7 +394,7 @@
    "formatted_net_price": "$3.47",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 09:24 AM",
+   "last_updated": "Dec 07, 06:26 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10954"
   },
@@ -447,7 +429,7 @@
    "net_price": 3.48,
    "formatted_net_price": "$3.48",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 07, 06:23 AM",
    "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705"
@@ -469,24 +451,6 @@
    "last_updated": "Dec 07, 10:01 AM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
-  },
-  {
-   "name": "Shell",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.65,
-   "formatted_price": "$3.65",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.5,
-   "formatted_net_price": "$3.50",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 06:10 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
   {
    "name": "Ultimate",
@@ -520,7 +484,7 @@
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 04:39 PM",
+   "last_updated": "Dec 07, 06:28 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954"
   },
@@ -687,24 +651,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
   },
   {
-   "name": "Gulf",
-   "zip": "10701",
-   "city": "Yonkers",
-   "state": "NY",
-   "area_label": "Yonkers",
-   "distance": "N/A",
-   "price": 4.09,
-   "formatted_price": "$4.09",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.93,
-   "formatted_net_price": "$3.93",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 07:06 PM",
-   "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
-  },
-  {
    "name": "Mobil",
    "zip": "10954",
    "city": "Nanuet",
@@ -721,24 +667,6 @@
    "last_updated": "Dec 07, 09:23 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
-  },
-  {
-   "name": "Mobil",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 4.29,
-   "formatted_price": "$4.29",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 4.12,
-   "formatted_net_price": "$4.12",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 07:10 PM",
-   "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
   },
   {
    "name": "Shell",
