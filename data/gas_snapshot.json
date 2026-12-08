@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T01:15:08+00:00",
+ "fetched_at": "2026-12-08T04:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 08:04 PM",
+   "last_updated": "Dec 07, 10:08 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 08:04 PM",
+   "last_updated": "Dec 07, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.23",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 08:04 PM",
+   "last_updated": "Dec 07, 11:05 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 07:15 PM",
+   "last_updated": "Dec 07, 11:01 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -129,24 +129,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
   {
-   "name": "CITGO",
-   "zip": "06610",
-   "city": "Bridgeport",
-   "state": "CT",
-   "area_label": "Bridgeport",
-   "distance": "N/A",
-   "price": 3.47,
-   "formatted_price": "$3.47",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.33,
-   "formatted_net_price": "$3.33",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 11:07 PM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06610&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06610"
-  },
-  {
    "name": "Sinclair",
    "zip": "10573",
    "city": "Port Chester",
@@ -159,8 +141,8 @@
    "net_price": 3.33,
    "formatted_net_price": "$3.33",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 06, 03:16 PM",
+   "stale": false,
+   "last_updated": "Dec 07, 10:16 PM",
    "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
   },
@@ -219,6 +201,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460"
   },
   {
+   "name": "Shell",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.55,
+   "formatted_price": "$3.55",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.41,
+   "formatted_net_price": "$3.41",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 07, 10:00 PM",
+   "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
+  },
+  {
    "name": "Costco",
    "zip": "10954",
    "city": "Nanuet",
@@ -232,7 +232,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 07, 08:04 PM",
+   "last_updated": "Dec 07, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -250,7 +250,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 07, 07:31 PM",
+   "last_updated": "Dec 07, 10:07 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -429,8 +429,8 @@
    "net_price": 3.48,
    "formatted_net_price": "$3.48",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 07, 06:23 AM",
+   "stale": false,
+   "last_updated": "Dec 07, 10:59 PM",
    "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705"
   },
@@ -447,7 +447,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 07, 10:01 AM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
@@ -525,11 +525,11 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
   {
-   "name": "Shell",
-   "zip": "10701",
-   "city": "Yonkers",
+   "name": "Gulf",
+   "zip": "10801",
+   "city": "New Rochelle",
    "state": "NY",
-   "area_label": "Yonkers",
+   "area_label": "New Rochelle (Costco)",
    "distance": "N/A",
    "price": 3.75,
    "formatted_price": "$3.75",
@@ -537,28 +537,10 @@
    "net_price": 3.6,
    "formatted_net_price": "$3.60",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 09:40 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701"
-  },
-  {
-   "name": "Shell",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.77,
-   "formatted_price": "$3.77",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.62,
-   "formatted_net_price": "$3.62",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 05, 10:40 AM",
-   "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
+   "stale": false,
+   "last_updated": "Dec 07, 09:59 PM",
+   "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
   {
    "name": "Shell",
@@ -577,24 +559,6 @@
    "last_updated": "Dec 07, 12:28 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
-  },
-  {
-   "name": "Gulf",
-   "zip": "10801",
-   "city": "New Rochelle",
-   "state": "NY",
-   "area_label": "New Rochelle (Costco)",
-   "distance": "N/A",
-   "price": 3.85,
-   "formatted_price": "$3.85",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.7,
-   "formatted_net_price": "$3.70",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 06, 10:02 PM",
-   "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
   {
    "name": "Shell",
@@ -651,6 +615,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
   },
   {
+   "name": "Gulf",
+   "zip": "10701",
+   "city": "Yonkers",
+   "state": "NY",
+   "area_label": "Yonkers",
+   "distance": "N/A",
+   "price": 4.09,
+   "formatted_price": "$4.09",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.93,
+   "formatted_net_price": "$3.93",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 07, 10:16 PM",
+   "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
+  },
+  {
    "name": "Mobil",
    "zip": "10954",
    "city": "Nanuet",
@@ -663,7 +645,7 @@
    "net_price": 3.93,
    "formatted_net_price": "$3.93",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 07, 09:23 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
