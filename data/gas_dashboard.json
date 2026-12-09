@@ -1,30 +1,20 @@
 {
- "fetched_at": "2026-12-09T13:15:11+00:00",
- "generated_at": "2026-12-09T13:15:37+00:00",
+ "fetched_at": "2026-12-09T16:15:09+00:00",
+ "generated_at": "2026-12-09T16:15:40+00:00",
  "best": {
   "name": "Costco",
-  "price": 3.19,
-  "net_price": 3.06,
+  "price": 3.24,
+  "net_price": 3.11,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Dec 09, 08:04 AM",
+  "last_updated": "Dec 09, 11:04 AM",
   "stale": false,
-  "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
-  "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
-  "area": "Brookfield (Costco)"
+  "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
+  "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
+  "area": "Waterbury (Costco)"
  },
  "home": {
-  "cheapest": {
-   "name": "Atlantis",
-   "price": 3.59,
-   "net_price": 3.45,
-   "best_card": "Citi 4% / Amex 3%",
-   "card_note": "Standalone Gas Station",
-   "last_updated": "Dec 08, 08:46 PM",
-   "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06854",
-   "waze_link": "https://waze.com/ul?q=Atlantis+06854&navigate=yes"
-  },
+  "cheapest": null,
   "low_90d": {
    "date": "2026-12-08",
    "price": 3.59
@@ -252,10 +242,6 @@
    [
     "2026-12-08",
     3.59
-   ],
-   [
-    "2026-12-09",
-    3.59
    ]
   ],
   "nj_costco": [
@@ -281,7 +267,7 @@
    ],
    [
     "2026-12-09",
-    3.19
+    3.24
    ]
   ],
   "costco_label": "CT/NY Costco"
@@ -291,11 +277,11 @@
    "zip": "06460",
    "where": "Milford, CT",
    "name": "Costco",
-   "price": 3.36,
-   "net_price": 3.23,
+   "price": 3.35,
+   "net_price": 3.22,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 07:31 AM",
+   "last_updated": "Dec 09, 10:11 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -304,11 +290,11 @@
    "zip": "06804",
    "where": "Brookfield, CT",
    "name": "Costco",
-   "price": 3.19,
-   "net_price": 3.06,
+   "price": 3.25,
+   "net_price": 3.12,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 08:04 AM",
+   "last_updated": "Dec 09, 10:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -321,7 +307,7 @@
    "net_price": 3.11,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 08:04 AM",
+   "last_updated": "Dec 09, 11:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -334,34 +320,17 @@
    "zip": "10954",
    "where": "Nanuet, NY",
    "name": "Costco",
-   "price": 3.47,
-   "net_price": 3.33,
+   "price": 3.45,
+   "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 08:04 AM",
+   "last_updated": "Dec 09, 10:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
   }
  ],
  "areas": [
-  {
-   "label": "Norwalk (Home)",
-   "zip": "06854",
-   "stations": [
-    {
-     "name": "Atlantis",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 08:46 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06854",
-     "waze_link": "https://waze.com/ul?q=Atlantis+06854&navigate=yes"
-    }
-   ]
-  },
   {
    "label": "Milford (Costco)",
    "zip": "06460",
@@ -372,18 +341,18 @@
      "net_price": 3.16,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 07:59 AM",
+     "last_updated": "Dec 09, 10:15 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
     },
     {
      "name": "Costco",
-     "price": 3.36,
-     "net_price": 3.23,
+     "price": 3.35,
+     "net_price": 3.22,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 07:31 AM",
+     "last_updated": "Dec 09, 10:11 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -429,25 +398,14 @@
    "stations": [
     {
      "name": "Costco",
-     "price": 3.19,
-     "net_price": 3.06,
+     "price": 3.25,
+     "net_price": 3.12,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 08:04 AM",
+     "last_updated": "Dec 09, 10:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
-    },
-    {
-     "name": "CITGO",
-     "price": 3.35,
-     "net_price": 3.22,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 08:28 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804",
-     "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes"
     }
    ]
   },
@@ -461,21 +419,10 @@
      "net_price": 3.11,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 08:04 AM",
+     "last_updated": "Dec 09, 11:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
-    },
-    {
-     "name": "Winzz",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 09:57 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705",
-     "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes"
     }
    ]
   },
@@ -484,15 +431,15 @@
    "zip": "10573",
    "stations": [
     {
-     "name": "BP",
-     "price": 3.59,
-     "net_price": 3.45,
+     "name": "Shell",
+     "price": 3.79,
+     "net_price": 3.64,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 09:10 PM",
+     "last_updated": "Dec 09, 08:37 AM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573",
-     "waze_link": "https://waze.com/ul?q=BP+10573&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573",
+     "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes"
     }
    ]
   },
@@ -514,44 +461,16 @@
    ]
   },
   {
-   "label": "New Rochelle (Costco)",
-   "zip": "10801",
-   "stations": [
-    {
-     "name": "BP",
-     "price": 3.65,
-     "net_price": 3.5,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 08:51 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801",
-     "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes"
-    },
-    {
-     "name": "Gulf",
-     "price": 3.75,
-     "net_price": 3.6,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 09:59 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801",
-     "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes"
-    }
-   ]
-  },
-  {
    "label": "Nanuet (Costco)",
    "zip": "10954",
    "stations": [
     {
      "name": "Costco",
-     "price": 3.47,
-     "net_price": 3.33,
+     "price": 3.45,
+     "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 08:04 AM",
+     "last_updated": "Dec 09, 10:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -562,7 +481,7 @@
      "net_price": 3.35,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 07:01 AM",
+     "last_updated": "Dec 09, 10:12 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
@@ -588,7 +507,7 @@
   "Buy only what you need — prices are likely to ease.",
   "Next week (NY/NJ average): 99% chance prices fall, expected -7.7¢/gal (typical error ±3.1¢). Confidence: High.",
   "Expect about -8¢/gal next week; waiting on a full fill saves ~$1.42. Today's price is already low versus recent weeks, so filling now is reasonable.",
-  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 55 logged days.",
+  "Is today's price low? It is low: cheaper than or equal to 91% of this station's last 55 logged days.",
   "Model record since 2008: right 77% of 987 weeks vs 56% for always guessing the usual direction. When it leaned this hard before it was right 92% of 317 weeks."
  ]
 }
