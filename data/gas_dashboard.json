@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-09T16:15:09+00:00",
- "generated_at": "2026-12-09T16:15:40+00:00",
+ "fetched_at": "2026-12-09T19:15:12+00:00",
+ "generated_at": "2026-12-09T19:15:44+00:00",
  "best": {
   "name": "Costco",
   "price": 3.24,
   "net_price": 3.11,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Dec 09, 11:04 AM",
+  "last_updated": "Dec 09, 02:04 PM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
   "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
@@ -281,7 +281,7 @@
    "net_price": 3.22,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 10:11 AM",
+   "last_updated": "Dec 09, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -294,7 +294,7 @@
    "net_price": 3.12,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 10:04 AM",
+   "last_updated": "Dec 09, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -307,7 +307,7 @@
    "net_price": 3.11,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 11:04 AM",
+   "last_updated": "Dec 09, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -324,7 +324,7 @@
    "net_price": 3.31,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 09, 10:04 AM",
+   "last_updated": "Dec 09, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -341,7 +341,7 @@
      "net_price": 3.16,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 10:15 AM",
+     "last_updated": "Dec 09, 02:00 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -352,10 +352,21 @@
      "net_price": 3.22,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 10:11 AM",
+     "last_updated": "Dec 09, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
+    },
+    {
+     "name": "Stop & Shop",
+     "price": 3.29,
+     "net_price": 3.26,
+     "best_card": "Base Rate (1%)",
+     "card_note": "Supermarket Gas Excluded from 4%/3%",
+     "last_updated": "Dec 09, 02:04 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460",
+     "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes"
     },
     {
      "name": "CITGO",
@@ -369,26 +380,15 @@
      "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
     },
     {
-     "name": "Shell",
-     "price": 3.69,
-     "net_price": 3.54,
+     "name": "CITGO",
+     "price": 3.59,
+     "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 07:58 AM",
+     "last_updated": "Dec 09, 11:22 AM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460",
-     "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
-    },
-    {
-     "name": "Shell",
-     "price": 3.75,
-     "net_price": 3.6,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 07:59 AM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460",
-     "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
+     "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
     }
    ]
   },
@@ -402,7 +402,7 @@
      "net_price": 3.12,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 10:04 AM",
+     "last_updated": "Dec 09, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -419,10 +419,21 @@
      "net_price": 3.11,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 11:04 AM",
+     "last_updated": "Dec 09, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
+    },
+    {
+     "name": "Valero",
+     "price": 3.49,
+     "net_price": 3.35,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 09, 02:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+06705",
+     "waze_link": "https://waze.com/ul?q=Valero+06705&navigate=yes"
     }
    ]
   },
@@ -430,6 +441,17 @@
    "label": "Port Chester (I-95)",
    "zip": "10573",
    "stations": [
+    {
+     "name": "CITGO",
+     "price": 3.59,
+     "net_price": 3.45,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 09, 12:31 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10573",
+     "waze_link": "https://waze.com/ul?q=CITGO+10573&navigate=yes"
+    },
     {
      "name": "Shell",
      "price": 3.79,
@@ -444,23 +466,6 @@
    ]
   },
   {
-   "label": "Yonkers",
-   "zip": "10701",
-   "stations": [
-    {
-     "name": "Ultimate",
-     "price": 3.67,
-     "net_price": 3.52,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 08, 11:16 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Ultimate+10701",
-     "waze_link": "https://waze.com/ul?q=Ultimate+10701&navigate=yes"
-    }
-   ]
-  },
-  {
    "label": "Nanuet (Costco)",
    "zip": "10954",
    "stations": [
@@ -470,7 +475,7 @@
      "net_price": 3.31,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 09, 10:04 AM",
+     "last_updated": "Dec 09, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -481,21 +486,10 @@
      "net_price": 3.35,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 10:12 AM",
+     "last_updated": "Dec 09, 01:32 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
-    },
-    {
-     "name": "Mobil",
-     "price": 3.99,
-     "net_price": 3.83,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 09, 01:40 AM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954",
-     "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes"
     }
    ]
   }
@@ -505,8 +499,8 @@
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
-  "Next week (NY/NJ average): 99% chance prices fall, expected -7.7¢/gal (typical error ±3.1¢). Confidence: High.",
-  "Expect about -8¢/gal next week; waiting on a full fill saves ~$1.42. Today's price is already low versus recent weeks, so filling now is reasonable.",
+  "Next week (NY/NJ average): 97% chance prices fall, expected -5.9¢/gal (typical error ±3.1¢). Confidence: High.",
+  "Expect about -6¢/gal next week; waiting on a full fill saves ~$1.10. Today's price is already low versus recent weeks, so filling now is reasonable.",
   "Is today's price low? It is low: cheaper than or equal to 91% of this station's last 55 logged days.",
   "Model record since 2008: right 77% of 987 weeks vs 56% for always guessing the usual direction. When it leaned this hard before it was right 92% of 317 weeks."
  ]
