@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T22:15:10+00:00",
+ "fetched_at": "2026-12-09T01:15:11+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 08, 04:14 PM",
+   "last_updated": "Dec 08, 07:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 08, 04:13 PM",
+   "last_updated": "Dec 08, 07:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.22",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 08, 01:42 PM",
+   "last_updated": "Dec 08, 07:37 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
@@ -88,7 +88,7 @@
    "formatted_net_price": "$3.23",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 08, 04:14 PM",
+   "last_updated": "Dec 08, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -105,7 +105,7 @@
    "net_price": 3.25,
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 08, 07:54 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -124,7 +124,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 08, 04:32 PM",
+   "last_updated": "Dec 08, 07:46 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -214,7 +214,7 @@
    "formatted_net_price": "$3.33",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 08, 04:13 PM",
+   "last_updated": "Dec 08, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -304,7 +304,7 @@
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 08, 04:01 PM",
+   "last_updated": "Dec 08, 07:01 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -321,10 +321,28 @@
    "net_price": 3.36,
    "formatted_net_price": "$3.36",
    "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 08, 07:54 AM",
    "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460"
+  },
+  {
+   "name": "Cumberland Farms",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.52,
+   "formatted_price": "$3.52",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.38,
+   "formatted_net_price": "$3.38",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 08, 05:27 PM",
+   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
   },
   {
    "name": "Cumberland Farms",
@@ -361,24 +379,6 @@
    "last_updated": "Dec 07, 10:00 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
-  },
-  {
-   "name": "Cumberland Farms",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.56,
-   "formatted_price": "$3.56",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.42,
-   "formatted_net_price": "$3.42",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 08, 01:46 PM",
-   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
   },
   {
    "name": "Gulf",
@@ -573,7 +573,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 08, 07:19 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
@@ -651,6 +651,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954"
   },
   {
+   "name": "Mobil",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.73,
+   "formatted_price": "$3.73",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.58,
+   "formatted_net_price": "$3.58",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 08, 06:40 PM",
+   "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
+  },
+  {
    "name": "Shell",
    "zip": "06460",
    "city": "Milford",
@@ -664,7 +682,7 @@
    "formatted_net_price": "$3.60",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 08, 02:30 PM",
+   "last_updated": "Dec 08, 05:24 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -754,7 +772,7 @@
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 08, 01:57 PM",
+   "last_updated": "Dec 08, 06:03 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
   },
@@ -829,6 +847,24 @@
    "last_updated": "Dec 08, 12:46 AM",
    "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
+  },
+  {
+   "name": "Shell",
+   "zip": "10801",
+   "city": "New Rochelle",
+   "state": "NY",
+   "area_label": "New Rochelle (Costco)",
+   "distance": "N/A",
+   "price": 4.09,
+   "formatted_price": "$4.09",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.93,
+   "formatted_net_price": "$3.93",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 08, 06:10 PM",
+   "waze_link": "https://waze.com/ul?q=Shell+10801&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10801"
   },
   {
    "name": "Mobil",
