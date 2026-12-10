@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-10T01:15:11+00:00",
+ "fetched_at": "2026-12-10T04:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 09, 08:05 PM",
+   "last_updated": "Dec 09, 11:07 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 09, 08:05 PM",
+   "last_updated": "Dec 09, 11:07 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -52,7 +52,7 @@
    "formatted_net_price": "$3.16",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 09, 08:07 PM",
+   "last_updated": "Dec 09, 10:30 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.16",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 09, 08:04 PM",
+   "last_updated": "Dec 09, 11:07 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -87,8 +87,8 @@
    "net_price": 3.16,
    "formatted_net_price": "$3.16",
    "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "stale": true,
-   "last_updated": "Dec 08, 08:37 AM",
+   "stale": false,
+   "last_updated": "Dec 09, 08:15 PM",
    "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
   },
@@ -214,7 +214,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 09, 08:04 PM",
+   "last_updated": "Dec 09, 11:07 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -235,24 +235,6 @@
    "last_updated": "Dec 07, 11:41 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06610"
-  },
-  {
-   "name": "Sinclair",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.47,
-   "formatted_price": "$3.47",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.33,
-   "formatted_net_price": "$3.33",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 07, 10:16 PM",
-   "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
   },
   {
    "name": "CITGO",
@@ -358,7 +340,7 @@
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 09, 08:00 PM",
+   "last_updated": "Dec 09, 09:30 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -507,6 +489,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
   },
   {
+   "name": "CITGO",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 09, 12:31 PM",
+   "waze_link": "https://waze.com/ul?q=CITGO+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10573"
+  },
+  {
    "name": "Sunoco",
    "zip": "10573",
    "city": "Port Chester",
@@ -541,42 +541,6 @@
    "last_updated": "Dec 08, 02:12 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573"
-  },
-  {
-   "name": "CITGO",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.45,
-   "formatted_net_price": "$3.45",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 09, 12:31 PM",
-   "waze_link": "https://waze.com/ul?q=CITGO+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10573"
-  },
-  {
-   "name": "Irving",
-   "zip": "06705",
-   "city": "Waterbury",
-   "state": "CT",
-   "area_label": "Waterbury (Costco)",
-   "distance": "N/A",
-   "price": 3.63,
-   "formatted_price": "$3.63",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.48,
-   "formatted_net_price": "$3.48",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 07, 10:59 PM",
-   "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705"
   },
   {
    "name": "Global",
@@ -771,8 +735,8 @@
    "net_price": 3.6,
    "formatted_net_price": "$3.60",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 08, 09:59 PM",
+   "stale": false,
+   "last_updated": "Dec 09, 10:00 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
@@ -843,7 +807,7 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 09, 08:37 AM",
    "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
