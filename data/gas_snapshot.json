@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11T13:15:09+00:00",
+ "fetched_at": "2026-12-11T16:15:15+00:00",
  "source": "mac",
  "stations": [
   {
@@ -9,14 +9,14 @@
    "state": "CT",
    "area_label": "Milford (Costco)",
    "distance": "N/A",
-   "price": 3.19,
-   "formatted_price": "$3.19",
+   "price": 3.23,
+   "formatted_price": "$3.23",
    "best_card": "Citi Costco (4%)",
-   "net_price": 3.06,
-   "formatted_net_price": "$3.06",
+   "net_price": 3.1,
+   "formatted_net_price": "$3.10",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 11, 07:44 AM",
+   "last_updated": "Dec 11, 11:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -27,14 +27,14 @@
    "state": "CT",
    "area_label": "Brookfield (Costco)",
    "distance": "N/A",
-   "price": 3.19,
-   "formatted_price": "$3.19",
+   "price": 3.24,
+   "formatted_price": "$3.24",
    "best_card": "Citi Costco (4%)",
-   "net_price": 3.06,
-   "formatted_net_price": "$3.06",
+   "net_price": 3.11,
+   "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 11, 08:05 AM",
+   "last_updated": "Dec 11, 10:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -52,7 +52,7 @@
    "formatted_net_price": "$3.11",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 11, 08:05 AM",
+   "last_updated": "Dec 11, 10:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -70,7 +70,7 @@
    "formatted_net_price": "$3.16",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 11, 07:01 AM",
+   "last_updated": "Dec 11, 10:01 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -87,8 +87,8 @@
    "net_price": 3.16,
    "formatted_net_price": "$3.16",
    "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "stale": true,
-   "last_updated": "Dec 10, 11:44 AM",
+   "stale": false,
+   "last_updated": "Dec 11, 10:52 AM",
    "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
   },
@@ -142,7 +142,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 11, 08:05 AM",
+   "last_updated": "Dec 11, 10:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -196,7 +196,7 @@
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 11, 07:32 AM",
+   "last_updated": "Dec 11, 10:31 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -249,8 +249,8 @@
    "net_price": 3.35,
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 10, 08:03 PM",
+   "stale": false,
+   "last_updated": "Dec 11, 08:52 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
@@ -307,6 +307,24 @@
    "last_updated": "Dec 10, 06:29 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
+  },
+  {
+   "name": "Sinclair",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 11, 09:06 AM",
+   "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
   },
   {
    "name": "Conoco",
@@ -381,6 +399,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
   {
+   "name": "Atlantis",
+   "zip": "06610",
+   "city": "Bridgeport",
+   "state": "CT",
+   "area_label": "Bridgeport",
+   "distance": "N/A",
+   "price": 3.55,
+   "formatted_price": "$3.55",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.41,
+   "formatted_net_price": "$3.41",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 11, 08:27 AM",
+   "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
+  },
+  {
    "name": "CITGO",
    "zip": "06460",
    "city": "Milford",
@@ -429,7 +465,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 10, 09:58 PM",
    "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705"
@@ -573,8 +609,8 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 10, 08:51 AM",
+   "stale": false,
+   "last_updated": "Dec 11, 08:52 AM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -597,24 +633,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701"
   },
   {
-   "name": "BP",
-   "zip": "10801",
-   "city": "New Rochelle",
-   "state": "NY",
-   "area_label": "New Rochelle (Costco)",
-   "distance": "N/A",
-   "price": 3.69,
-   "formatted_price": "$3.69",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.54,
-   "formatted_net_price": "$3.54",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 10, 01:40 AM",
-   "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
-  },
-  {
    "name": "CITGO",
    "zip": "10801",
    "city": "New Rochelle",
@@ -631,6 +649,24 @@
    "last_updated": "Dec 10, 05:24 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10801"
+  },
+  {
+   "name": "BP",
+   "zip": "10801",
+   "city": "New Rochelle",
+   "state": "NY",
+   "area_label": "New Rochelle (Costco)",
+   "distance": "N/A",
+   "price": 3.69,
+   "formatted_price": "$3.69",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.54,
+   "formatted_net_price": "$3.54",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 10, 01:40 AM",
+   "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
   },
   {
    "name": "CITGO",
@@ -663,8 +699,8 @@
    "net_price": 3.58,
    "formatted_net_price": "$3.58",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 10, 08:51 AM",
+   "stale": false,
+   "last_updated": "Dec 11, 08:52 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
   },
@@ -717,8 +753,8 @@
    "net_price": 3.62,
    "formatted_net_price": "$3.62",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 10, 08:51 AM",
+   "stale": false,
+   "last_updated": "Dec 11, 08:52 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
   },
@@ -789,7 +825,7 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 10, 10:00 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
@@ -843,7 +879,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 10, 08:29 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
@@ -861,7 +897,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 10, 11:10 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10701"
