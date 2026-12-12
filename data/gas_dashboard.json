@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-12T04:15:11+00:00",
- "generated_at": "2026-12-12T04:15:37+00:00",
+ "fetched_at": "2026-12-12T07:15:11+00:00",
+ "generated_at": "2026-12-12T07:15:38+00:00",
  "best": {
   "name": "Costco",
   "price": 3.18,
   "net_price": 3.05,
   "best_card": "Citi Costco (4%)",
   "card_note": "Visa Only",
-  "last_updated": "Dec 11, 10:07 PM",
+  "last_updated": "Dec 12, 02:05 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
   "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
@@ -15,21 +15,21 @@
  },
  "home": {
   "cheapest": {
-   "name": "Global",
-   "price": 3.65,
-   "net_price": 3.5,
+   "name": "CITGO",
+   "price": 3.69,
+   "net_price": 3.54,
    "best_card": "Citi 4% / Amex 3%",
    "card_note": "Standalone Gas Station",
-   "last_updated": "Dec 11, 12:14 PM",
+   "last_updated": "Dec 11, 08:04 PM",
    "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854",
+   "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes"
   },
   "low_90d": {
    "date": "2026-12-09",
    "price": 3.55
   },
-  "decision_note": "no new Norwalk low"
+  "decision_note": "weekend outside the Friday/Sunday alert windows"
  },
  "trend": {
   "norwalk": [
@@ -264,6 +264,10 @@
    [
     "2026-12-11",
     3.65
+   ],
+   [
+    "2026-12-12",
+    3.69
    ]
   ],
   "nj_costco": [
@@ -298,6 +302,10 @@
    [
     "2026-12-11",
     3.18
+   ],
+   [
+    "2026-12-12",
+    3.18
    ]
   ],
   "costco_label": "CT/NY Costco"
@@ -311,7 +319,7 @@
    "net_price": 3.05,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 11, 10:07 PM",
+   "last_updated": "Dec 12, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -324,7 +332,7 @@
    "net_price": 3.11,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 11, 10:07 PM",
+   "last_updated": "Dec 12, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -337,7 +345,7 @@
    "net_price": 3.11,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 11, 10:07 PM",
+   "last_updated": "Dec 12, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -354,7 +362,7 @@
    "net_price": 3.25,
    "best_card": "Citi Costco (4%)",
    "card_note": "Visa Only",
-   "last_updated": "Dec 11, 10:07 PM",
+   "last_updated": "Dec 12, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -365,17 +373,6 @@
    "label": "Norwalk (Home)",
    "zip": "06854",
    "stations": [
-    {
-     "name": "Global",
-     "price": 3.65,
-     "net_price": 3.5,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 12:14 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-     "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
-    },
     {
      "name": "CITGO",
      "price": 3.69,
@@ -410,7 +407,7 @@
      "net_price": 3.05,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 11, 10:07 PM",
+     "last_updated": "Dec 12, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -421,21 +418,10 @@
      "net_price": 3.16,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 10:05 PM",
+     "last_updated": "Dec 12, 01:49 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
-    },
-    {
-     "name": "CITGO",
-     "price": 3.49,
-     "net_price": 3.35,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 09:02 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
-     "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
     },
     {
      "name": "Shell",
@@ -449,15 +435,26 @@
      "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
     },
     {
-     "name": "Maui",
-     "price": 3.53,
-     "net_price": 3.39,
+     "name": "CITGO",
+     "price": 3.49,
+     "net_price": 3.35,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 11:19 AM",
+     "last_updated": "Dec 11, 09:02 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Maui+06460",
-     "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
+     "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
+    },
+    {
+     "name": "CITGO",
+     "price": 3.65,
+     "net_price": 3.5,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 11, 03:40 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
+     "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
     }
    ]
   },
@@ -471,7 +468,7 @@
      "net_price": 3.41,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 11:00 PM",
+     "last_updated": "Dec 12, 02:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -488,7 +485,7 @@
      "net_price": 3.11,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 11, 10:07 PM",
+     "last_updated": "Dec 12, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -527,7 +524,7 @@
      "net_price": 3.11,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 11, 10:07 PM",
+     "last_updated": "Dec 12, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -565,17 +562,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701",
      "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes"
-    },
-    {
-     "name": "Mobil",
-     "price": 4.39,
-     "net_price": 4.21,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 01:40 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10701",
-     "waze_link": "https://waze.com/ul?q=Mobil+10701&navigate=yes"
     }
    ]
   },
@@ -606,7 +592,7 @@
      "net_price": 3.25,
      "best_card": "Citi Costco (4%)",
      "card_note": "Visa Only",
-     "last_updated": "Dec 11, 10:07 PM",
+     "last_updated": "Dec 12, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -617,32 +603,10 @@
      "net_price": 3.31,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 10:31 PM",
+     "last_updated": "Dec 12, 01:30 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
-    },
-    {
-     "name": "Gulf",
-     "price": 3.47,
-     "net_price": 3.33,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 01:21 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10954",
-     "waze_link": "https://waze.com/ul?q=Gulf+10954&navigate=yes"
-    },
-    {
-     "name": "CITGO",
-     "price": 3.69,
-     "net_price": 3.54,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 11, 01:21 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10954",
-     "waze_link": "https://waze.com/ul?q=CITGO+10954&navigate=yes"
     },
     {
      "name": "Mobil",
@@ -659,13 +623,13 @@
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$3.65 (80% range $2.95–$4.35), likely flat."
+  "Tomorrow (Norwalk): ~$3.69 (80% range $2.99–$4.39), likely flat."
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
   "Next week (NY/NJ average): 97% chance prices fall, expected -5.9¢/gal (typical error ±3.1¢). Confidence: High.",
   "Expect about -6¢/gal next week; waiting on a full fill saves ~$1.10. Today's price is already low versus recent weeks, so filling now is reasonable.",
-  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 54 logged days.",
+  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 55 logged days.",
   "Model record since 2008: right 77% of 987 weeks vs 56% for always guessing the usual direction. When it leaned this hard before it was right 92% of 317 weeks."
  ]
 }
