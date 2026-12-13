@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-13T04:15:11+00:00",
- "generated_at": "2026-12-13T04:15:37+00:00",
+ "fetched_at": "2026-12-13T07:15:11+00:00",
+ "generated_at": "2026-12-13T07:15:39+00:00",
  "best": {
   "name": "Costco",
   "price": 3.18,
@@ -268,6 +268,10 @@
    [
     "2026-12-12",
     3.45
+   ],
+   [
+    "2026-12-13",
+    3.45
    ]
   ],
   "nj_costco": [
@@ -305,6 +309,10 @@
    ],
    [
     "2026-12-12",
+    3.18
+   ],
+   [
+    "2026-12-13",
     3.18
    ]
   ],
@@ -435,6 +443,17 @@
      "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes"
     },
     {
+     "name": "Cumberland Farms",
+     "price": 3.29,
+     "net_price": 3.16,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "last_updated": "Dec 13, 12:46 AM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460",
+     "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes"
+    },
+    {
      "name": "Pilot",
      "price": 3.29,
      "net_price": 3.16,
@@ -455,17 +474,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460",
      "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes"
-    },
-    {
-     "name": "Cumberland Farms",
-     "price": 3.43,
-     "net_price": 3.29,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 12, 11:16 AM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460",
-     "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes"
     }
    ]
   },
@@ -490,7 +498,7 @@
      "net_price": 3.41,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 12, 11:00 PM",
+     "last_updated": "Dec 13, 02:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -700,13 +708,13 @@
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$3.69 (80% range $2.99–$4.39), likely flat."
+  "Tomorrow (Norwalk): ~$3.45 (80% range $2.75–$4.15), likely flat."
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
   "Next week (NY/NJ average): 97% chance prices fall, expected -5.9¢/gal (typical error ±3.1¢). Confidence: High.",
   "Expect about -6¢/gal next week; waiting on a full fill saves ~$1.10. Today's price is already low versus recent weeks, so filling now is reasonable.",
-  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 54 logged days.",
+  "Is today's price low? It is low: cheaper than or equal to 100% of this station's last 55 logged days.",
   "Model record since 2008: right 77% of 987 weeks vs 56% for always guessing the usual direction. When it leaned this hard before it was right 92% of 317 weeks."
  ]
 }
