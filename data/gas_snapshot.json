@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T07:15:11+00:00",
+ "fetched_at": "2026-12-13T10:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -105,7 +105,7 @@
    "net_price": 3.16,
    "formatted_net_price": "$3.16",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 04:06 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -195,7 +195,7 @@
    "net_price": 3.22,
    "formatted_net_price": "$3.22",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 03:10 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06705"
@@ -249,7 +249,7 @@
    "net_price": 3.26,
    "formatted_net_price": "$3.26",
    "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 04:37 PM",
    "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460"
@@ -393,7 +393,7 @@
    "net_price": 3.38,
    "formatted_net_price": "$3.38",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 02:40 PM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06610"
@@ -430,7 +430,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 13, 02:00 AM",
+   "last_updated": "Dec 13, 05:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -501,7 +501,7 @@
    "net_price": 3.46,
    "formatted_net_price": "$3.46",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 02:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -717,7 +717,7 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 05:01 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
@@ -771,7 +771,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 04:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
@@ -825,7 +825,7 @@
    "net_price": 4.1,
    "formatted_net_price": "$4.10",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 04:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
