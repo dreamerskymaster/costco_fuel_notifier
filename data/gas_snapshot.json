@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T10:15:10+00:00",
+ "fetched_at": "2026-12-13T13:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -163,24 +163,6 @@
    "last_updated": "Dec 11, 04:24 PM",
    "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
-  },
-  {
-   "name": "Sunoco",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 3.35,
-   "formatted_price": "$3.35",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.22,
-   "formatted_net_price": "$3.22",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 11, 07:11 AM",
-   "waze_link": "https://waze.com/ul?q=Sunoco+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06804"
   },
   {
    "name": "Exxon",
@@ -430,7 +412,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 13, 05:00 AM",
+   "last_updated": "Dec 13, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -537,7 +519,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 05:36 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -573,7 +555,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701"
@@ -807,7 +789,7 @@
    "net_price": 4.02,
    "formatted_net_price": "$4.02",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 06:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06804"
@@ -897,7 +879,7 @@
    "net_price": 4.21,
    "formatted_net_price": "$4.21",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10701"
