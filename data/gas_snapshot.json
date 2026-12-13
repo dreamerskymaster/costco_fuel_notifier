@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T04:15:11+00:00",
+ "fetched_at": "2026-12-13T07:15:11+00:00",
  "source": "mac",
  "stations": [
   {
@@ -109,6 +109,24 @@
    "last_updated": "Dec 12, 04:06 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
+  },
+  {
+   "name": "Cumberland Farms",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.29,
+   "formatted_price": "$3.29",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.16,
+   "formatted_net_price": "$3.16",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 13, 12:46 AM",
+   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
   },
   {
    "name": "Pilot",
@@ -267,7 +285,7 @@
    "net_price": 3.29,
    "formatted_net_price": "$3.29",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 12, 11:16 AM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
@@ -412,7 +430,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 12, 11:00 PM",
+   "last_updated": "Dec 13, 02:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
