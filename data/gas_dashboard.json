@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-14T07:15:12+00:00",
- "generated_at": "2026-12-14T07:15:44+00:00",
+ "fetched_at": "2026-12-14T10:15:11+00:00",
+ "generated_at": "2026-12-14T10:15:35+00:00",
  "best": {
   "name": "Xpress Fuel",
   "price": 3.27,
@@ -15,15 +15,15 @@
  },
  "home": {
   "cheapest": {
-   "name": "Global",
-   "price": 3.59,
-   "net_price": 3.45,
+   "name": "Exxon",
+   "price": 3.69,
+   "net_price": 3.54,
    "best_card": "Citi 4% / Amex 3%",
    "card_note": "Standalone Gas Station",
-   "last_updated": "Dec 13, 04:50 PM",
+   "last_updated": "Dec 13, 06:40 PM",
    "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854",
+   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes"
   },
   "low_90d": {
    "date": "2026-12-12",
@@ -275,7 +275,7 @@
    ],
    [
     "2026-12-14",
-    3.59
+    3.69
    ]
   ],
   "nj_costco": [
@@ -390,17 +390,6 @@
    "zip": "06854",
    "stations": [
     {
-     "name": "Global",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 04:50 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-     "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
-    },
-    {
      "name": "Exxon",
      "price": 3.69,
      "net_price": 3.54,
@@ -462,7 +451,7 @@
      "net_price": 3.41,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 14, 02:00 AM",
+     "last_updated": "Dec 14, 05:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -483,17 +472,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
-    },
-    {
-     "name": "BJs Wholesale",
-     "price": 3.25,
-     "net_price": 3.22,
-     "best_card": "Base Rate (1%)",
-     "card_note": "Supermarket Gas Excluded from 4%/3%",
-     "last_updated": "Dec 13, 02:30 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804",
-     "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes"
     }
    ]
   },
@@ -511,17 +489,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Xpress+Fuel+06705",
      "waze_link": "https://waze.com/ul?q=Xpress+Fuel+06705&navigate=yes"
-    },
-    {
-     "name": "Gulf",
-     "price": 3.29,
-     "net_price": 3.16,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 04:47 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+06705",
-     "waze_link": "https://waze.com/ul?q=Gulf+06705&navigate=yes"
     },
     {
      "name": "Costco",
@@ -550,17 +517,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573",
      "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes"
-    },
-    {
-     "name": "Delta",
-     "price": 3.45,
-     "net_price": 3.31,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 02:54 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+10573",
-     "waze_link": "https://waze.com/ul?q=Delta+10573&navigate=yes"
     },
     {
      "name": "Sunoco",
@@ -634,28 +590,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
-    },
-    {
-     "name": "QuickChek",
-     "price": 3.39,
-     "net_price": 3.25,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 03:52 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
-     "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
-    },
-    {
-     "name": "Exxon",
-     "price": 3.65,
-     "net_price": 3.5,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 03:52 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954",
-     "waze_link": "https://waze.com/ul?q=Exxon+10954&navigate=yes"
     }
    ]
   }
