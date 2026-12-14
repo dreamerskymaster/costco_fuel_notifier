@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-14T04:15:11+00:00",
- "generated_at": "2026-12-14T04:15:40+00:00",
+ "fetched_at": "2026-12-14T07:15:12+00:00",
+ "generated_at": "2026-12-14T07:15:44+00:00",
  "best": {
   "name": "Xpress Fuel",
   "price": 3.27,
@@ -29,7 +29,7 @@
    "date": "2026-12-12",
    "price": 3.45
   },
-  "decision_note": "weekend outside the Friday/Sunday alert windows"
+  "decision_note": "no new Norwalk low"
  },
  "trend": {
   "norwalk": [
@@ -272,6 +272,10 @@
    [
     "2026-12-13",
     3.59
+   ],
+   [
+    "2026-12-14",
+    3.59
    ]
   ],
   "nj_costco": [
@@ -313,6 +317,10 @@
    ],
    [
     "2026-12-13",
+    3.29
+   ],
+   [
+    "2026-12-14",
     3.29
    ]
   ],
@@ -393,17 +401,6 @@
      "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
     },
     {
-     "name": "CITGO",
-     "price": 3.69,
-     "net_price": 3.54,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 02:09 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854",
-     "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes"
-    },
-    {
      "name": "Exxon",
      "price": 3.69,
      "net_price": 3.54,
@@ -443,23 +440,12 @@
      "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
     },
     {
-     "name": "Maui",
-     "price": 3.53,
-     "net_price": 3.39,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 02:07 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Maui+06460",
-     "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes"
-    },
-    {
      "name": "Shell",
      "price": 3.59,
      "net_price": 3.45,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 01:43 PM",
+     "last_updated": "Dec 13, 06:10 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460",
      "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
@@ -476,7 +462,7 @@
      "net_price": 3.41,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 11:00 PM",
+     "last_updated": "Dec 14, 02:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -547,17 +533,6 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
-    },
-    {
-     "name": "Mobil",
-     "price": 4.38,
-     "net_price": 4.2,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "last_updated": "Dec 13, 12:07 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06705",
-     "waze_link": "https://waze.com/ul?q=Mobil+06705&navigate=yes"
     }
    ]
   },
@@ -686,7 +661,7 @@
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$3.45 (80% range $2.75–$4.15), likely flat."
+  "Tomorrow (Norwalk): ~$3.59 (80% range $2.89–$4.29), likely flat."
  ],
  "outlook_lines": [
   "Buy only what you need — prices are likely to ease.",
