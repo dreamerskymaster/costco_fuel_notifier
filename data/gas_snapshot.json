@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T04:15:11+00:00",
+ "fetched_at": "2026-12-14T07:15:12+00:00",
  "source": "mac",
  "stations": [
   {
@@ -381,24 +381,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
   },
   {
-   "name": "CITGO",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.35,
-   "formatted_net_price": "$3.35",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 10:05 AM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
-  },
-  {
    "name": "Shell",
    "zip": "06460",
    "city": "Milford",
@@ -415,6 +397,24 @@
    "last_updated": "Dec 13, 10:03 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
+  },
+  {
+   "name": "CITGO",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 13, 10:05 AM",
+   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
    "name": "Cumberland Farms",
@@ -447,7 +447,7 @@
    "net_price": 3.39,
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 13, 02:07 PM",
    "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Maui+06460"
@@ -466,7 +466,7 @@
    "formatted_net_price": "$3.41",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 13, 11:00 PM",
+   "last_updated": "Dec 14, 02:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -502,7 +502,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 13, 01:43 PM",
+   "last_updated": "Dec 13, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -681,7 +681,7 @@
    "net_price": 3.54,
    "formatted_net_price": "$3.54",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 13, 02:09 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
@@ -879,7 +879,7 @@
    "net_price": 4.2,
    "formatted_net_price": "$4.20",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 13, 12:07 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06705"
