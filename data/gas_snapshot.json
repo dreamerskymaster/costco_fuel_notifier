@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15T10:15:10+00:00",
+ "fetched_at": "2026-12-15T13:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 05:11 AM",
+   "last_updated": "Dec 15, 08:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 04:04 AM",
+   "last_updated": "Dec 15, 07:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -52,7 +52,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 05:10 AM",
+   "last_updated": "Dec 15, 07:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -177,7 +177,7 @@
    "net_price": 3.21,
    "formatted_net_price": "$3.21",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
@@ -268,7 +268,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 05:06 AM",
+   "last_updated": "Dec 15, 07:30 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -286,7 +286,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 05:10 AM",
+   "last_updated": "Dec 15, 07:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -304,7 +304,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 04:34 AM",
+   "last_updated": "Dec 15, 07:58 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -393,7 +393,7 @@
    "net_price": 3.31,
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 06:05 PM",
    "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
@@ -483,7 +483,7 @@
    "net_price": 3.35,
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 07:57 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -556,9 +556,27 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 05:05 AM",
+   "last_updated": "Dec 15, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
+  },
+  {
+   "name": "Exxon",
+   "zip": "06854",
+   "city": "Norwalk",
+   "state": "CT",
+   "area_label": "Norwalk (Home)",
+   "distance": "N/A",
+   "price": 3.59,
+   "formatted_price": "$3.59",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.45,
+   "formatted_net_price": "$3.45",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 15, 07:11 AM",
+   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
   },
   {
    "name": "Global",
@@ -681,7 +699,7 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 07:52 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -741,24 +759,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
   },
   {
-   "name": "Exxon",
-   "zip": "06854",
-   "city": "Norwalk",
-   "state": "CT",
-   "area_label": "Norwalk (Home)",
-   "distance": "N/A",
-   "price": 3.69,
-   "formatted_price": "$3.69",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.54,
-   "formatted_net_price": "$3.54",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 06:40 PM",
-   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
-  },
-  {
    "name": "Shell",
    "zip": "10573",
    "city": "Port Chester",
@@ -807,7 +807,7 @@
    "net_price": 3.64,
    "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 08:10 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10701"
@@ -843,8 +843,8 @@
    "net_price": 3.73,
    "formatted_net_price": "$3.73",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 10:06 AM",
+   "stale": false,
+   "last_updated": "Dec 15, 07:11 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
   },
@@ -861,7 +861,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
