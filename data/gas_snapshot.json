@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T22:15:12+00:00",
+ "fetched_at": "2026-12-15T01:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 14, 04:04 PM",
+   "last_updated": "Dec 14, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 14, 04:04 PM",
+   "last_updated": "Dec 14, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -52,9 +52,27 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 14, 04:04 PM",
+   "last_updated": "Dec 14, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
+  },
+  {
+   "name": "CITGO",
+   "zip": "06804",
+   "city": "Brookfield",
+   "state": "CT",
+   "area_label": "Brookfield (Costco)",
+   "distance": "N/A",
+   "price": 3.27,
+   "formatted_price": "$3.27",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.14,
+   "formatted_net_price": "$3.14",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 14, 07:10 AM",
+   "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
   {
    "name": "Mobil",
@@ -73,24 +91,6 @@
    "last_updated": "Dec 12, 08:20 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
-  },
-  {
-   "name": "CITGO",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 3.27,
-   "formatted_price": "$3.27",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.14,
-   "formatted_net_price": "$3.14",
-   "card_note": "Standalone Gas Station",
-   "stale": false,
-   "last_updated": "Dec 14, 07:10 AM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
   {
    "name": "Xpress Fuel",
@@ -165,6 +165,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+06705"
   },
   {
+   "name": "Cumberland Farms",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.34,
+   "formatted_price": "$3.34",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.21,
+   "formatted_net_price": "$3.21",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 14, 05:40 PM",
+   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
+  },
+  {
    "name": "BJs Wholesale",
    "zip": "06804",
    "city": "Brookfield",
@@ -232,7 +250,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 14, 04:47 PM",
+   "last_updated": "Dec 14, 07:00 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -250,7 +268,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 14, 04:04 PM",
+   "last_updated": "Dec 14, 08:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -375,8 +393,8 @@
    "net_price": 3.31,
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 06:17 PM",
+   "stale": false,
+   "last_updated": "Dec 14, 06:05 PM",
    "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573"
   },
@@ -465,8 +483,8 @@
    "net_price": 3.35,
    "formatted_net_price": "$3.35",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 10:03 PM",
+   "stale": false,
+   "last_updated": "Dec 14, 07:57 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -538,7 +556,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 14, 05:00 PM",
+   "last_updated": "Dec 14, 08:00 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -663,8 +681,8 @@
    "net_price": 3.5,
    "formatted_net_price": "$3.50",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 12, 05:36 PM",
+   "stale": false,
+   "last_updated": "Dec 14, 07:52 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -723,6 +741,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
   },
   {
+   "name": "Exxon",
+   "zip": "06854",
+   "city": "Norwalk",
+   "state": "CT",
+   "area_label": "Norwalk (Home)",
+   "distance": "N/A",
+   "price": 3.69,
+   "formatted_price": "$3.69",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.54,
+   "formatted_net_price": "$3.54",
+   "card_note": "Standalone Gas Station",
+   "stale": true,
+   "last_updated": "Dec 13, 06:40 PM",
+   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
+  },
+  {
    "name": "CITGO",
    "zip": "06854",
    "city": "Norwalk",
@@ -741,22 +777,22 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
   },
   {
-   "name": "Exxon",
-   "zip": "06854",
-   "city": "Norwalk",
-   "state": "CT",
-   "area_label": "Norwalk (Home)",
+   "name": "Sunoco",
+   "zip": "10701",
+   "city": "Yonkers",
+   "state": "NY",
+   "area_label": "Yonkers",
    "distance": "N/A",
-   "price": 3.69,
-   "formatted_price": "$3.69",
+   "price": 3.79,
+   "formatted_price": "$3.79",
    "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.54,
-   "formatted_net_price": "$3.54",
+   "net_price": 3.64,
+   "formatted_net_price": "$3.64",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 13, 06:40 PM",
-   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
+   "stale": false,
+   "last_updated": "Dec 14, 08:10 PM",
+   "waze_link": "https://waze.com/ul?q=Sunoco+10701&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10701"
   },
   {
    "name": "Gulf",
@@ -813,6 +849,24 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
   },
   {
+   "name": "Shell",
+   "zip": "06854",
+   "city": "Norwalk",
+   "state": "CT",
+   "area_label": "Norwalk (Home)",
+   "distance": "N/A",
+   "price": 3.99,
+   "formatted_price": "$3.99",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.83,
+   "formatted_net_price": "$3.83",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 14, 06:10 PM",
+   "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
+  },
+  {
    "name": "Gulf",
    "zip": "10701",
    "city": "Yonkers",
@@ -825,7 +879,7 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 07:55 AM",
    "waze_link": "https://waze.com/ul?q=Gulf+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10701"
@@ -843,28 +897,10 @@
    "net_price": 3.83,
    "formatted_net_price": "$3.83",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 14, 07:11 AM",
    "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
-  },
-  {
-   "name": "Shell",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 4.19,
-   "formatted_price": "$4.19",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 4.02,
-   "formatted_net_price": "$4.02",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 12, 06:40 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06804"
   },
   {
    "name": "Shell",
