@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T01:15:10+00:00",
+ "fetched_at": "2026-12-16T04:15:08+00:00",
  "source": "mac",
  "stations": [
   {
@@ -16,7 +16,7 @@
    "formatted_net_price": "$3.06",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 08:04 PM",
+   "last_updated": "Dec 15, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -34,7 +34,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 08:04 PM",
+   "last_updated": "Dec 15, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -52,7 +52,7 @@
    "formatted_net_price": "$3.12",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 08:04 PM",
+   "last_updated": "Dec 15, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -105,7 +105,7 @@
    "net_price": 3.16,
    "formatted_net_price": "$3.16",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 15, 08:57 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -214,7 +214,7 @@
    "formatted_net_price": "$3.22",
    "card_note": "Visa Only",
    "stale": false,
-   "last_updated": "Dec 15, 08:04 PM",
+   "last_updated": "Dec 15, 10:09 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -232,7 +232,7 @@
    "formatted_net_price": "$3.22",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 08:01 PM",
+   "last_updated": "Dec 15, 11:01 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -322,7 +322,7 @@
    "formatted_net_price": "$3.25",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 07:46 PM",
+   "last_updated": "Dec 15, 10:15 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -393,10 +393,28 @@
    "net_price": 3.31,
    "formatted_net_price": "$3.31",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 15, 08:55 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
+  },
+  {
+   "name": "Conoco",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.45,
+   "formatted_price": "$3.45",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.31,
+   "formatted_net_price": "$3.31",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 15, 08:19 PM",
+   "waze_link": "https://waze.com/ul?q=Conoco+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10573"
   },
   {
    "name": "Sinclair",
@@ -433,24 +451,6 @@
    "last_updated": "Dec 14, 02:54 PM",
    "waze_link": "https://waze.com/ul?q=Delta+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+10573"
-  },
-  {
-   "name": "Conoco",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.45,
-   "formatted_price": "$3.45",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.31,
-   "formatted_net_price": "$3.31",
-   "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 14, 12:43 PM",
-   "waze_link": "https://waze.com/ul?q=Conoco+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10573"
   },
   {
    "name": "Sunoco",
@@ -556,7 +556,7 @@
    "formatted_net_price": "$3.39",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 08:00 PM",
+   "last_updated": "Dec 15, 11:00 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -627,7 +627,7 @@
    "net_price": 3.45,
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 15, 09:14 AM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
@@ -664,7 +664,7 @@
    "formatted_net_price": "$3.45",
    "card_note": "Standalone Gas Station",
    "stale": false,
-   "last_updated": "Dec 15, 09:12 AM",
+   "last_updated": "Dec 15, 08:23 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
   },
@@ -753,7 +753,7 @@
    "net_price": 3.48,
    "formatted_net_price": "$3.48",
    "card_note": "Standalone Gas Station",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 15, 09:14 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
@@ -807,8 +807,8 @@
    "net_price": 3.58,
    "formatted_net_price": "$3.58",
    "card_note": "Standalone Gas Station",
-   "stale": true,
-   "last_updated": "Dec 14, 10:03 PM",
+   "stale": false,
+   "last_updated": "Dec 15, 10:00 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
@@ -991,6 +991,24 @@
    "last_updated": "Dec 14, 07:11 AM",
    "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
+  },
+  {
+   "name": "Mobil",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 4.25,
+   "formatted_price": "$4.25",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 4.08,
+   "formatted_net_price": "$4.08",
+   "card_note": "Standalone Gas Station",
+   "stale": false,
+   "last_updated": "Dec 15, 09:41 PM",
+   "waze_link": "https://waze.com/ul?q=Mobil+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573"
   },
   {
    "name": "Shell",
