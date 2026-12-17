@@ -25,8 +25,8 @@ HOME_ZIP = "06854"
 NJ_COSTCO_ZIPS = _REGION["trend_costco_zips"]    # nj: Bayonne, Teterboro; ct_ny: the region's Costcos (name kept for the page)
 TREND_DAYS = 90
 TOP_PER_AREA = 5
-STATION_FIELDS = ("name", "price", "net_price", "best_card", "card_note", "last_updated", "stale",
-                  "maps_link", "waze_link")
+STATION_FIELDS = ("name", "price", "net_price", "best_card", "card_note", "perk_cents", "perk_note",
+                  "last_updated", "stale", "maps_link", "waze_link")
 
 
 def _daily_lows(history: list[dict], keep) -> list[list]:
