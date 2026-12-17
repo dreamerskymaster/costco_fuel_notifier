@@ -142,6 +142,11 @@ class ConciseEmailTests(unittest.TestCase):
 
     def setUp(self):
         use_region(self, "nj")
+        import fuel_perks
+        from unittest import mock
+        _p = mock.patch.object(fuel_perks, "upcoming_notes", return_value=[])   # keep tests date-independent
+        _p.start()
+        self.addCleanup(_p.stop)
 
     def stations(self):
         out = []
@@ -204,6 +209,11 @@ class CtNyEmailTests(unittest.TestCase):
 
     def setUp(self):
         use_region(self, "ct_ny")
+        import fuel_perks
+        from unittest import mock
+        _p = mock.patch.object(fuel_perks, "upcoming_notes", return_value=[])   # keep tests date-independent
+        _p.start()
+        self.addCleanup(_p.stop)
         self.stations = sorted([
             station("Costco", "06460", 3.39, "Milford (Costco)"),
             station("Costco", "10801", 3.49, "New Rochelle (Costco)"),

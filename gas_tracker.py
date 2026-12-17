@@ -19,6 +19,7 @@ import re
 import fuel_db
 import gas_cadence
 import gas_dashboard
+import fuel_perks
 import gas_snapshot
 import price_predictor
 import us_fuel_forecast
@@ -34,6 +35,12 @@ ZIP_META = REGION["zip_meta"]
 # Brands worth a line of their own: Costco (4% Citi) and the two chains whose phone-number deals the repo can't see.
 HIGHLIGHT_BRANDS = ("7-eleven", "speedway")
 DEALS_NOTE = "Check the 7-Eleven (7Rewards) / Speedy Rewards app for your personal deals."
+
+
+def _deals_note() -> str:
+    """The deals line plus any dated brand perk starting within a week (e.g. Shell +15c on the 20th)."""
+    heads_up = fuel_perks.upcoming_notes(datetime.now(ET).date())
+    return DEALS_NOTE + ("".join(" " + h for h in heads_up) if heads_up else "")
 
 JERSEY_CITY_DEST = "850 Westside Ave, Jersey City, NJ"
 NORWALK_ORIGIN = "Norwalk, CT"
@@ -85,7 +92,7 @@ LOCATION_QUERY_PRICES = (
 )
 
 
-def get_card_optimization(station_name, listed_price):
+def get_card_optimization(station_name, listed_price, day=None):
     """
     Calculates the best credit card and net discounted price based on user's card portfolio:
     1. Costco Gas:
@@ -118,10 +125,16 @@ def get_card_optimization(station_name, listed_price):
         discount_rate = 0.04
         card_note = "Standalone Gas Station"
         
-    net_price = round(listed_price * (1 - discount_rate), 2)
+    # Brand perks (Shell Fuel Rewards, bp + Prime, ...) come off the pump price first; the card pays back a
+    # percentage of what is actually charged. See fuel_perks.py.
+    day = day or datetime.now(ET).date()
+    perk_cents = fuel_perks.cents_off(station_name, day)
+    net_price = round(max(listed_price - perk_cents / 100.0, 0.0) * (1 - discount_rate), 2)
     formatted_net = f"${net_price:.2f}"
     
     return {
+        "perk_cents": perk_cents,
+        "perk_note": fuel_perks.note_for(station_name, day),
         "best_card": card_name,
         "reward_pct": reward_pct,
         "discount_rate": discount_rate,
@@ -256,6 +269,8 @@ async def fetch_gas_prices():
                         "net_price": card_opt["net_price"],
                         "formatted_net_price": card_opt["formatted_net_price"],
                         "card_note": card_opt["card_note"],
+                        "perk_cents": card_opt["perk_cents"],
+                        "perk_note": card_opt["perk_note"],
                         "stale": is_stale,
                         "last_updated": readable_time,
                         "waze_link": waze_link,
@@ -378,7 +393,7 @@ def _ct_ny_lines(stations) -> tuple[str, list[str]]:
     costco_line = "Costco: " + " · ".join(
         f"{where} {by_zip[z]['formatted_price']}" if z in by_zip else f"{where} n/a"
         for z, where in REGION["costcos"]) + " (listed)."
-    return best, [costco_line, *[x for x in (_brand_line(stations),) if x], DEALS_NOTE]
+    return best, [costco_line, *[x for x in (_brand_line(stations),) if x], _deals_note()]
 
 
 
@@ -429,7 +444,7 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
     else:
         best = "Best fill: no current NJ price."
     if not ct_ny:
-        extra_lines = [_brand_line(stations), DEALS_NOTE]
+        extra_lines = [_brand_line(stations), _deals_note()]
         extra_lines = [x for x in extra_lines if x]
     outlook_lines = []
     if outlook is not None:
@@ -441,8 +456,9 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
     # ---- plain text
     text = [headline + (f" {route}" if route else ""), best, *extra_lines, *outlook_lines, "", "Top 5 (net of card reward):"]
     for i, s in enumerate(top, 1):
+        perk = f" + {s['perk_note']}" if s.get("perk_note") else ""
         text.append(f"{i}. {s['name']}, {s['area_label']}: {s['formatted_net_price']} net "
-                    f"(listed {s['formatted_price']}, {s['best_card']}) {s['maps_link']}")
+                    f"(listed {s['formatted_price']}, {s['best_card']}{perk}) {s['maps_link']}")
     if record:
         text += ["", record]
     text_summary = "\n".join(text) + "\n"
@@ -455,7 +471,7 @@ def build_email_content(stations, mode: str, outlook=None, prediction_lines=None
           <td class="gb-name" style="padding:8px 8px 8px 18px;font-weight:600;color:#0f172a;font-size:13px;">{esc(s['name'])}<br>
             <span style="font-size:11px;color:#64748b;font-weight:normal;">{s['state']} · {esc(s['area_label'])}</span></td>
           <td class="gb-listed" style="padding:8px;color:#94a3b8;text-decoration:line-through;font-size:12px;white-space:nowrap;">{s['formatted_price']}</td>
-          <td class="gb-card" style="padding:8px;font-size:12px;color:#0284c7;white-space:nowrap;">{esc(s['best_card'])}</td>
+          <td class="gb-card" style="padding:8px;font-size:12px;color:#0284c7;">{esc(s['best_card'])}{('<br><span style="font-size:10px;color:#b45309;">' + esc(s['perk_note']) + '</span>') if s.get('perk_note') else ''}</td>
           <td class="gb-net" style="padding:8px;white-space:nowrap;color:#15803d;font-weight:700;font-size:15px;">{s['formatted_net_price']}</td>
           <td class="gb-nav" style="padding:8px 18px 8px 8px;text-align:right;white-space:nowrap;"><a href="{s['maps_link']}" style="background-color:#0284c7;color:#ffffff;padding:5px 9px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;font-size:11px;">Maps</a></td>
         </tr>""" for s in top)
@@ -638,6 +654,8 @@ async def main():
         print(f"No stations in region {gas_region.name()} yet; waiting for the PC's next fetch. Nothing logged or sent.")
         return 0
     stations = in_area
+    # Re-apply brand perks from THIS repo so a snapshot made by an older fetcher still gets them.
+    fuel_perks.refresh_stations(stations, fetched_at.astimezone(ET).date())
     # Only current prices reach the email, dashboard, Sheet and history: GasBuddy keeps showing a
     # station's last report for days, and Ajith asked that old ones never be shown.
     fresh = [s for s in stations if not s.get("stale")]

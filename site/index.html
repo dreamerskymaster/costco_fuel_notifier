@@ -202,7 +202,7 @@ function chart(el, series) {
 function costcoRow(c) {
   return `<div class="row">
     <div><a class="name" href="${esc(c.maps_link)}" target="_blank" rel="noopener">Costco ${esc(c.where)}</a>
-      <div class="meta">${esc(c.best_card)} · ${esc(c.last_updated)}</div></div>
+      <div class="meta">${esc(c.best_card)}${c.perk_note ? ' · ' + esc(c.perk_note) : ''} · ${esc(c.last_updated)}</div></div>
     <div class="price"><div class="net">${usd(c.net_price)}</div><div class="listed">${usd(c.price)} listed</div></div>
   </div>`;
 }
