@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-19T10:15:10+00:00",
- "generated_at": "2026-12-19T10:15:31+00:00",
+ "fetched_at": "2026-12-19T13:15:09+00:00",
+ "generated_at": "2026-12-19T13:15:33+00:00",
  "best": {
   "name": "Costco",
   "price": 3.19,
@@ -9,7 +9,7 @@
   "card_note": "Visa Only",
   "perk_cents": 0,
   "perk_note": "",
-  "last_updated": "Dec 19, 05:04 AM",
+  "last_updated": "Dec 19, 08:00 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
   "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
@@ -381,7 +381,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:00 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -396,7 +396,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -411,7 +411,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -430,7 +430,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -481,7 +481,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 05:04 AM",
+     "last_updated": "Dec 19, 08:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -507,7 +507,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 04:03 AM",
+     "last_updated": "Dec 19, 07:46 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -539,7 +539,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 05:01 AM",
+     "last_updated": "Dec 19, 08:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -558,23 +558,10 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 05:04 AM",
+     "last_updated": "Dec 19, 08:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
-    },
-    {
-     "name": "Mobil",
-     "price": 3.27,
-     "net_price": 3.14,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 18, 07:28 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804",
-     "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes"
     },
     {
      "name": "BJs Wholesale",
@@ -584,7 +571,7 @@
      "card_note": "Supermarket Gas Excluded from 4%/3%",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 18, 07:28 PM",
+     "last_updated": "Dec 19, 07:35 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804",
      "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes"
@@ -603,7 +590,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 05:04 AM",
+     "last_updated": "Dec 19, 08:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -686,7 +673,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 04:03 AM",
+     "last_updated": "Dec 19, 07:01 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
@@ -699,7 +686,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 19, 05:04 AM",
+     "last_updated": "Dec 19, 08:04 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
