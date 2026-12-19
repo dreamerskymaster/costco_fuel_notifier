@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T10:15:10+00:00",
+ "fetched_at": "2026-12-19T13:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -58,7 +58,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -78,7 +78,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 04:03 AM",
+   "last_updated": "Dec 19, 07:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -97,7 +97,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 18, 07:28 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
@@ -318,7 +318,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 18, 07:28 PM",
+   "last_updated": "Dec 19, 07:35 AM",
    "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
   },
@@ -378,7 +378,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 05:04 AM",
+   "last_updated": "Dec 19, 08:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -418,7 +418,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 04:03 AM",
+   "last_updated": "Dec 19, 07:46 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -441,26 +441,6 @@
    "last_updated": "Dec 18, 11:15 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
-  },
-  {
-   "name": "One Stop Mart",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 17, 08:08 AM",
-   "waze_link": "https://waze.com/ul?q=One+Stop+Mart+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=One+Stop+Mart+06460"
   },
   {
    "name": "Valero",
@@ -658,7 +638,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 19, 05:01 AM",
+   "last_updated": "Dec 19, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -683,26 +663,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854"
   },
   {
-   "name": "Global",
-   "zip": "06854",
-   "city": "Norwalk",
-   "state": "CT",
-   "area_label": "Norwalk (Home)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.35,
-   "formatted_net_price": "$3.35",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 18, 12:01 PM",
-   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
-  },
-  {
    "name": "Exxon",
    "zip": "06854",
    "city": "Norwalk",
@@ -721,6 +681,26 @@
    "last_updated": "Dec 18, 10:16 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
+  },
+  {
+   "name": "Global",
+   "zip": "06854",
+   "city": "Norwalk",
+   "state": "CT",
+   "area_label": "Norwalk (Home)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": true,
+   "last_updated": "Dec 18, 12:01 PM",
+   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
   },
   {
    "name": "Mobil",
