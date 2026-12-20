@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T10:15:10+00:00",
+ "fetched_at": "2026-12-20T13:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 05:06 AM",
+   "last_updated": "Dec 20, 07:14 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -58,9 +58,29 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 05:06 AM",
+   "last_updated": "Dec 20, 07:14 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
+  },
+  {
+   "name": "Citgo",
+   "zip": "06705",
+   "city": "Waterbury",
+   "state": "CT",
+   "area_label": "Waterbury (Costco)",
+   "distance": "N/A",
+   "price": 3.23,
+   "formatted_price": "$3.23",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.1,
+   "formatted_net_price": "$3.10",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": true,
+   "last_updated": "Dec 19, 05:40 PM",
+   "waze_link": "https://waze.com/ul?q=Citgo+06705&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Citgo+06705"
   },
   {
    "name": "Costco",
@@ -78,29 +98,9 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 05:06 AM",
+   "last_updated": "Dec 20, 07:18 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
-  },
-  {
-   "name": "Citgo",
-   "zip": "06705",
-   "city": "Waterbury",
-   "state": "CT",
-   "area_label": "Waterbury (Costco)",
-   "distance": "N/A",
-   "price": 3.23,
-   "formatted_price": "$3.23",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.1,
-   "formatted_net_price": "$3.10",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": false,
-   "last_updated": "Dec 19, 05:40 PM",
-   "waze_link": "https://waze.com/ul?q=Citgo+06705&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Citgo+06705"
   },
   {
    "name": "CITGO",
@@ -158,7 +158,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 04:11 AM",
+   "last_updated": "Dec 20, 08:01 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -197,7 +197,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 06:05 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
@@ -297,7 +297,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 20,
    "perk_note": "Shell Fuel Rewards 5\u00a2 + Shell email offer +15\u00a2 (activate first) = 20\u00a2 off/gal",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701"
@@ -458,7 +458,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 05:06 AM",
+   "last_updated": "Dec 20, 07:14 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -518,7 +518,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 04:47 AM",
+   "last_updated": "Dec 20, 07:21 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -561,26 +561,6 @@
    "last_updated": "Dec 19, 04:40 PM",
    "waze_link": "https://waze.com/ul?q=BP+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
-  },
-  {
-   "name": "BP",
-   "zip": "10801",
-   "city": "New Rochelle",
-   "state": "NY",
-   "area_label": "New Rochelle (Costco)",
-   "distance": "N/A",
-   "price": 3.49,
-   "formatted_price": "$3.49",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 10,
-   "perk_note": "bp earnify + Prime 10\u00a2 = 10\u00a2 off/gal (confirm in app)",
-   "stale": true,
-   "last_updated": "Dec 18, 08:10 AM",
-   "waze_link": "https://waze.com/ul?q=BP+10801&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10801"
   },
   {
    "name": "Stop & Shop",
@@ -678,7 +658,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 20, 05:01 AM",
+   "last_updated": "Dec 20, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -697,7 +677,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 07:05 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
@@ -777,7 +757,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Valero+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+06610"
@@ -997,7 +977,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 20,
    "perk_note": "Shell Fuel Rewards 5\u00a2 + Shell email offer +15\u00a2 (activate first) = 20\u00a2 off/gal",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06804"
@@ -1057,7 +1037,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 06:40 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
@@ -1117,7 +1097,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 19, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
