@@ -68,4 +68,5 @@ made_on,target,today_price,predicted,low,high,confidence,bias_c,dir_pred,actual,
 2026-12-16,2026-12-17,3.550,3.550,2.850,4.250,0.20,0.00,flat,3.350,-20.00,True,down,"Good: off by -20.0¢, inside the range; called flat, was down"
 2026-12-17,2026-12-18,3.350,3.350,2.650,4.050,0.20,0.00,flat,3.490,14.00,True,up,"Good: off by +14.0¢, inside the range; called flat, was up"
 2026-12-18,2026-12-19,3.490,3.490,2.790,4.190,0.20,0.00,flat,3.350,-14.00,True,down,"Good: off by -14.0¢, inside the range; called flat, was down"
-2026-12-19,2026-12-20,3.350,3.350,2.650,4.050,0.17,0.00,flat,,,,,
+2026-12-19,2026-12-20,3.350,3.350,2.650,4.050,0.17,0.00,flat,3.990,64.00,True,up,"Good: off by +64.0¢, inside the range; called flat, was up"
+2026-12-20,2026-12-21,3.990,3.990,3.290,4.690,0.17,0.00,flat,,,,,
