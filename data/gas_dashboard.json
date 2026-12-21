@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-21T01:15:09+00:00",
- "generated_at": "2026-12-21T01:15:46+00:00",
+ "fetched_at": "2026-12-21T04:15:10+00:00",
+ "generated_at": "2026-12-21T04:15:40+00:00",
  "best": {
   "name": "Xpress Fuel",
   "price": 3.21,
@@ -16,19 +16,7 @@
   "area": "Waterbury (Costco)"
  },
  "home": {
-  "cheapest": {
-   "name": "Global",
-   "price": 3.45,
-   "net_price": 3.31,
-   "best_card": "Citi 4% / Amex 3%",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "last_updated": "Dec 20, 11:07 AM",
-   "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
-  },
+  "cheapest": null,
   "low_90d": {
    "date": "2026-12-16",
    "price": 3.35
@@ -300,10 +288,6 @@
    [
     "2026-12-19",
     3.99
-   ],
-   [
-    "2026-12-20",
-    3.45
    ]
   ],
   "nj_costco": [
@@ -389,7 +373,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 20, 08:04 PM",
+   "last_updated": "Dec 20, 10:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -404,7 +388,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 20, 08:04 PM",
+   "last_updated": "Dec 20, 10:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -419,7 +403,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 20, 08:04 PM",
+   "last_updated": "Dec 20, 10:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -438,32 +422,13 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 20, 08:04 PM",
+   "last_updated": "Dec 20, 10:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
   }
  ],
  "areas": [
-  {
-   "label": "Norwalk (Home)",
-   "zip": "06854",
-   "stations": [
-    {
-     "name": "Global",
-     "price": 3.45,
-     "net_price": 3.31,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 20, 11:07 AM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
-     "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
-    }
-   ]
-  },
   {
    "label": "Milford (Costco)",
    "zip": "06460",
@@ -502,7 +467,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 08:04 PM",
+     "last_updated": "Dec 20, 10:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -528,7 +493,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 07:31 PM",
+     "last_updated": "Dec 20, 11:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -540,19 +505,6 @@
    "zip": "06610",
    "stations": [
     {
-     "name": "CITGO",
-     "price": 3.29,
-     "net_price": 3.16,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 20, 08:40 AM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06610",
-     "waze_link": "https://waze.com/ul?q=CITGO+06610&navigate=yes"
-    },
-    {
      "name": "Atlantis",
      "price": 3.45,
      "net_price": 3.31,
@@ -560,7 +512,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 08:00 PM",
+     "last_updated": "Dec 20, 11:00 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -579,7 +531,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 08:04 PM",
+     "last_updated": "Dec 20, 10:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -596,6 +548,19 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804",
      "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes"
+    },
+    {
+     "name": "Sunoco",
+     "price": 3.33,
+     "net_price": 3.2,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 20, 10:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06804",
+     "waze_link": "https://waze.com/ul?q=Sunoco+06804&navigate=yes"
     }
    ]
   },
@@ -624,7 +589,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 08:04 PM",
+     "last_updated": "Dec 20, 10:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -752,7 +717,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 07:01 PM",
+     "last_updated": "Dec 20, 11:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
@@ -765,7 +730,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 20, 08:04 PM",
+     "last_updated": "Dec 20, 10:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
