@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T04:15:08+00:00",
+ "fetched_at": "2026-12-22T07:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -17,7 +17,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 21, 12:26 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:04 PM",
+   "last_updated": "Dec 22, 02:06 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -78,7 +78,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:04 PM",
+   "last_updated": "Dec 22, 02:06 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -98,7 +98,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:04 PM",
+   "last_updated": "Dec 22, 02:06 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -123,26 +123,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
   {
-   "name": "QuickChek",
-   "zip": "10954",
-   "city": "Nanuet",
-   "state": "NY",
-   "area_label": "Nanuet (Costco)",
-   "distance": "N/A",
-   "price": 3.25,
-   "formatted_price": "$3.25",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.12,
-   "formatted_net_price": "$3.12",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": false,
-   "last_updated": "Dec 21, 10:06 PM",
-   "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
-  },
-  {
    "name": "Costco",
    "zip": "10954",
    "city": "Nanuet",
@@ -158,9 +138,29 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:04 PM",
+   "last_updated": "Dec 22, 02:06 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
+  },
+  {
+   "name": "QuickChek",
+   "zip": "10954",
+   "city": "Nanuet",
+   "state": "NY",
+   "area_label": "Nanuet (Costco)",
+   "distance": "N/A",
+   "price": 3.25,
+   "formatted_price": "$3.25",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.12,
+   "formatted_net_price": "$3.12",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 22, 01:02 AM",
+   "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
   {
    "name": "Valero",
@@ -198,7 +198,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:01 PM",
+   "last_updated": "Dec 22, 01:32 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -301,6 +301,26 @@
    "last_updated": "Dec 20, 10:10 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06804"
+  },
+  {
+   "name": "Cumberland Farms",
+   "zip": "06460",
+   "city": "Milford",
+   "state": "CT",
+   "area_label": "Milford (Costco)",
+   "distance": "N/A",
+   "price": 3.34,
+   "formatted_price": "$3.34",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.21,
+   "formatted_net_price": "$3.21",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 22, 12:10 AM",
+   "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
   },
   {
    "name": "Shell",
@@ -578,7 +598,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 21, 11:00 PM",
+   "last_updated": "Dec 22, 02:01 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -1037,7 +1057,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 21, 02:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10701"
