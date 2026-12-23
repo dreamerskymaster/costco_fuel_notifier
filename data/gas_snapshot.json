@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23T16:15:10+00:00",
+ "fetched_at": "2026-12-23T19:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 11:04 AM",
+   "last_updated": "Dec 23, 01:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -58,9 +58,29 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 11:01 AM",
+   "last_updated": "Dec 23, 01:30 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
+  },
+  {
+   "name": "Mobil",
+   "zip": "06804",
+   "city": "Brookfield",
+   "state": "CT",
+   "area_label": "Brookfield (Costco)",
+   "distance": "N/A",
+   "price": 3.19,
+   "formatted_price": "$3.19",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.06,
+   "formatted_net_price": "$3.06",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 23, 12:33 PM",
+   "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804"
   },
   {
    "name": "Costco",
@@ -78,7 +98,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 10:13 AM",
+   "last_updated": "Dec 23, 02:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -98,9 +118,29 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 10:04 AM",
+   "last_updated": "Dec 23, 01:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
+  },
+  {
+   "name": "Citgo",
+   "zip": "06705",
+   "city": "Waterbury",
+   "state": "CT",
+   "area_label": "Waterbury (Costco)",
+   "distance": "N/A",
+   "price": 3.21,
+   "formatted_price": "$3.21",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.08,
+   "formatted_net_price": "$3.08",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 23, 12:40 PM",
+   "waze_link": "https://waze.com/ul?q=Citgo+06705&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Citgo+06705"
   },
   {
    "name": "Valero",
@@ -118,7 +158,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 03:51 AM",
+   "last_updated": "Dec 23, 12:33 PM",
    "waze_link": "https://waze.com/ul?q=Valero+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+10954"
   },
@@ -137,8 +177,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 22, 12:40 PM",
+   "stale": false,
+   "last_updated": "Dec 23, 01:01 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06804"
   },
@@ -158,7 +198,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 10:04 AM",
+   "last_updated": "Dec 23, 01:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -178,7 +218,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 10:01 AM",
+   "last_updated": "Dec 23, 02:00 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -317,8 +357,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 22, 04:47 PM",
+   "stale": false,
+   "last_updated": "Dec 23, 12:40 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10954"
   },
@@ -597,8 +637,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 22, 11:40 AM",
+   "stale": false,
+   "last_updated": "Dec 23, 01:21 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
   },
@@ -618,9 +658,29 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 23, 11:00 AM",
+   "last_updated": "Dec 23, 02:00 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
+  },
+  {
+   "name": "Exxon",
+   "zip": "06854",
+   "city": "Norwalk",
+   "state": "CT",
+   "area_label": "Norwalk (Home)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 23, 12:10 PM",
+   "waze_link": "https://waze.com/ul?q=Exxon+06854&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06854"
   },
   {
    "name": "Winzz",
@@ -1037,8 +1097,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 21, 02:10 PM",
+   "stale": false,
+   "last_updated": "Dec 23, 02:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10701"
   }
