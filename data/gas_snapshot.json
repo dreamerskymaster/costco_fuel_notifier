@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T10:15:08+00:00",
+ "fetched_at": "2026-12-25T13:15:10+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:05 AM",
+   "last_updated": "Dec 25, 08:04 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:05 AM",
+   "last_updated": "Dec 25, 07:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -58,7 +58,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:01 AM",
+   "last_updated": "Dec 25, 07:31 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -98,7 +98,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:05 AM",
+   "last_updated": "Dec 25, 07:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -218,7 +218,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:05 AM",
+   "last_updated": "Dec 25, 07:38 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -238,7 +238,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 04:01 AM",
+   "last_updated": "Dec 25, 07:37 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -301,26 +301,6 @@
    "last_updated": "Dec 23, 10:15 PM",
    "waze_link": "https://waze.com/ul?q=One+Stop+Mart+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=One+Stop+Mart+06460"
-  },
-  {
-   "name": "CITGO",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.29,
-   "formatted_price": "$3.29",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.16,
-   "formatted_net_price": "$3.16",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 23, 07:24 AM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
    "name": "Exxon",
@@ -557,7 +537,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 24, 06:09 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
@@ -578,7 +558,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 25, 05:00 AM",
+   "last_updated": "Dec 25, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
