@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T22:15:09+00:00",
+ "fetched_at": "2026-12-25T01:15:09+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 05:04 PM",
+   "last_updated": "Dec 24, 08:05 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 05:04 PM",
+   "last_updated": "Dec 24, 08:05 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -58,7 +58,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 04:46 PM",
+   "last_updated": "Dec 24, 07:15 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -98,7 +98,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 05:04 PM",
+   "last_updated": "Dec 24, 08:05 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -198,7 +198,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 05:04 PM",
+   "last_updated": "Dec 24, 08:05 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -218,29 +218,9 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 04:01 PM",
+   "last_updated": "Dec 24, 07:01 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
-  },
-  {
-   "name": "BJs Wholesale",
-   "zip": "06804",
-   "city": "Brookfield",
-   "state": "CT",
-   "area_label": "Brookfield (Costco)",
-   "distance": "N/A",
-   "price": 3.17,
-   "formatted_price": "$3.17",
-   "best_card": "Base Rate (1%)",
-   "net_price": 3.14,
-   "formatted_net_price": "$3.14",
-   "card_note": "Supermarket Gas Excluded from 4%/3%",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 22, 08:05 PM",
-   "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804"
   },
   {
    "name": "CITGO",
@@ -323,26 +303,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
-   "name": "Irving",
-   "zip": "06705",
-   "city": "Waterbury",
-   "state": "CT",
-   "area_label": "Waterbury (Costco)",
-   "distance": "N/A",
-   "price": 3.29,
-   "formatted_price": "$3.29",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.16,
-   "formatted_net_price": "$3.16",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 23, 10:04 AM",
-   "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705"
-  },
-  {
    "name": "Exxon",
    "zip": "06705",
    "city": "Waterbury",
@@ -361,6 +321,26 @@
    "last_updated": "Dec 24, 10:40 AM",
    "waze_link": "https://waze.com/ul?q=Exxon+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+06705"
+  },
+  {
+   "name": "Irving",
+   "zip": "06705",
+   "city": "Waterbury",
+   "state": "CT",
+   "area_label": "Waterbury (Costco)",
+   "distance": "N/A",
+   "price": 3.29,
+   "formatted_price": "$3.29",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.16,
+   "formatted_net_price": "$3.16",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": true,
+   "last_updated": "Dec 23, 10:04 AM",
+   "waze_link": "https://waze.com/ul?q=Irving+06705&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Irving+06705"
   },
   {
    "name": "Gulf",
@@ -457,7 +437,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 10,
    "perk_note": "bp earnify + Prime 10\u00a2 = 10\u00a2 off/gal (confirm in app)",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 24, 06:40 AM",
    "waze_link": "https://waze.com/ul?q=BP+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573"
@@ -481,26 +461,6 @@
    "last_updated": "Dec 24, 11:42 AM",
    "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Maui+06460"
-  },
-  {
-   "name": "Patriot Fuels",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.39,
-   "formatted_price": "$3.39",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.25,
-   "formatted_net_price": "$3.25",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 22, 06:09 PM",
-   "waze_link": "https://waze.com/ul?q=Patriot+Fuels+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Patriot+Fuels+06460"
   },
   {
    "name": "BP",
@@ -557,8 +517,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 5,
    "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": true,
-   "last_updated": "Dec 23, 10:08 PM",
+   "stale": false,
+   "last_updated": "Dec 24, 08:36 AM",
    "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
@@ -597,8 +557,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 23, 03:01 PM",
+   "stale": false,
+   "last_updated": "Dec 24, 06:09 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
   },
@@ -618,7 +578,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 24, 05:00 PM",
+   "last_updated": "Dec 24, 08:01 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
