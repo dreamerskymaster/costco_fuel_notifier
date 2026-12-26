@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-26T04:15:08+00:00",
- "generated_at": "2026-12-26T04:15:29+00:00",
+ "fetched_at": "2026-12-26T07:15:09+00:00",
+ "generated_at": "2026-12-26T07:15:34+00:00",
  "best": {
   "name": "Costco",
   "price": 3.14,
@@ -9,7 +9,7 @@
   "card_note": "Visa Only",
   "perk_cents": 0,
   "perk_note": "",
-  "last_updated": "Dec 25, 10:13 PM",
+  "last_updated": "Dec 26, 01:06 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
   "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
@@ -33,7 +33,7 @@
    "date": "2026-12-16",
    "price": 3.35
   },
-  "decision_note": "no new Norwalk low"
+  "decision_note": "weekend outside the Friday/Sunday alert windows"
  },
  "trend": {
   "norwalk": [
@@ -316,6 +316,10 @@
    [
     "2026-12-25",
     3.49
+   ],
+   [
+    "2026-12-26",
+    3.49
    ]
   ],
   "nj_costco": [
@@ -406,6 +410,10 @@
    [
     "2026-12-25",
     3.14
+   ],
+   [
+    "2026-12-26",
+    3.14
    ]
   ],
   "costco_label": "CT/NY Costco"
@@ -421,7 +429,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 25, 10:13 PM",
+   "last_updated": "Dec 26, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -436,7 +444,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 25, 10:13 PM",
+   "last_updated": "Dec 26, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -451,7 +459,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 25, 10:13 PM",
+   "last_updated": "Dec 26, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -470,7 +478,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 25, 10:14 PM",
+   "last_updated": "Dec 26, 01:06 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -508,7 +516,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 10:13 PM",
+     "last_updated": "Dec 26, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -521,7 +529,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 10:32 PM",
+     "last_updated": "Dec 26, 01:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -530,19 +538,6 @@
      "name": "Shell",
      "price": 3.39,
      "net_price": 3.21,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 5,
-     "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
-     "last_updated": "Dec 25, 10:08 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460",
-     "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
-    },
-    {
-     "name": "Shell",
-     "price": 3.49,
-     "net_price": 3.3,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
      "perk_cents": 5,
@@ -579,7 +574,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 11:00 PM",
+     "last_updated": "Dec 26, 02:00 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -598,7 +593,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 10:13 PM",
+     "last_updated": "Dec 26, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -630,7 +625,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 10:13 PM",
+     "last_updated": "Dec 26, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -670,47 +665,15 @@
     {
      "name": "BP",
      "price": 3.45,
-     "net_price": 3.12,
+     "net_price": 3.22,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "perk_cents": 20,
-     "perk_note": "bp earnify + Prime 10¢ + Prime Fuel Up Friday +10¢ (20¢ total) = 20¢ off/gal (confirm in app)",
+     "perk_cents": 10,
+     "perk_note": "bp earnify + Prime 10¢ = 10¢ off/gal (confirm in app)",
      "last_updated": "Dec 25, 10:08 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=BP+10573",
      "waze_link": "https://waze.com/ul?q=BP+10573&navigate=yes"
-    }
-   ]
-  },
-  {
-   "label": "Yonkers",
-   "zip": "10701",
-   "stations": [
-    {
-     "name": "76",
-     "price": 3.49,
-     "net_price": 3.35,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 25, 12:22 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=76+10701",
-     "waze_link": "https://waze.com/ul?q=76+10701&navigate=yes"
-    },
-    {
-     "name": "Royal Petroleum",
-     "price": 3.59,
-     "net_price": 3.45,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 25, 12:22 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Royal+Petroleum+10701",
-     "waze_link": "https://waze.com/ul?q=Royal+Petroleum+10701&navigate=yes"
     }
    ]
   },
@@ -758,7 +721,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 10:14 PM",
+     "last_updated": "Dec 26, 01:06 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -771,23 +734,10 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 25, 11:01 PM",
+     "last_updated": "Dec 26, 01:31 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
-    },
-    {
-     "name": "Valero",
-     "price": 3.35,
-     "net_price": 3.22,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 25, 01:32 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Valero+10954",
-     "waze_link": "https://waze.com/ul?q=Valero+10954&navigate=yes"
     },
     {
      "name": "Exxon",
@@ -806,7 +756,7 @@
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$3.45 (80% range $2.81–$4.09), likely flat."
+  "Tomorrow (Norwalk): ~$3.49 (80% range $2.85–$4.13), likely flat."
  ],
  "outlook_lines": []
 }
