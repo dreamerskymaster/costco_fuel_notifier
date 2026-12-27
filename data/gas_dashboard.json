@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-27T16:15:10+00:00",
- "generated_at": "2026-12-27T16:15:38+00:00",
+ "fetched_at": "2026-12-27T19:15:09+00:00",
+ "generated_at": "2026-12-27T19:15:32+00:00",
  "best": {
   "name": "Pilot",
   "price": 3.15,
@@ -9,7 +9,7 @@
   "card_note": "Standalone Gas Station",
   "perk_cents": 0,
   "perk_note": "",
-  "last_updated": "Dec 27, 10:46 AM",
+  "last_updated": "Dec 27, 02:01 PM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
   "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
@@ -437,7 +437,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 27, 10:46 AM",
+   "last_updated": "Dec 27, 01:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -452,7 +452,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 27, 10:04 AM",
+   "last_updated": "Dec 27, 01:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -467,7 +467,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 27, 10:04 AM",
+   "last_updated": "Dec 27, 01:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -486,7 +486,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 27, 10:04 AM",
+   "last_updated": "Dec 27, 01:05 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -563,7 +563,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:46 AM",
+     "last_updated": "Dec 27, 02:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -576,10 +576,23 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:46 AM",
+     "last_updated": "Dec 27, 01:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
+    },
+    {
+     "name": "CITGO",
+     "price": 3.25,
+     "net_price": 3.12,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 27, 12:48 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
+     "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
     },
     {
      "name": "Stop & Shop",
@@ -593,6 +606,19 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460",
      "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes"
+    },
+    {
+     "name": "Mobil",
+     "price": 3.55,
+     "net_price": 3.41,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 27, 12:48 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460",
+     "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes"
     }
    ]
   },
@@ -608,7 +634,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 11:00 AM",
+     "last_updated": "Dec 27, 02:00 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -627,7 +653,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:04 AM",
+     "last_updated": "Dec 27, 01:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -659,10 +685,23 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:04 AM",
+     "last_updated": "Dec 27, 01:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
+    },
+    {
+     "name": "Winzz",
+     "price": 3.49,
+     "net_price": 3.35,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 27, 02:13 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705",
+     "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes"
     }
    ]
   },
@@ -678,7 +717,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:04 AM",
+     "last_updated": "Dec 27, 01:05 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -691,7 +730,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 27, 10:01 AM",
+     "last_updated": "Dec 27, 01:01 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
