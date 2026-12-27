@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-27T10:15:08+00:00",
+ "fetched_at": "2026-12-27T13:15:08+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:09 AM",
+   "last_updated": "Dec 27, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:30 AM",
+   "last_updated": "Dec 27, 07:14 AM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -58,7 +58,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:08 AM",
+   "last_updated": "Dec 27, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -78,7 +78,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:09 AM",
+   "last_updated": "Dec 27, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -178,7 +178,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:09 AM",
+   "last_updated": "Dec 27, 08:05 AM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -198,7 +198,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 04:04 AM",
+   "last_updated": "Dec 27, 07:13 AM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -257,7 +257,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
@@ -417,7 +417,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 08:14 PM",
    "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
@@ -457,7 +457,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 05:55 PM",
    "waze_link": "https://waze.com/ul?q=Delta+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Delta+10573"
@@ -517,7 +517,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 5,
    "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 06:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701"
@@ -557,7 +557,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 05:40 PM",
    "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
@@ -578,7 +578,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 27, 05:01 AM",
+   "last_updated": "Dec 27, 08:00 AM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -637,7 +637,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 07:23 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954"
@@ -857,7 +857,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
@@ -877,7 +877,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 5,
    "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 06:40 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06804"
@@ -897,7 +897,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 5,
    "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 07:10 PM",
    "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
@@ -917,7 +917,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 26, 07:40 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06705"
