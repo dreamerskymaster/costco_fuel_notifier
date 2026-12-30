@@ -1,6 +1,6 @@
 # ⛽ Fuel Notifier & Reward Optimizer (US, Mumbai & FX)
 
-A multi-pipeline automation suite built with Python and GitHub Actions. It monitors fuel prices on the **US (Norwalk, CT ↔ Jersey City, NJ)** and **India (Mumbai)** commute corridors, tracks **USD→INR** and **INR→USD** transfer costs, picks the right credit card for each fill, and sends mobile-friendly HTML email digests. Every email carries an ML or rule-based outlook printed beside its own out-of-sample track record.
+A multi-pipeline automation suite built with Python and GitHub Actions. It monitors fuel prices along configured **US** and **India** commute corridors, tracks **USD→INR** and **INR→USD** transfer costs, picks the right credit card for each fill, and sends mobile-friendly HTML email digests. Every email carries an ML or rule-based outlook printed beside its own out-of-sample track record.
 
 Everything runs on GitHub Actions with free, key-less data sources. There is no server and no local checkout to maintain.
 
@@ -10,11 +10,11 @@ Everything runs on GitHub Actions with free, key-less data sources. There is no 
 
 | Pipeline | Coverage Corridor | Key Features | Primary Rewards Logic | Schedule |
 | :--- | :--- | :--- | :--- | :--- |
-| **US Tracker** (`gas_tracker.py`) | ZIPs `06854` Norwalk, `06901` Stamford, `10801` New Rochelle, `07608` Teterboro, `07306` Jersey City, `07002` Bayonne | GasBuddy scraping, Sheets "Price Log" + "Predictions" tabs, self-graded daily Norwalk price prediction, toll-free Friday route, Waze links. Emails only on the Fri/Sun weekend alerts or a 90-day Norwalk low (`gas_cadence.py`) | **Citi Costco Visa**: 4% at Costco & standalone gas<br>**Amex Blue Cash Preferred**: 3% at standalone gas (its 6% is U.S. supermarkets, not gas)<br>*(Supermarket gas 1% base)* | Mac fetch ~every 3 h (pushes `data/gas_snapshot.json`), cloud run on each push; dashboard: gas.skconsulting.workers.dev |
-| **Mumbai Tracker** (`mumbai_gas_tracker.py`) | Versova → Andheri West → JVLR → Powai → Airoli → Ghansoli | Sorted Petrol & Diesel, Purple Diesel highlights, Nitrogen tyre availability, Hyundai Venue 2019 care card | **Dad's cards** (`recommend_card()`): full tank → **HDFC Regalia** (1% waiver ₹400–₹5,000, ₹500/cycle cap); top-ups ≤ ₹4,000 → **Amazon Pay ICICI**; HSBC RuPay & Mastercard debit have no fuel waiver | Daily @ 7:00 AM IST (`30 1 * * *`) |
+| **US Tracker** (`gas_tracker.py`) | A configured list of ZIP codes along one commute corridor | GasBuddy scraping, Sheets "Price Log" + "Predictions" tabs, self-graded daily price prediction for the home area, toll-free Friday route, Waze links. Emails only on the Fri/Sun weekend alerts or a 90-day home-area low (`gas_cadence.py`) | **Citi Costco Visa**: 4% at Costco & standalone gas<br>**Amex Blue Cash Preferred**: 3% at standalone gas (its 6% is U.S. supermarkets, not gas)<br>*(Supermarket gas 1% base)* | Mac fetch ~every 3 h (pushes `data/gas_snapshot.json`), cloud run on each push; dashboard: gas.skconsulting.workers.dev |
+| **Mumbai Tracker** (`mumbai_gas_tracker.py`) | A configured city commute route | Sorted Petrol & Diesel, Purple Diesel highlights, Nitrogen tyre availability, vehicle care card | **Card picker** (`recommend_card()`): full tank → **HDFC Regalia** (1% waiver ₹400–₹5,000, ₹500/cycle cap); top-ups ≤ ₹4,000 → **Amazon Pay ICICI**; HSBC RuPay & Mastercard debit have no fuel waiver | Daily @ 7:00 AM IST (`30 1 * * *`) |
 | **Road Trip Digest** (`road_trip_tracker.py`) | Mumbai ↔ Goa (NH48 vs NH66), Mumbai ↔ Pune (Expressway) | Route comparison cards, Google Maps + Waze links, highway tyre advisory | Same card picker as Mumbai | 5:30 AM IST on trip dates only (last trip **2026-10-17**) |
-| **USD→INR Remittance** (`usd_inr_tracker.py`) | USD → India transfers, ~$3,000/month around the 15th | All-in provider cost ranking, trend+AR(1) stopping model, walk-forward backtest, markup-drift detection, threshold alerts | **Provider choice beats rate timing**: best-vs-worst spread ₹9–10k per transfer, vs a measured timing edge of +₹142/mo (not significant) | Daily @ ~08:11 ET + 3-hourly alert poll |
-| **INR→USD Credila Brief** (`inr_usd_tracker.py`) | Credila education loan → student's Chase account, ~$1,000/month | Live HSBC India & IOB card rates plus WSFx and Thomas Cook quotes; cost to land an exact dollar amount via Credila wire (OUR/SHA), Global Pay remittance, or Global Pay / Thomas Cook forex card → ATM → Chase; Global Pay break-even rate, GST on conversion, Wise yardstick, receipt calibration | **Route and fee handling beat timing**: waiting for a cheap dollar measured −₹108/mo vs sending on day one over 55 windows | Daily check @ ~09:23 ET; emails only on window open / 2 days before close / weekly |
+| **USD→INR Remittance** (`usd_inr_tracker.py`) | Recurring USD → INR transfers (amount and day are configurable) | All-in provider cost ranking, trend+AR(1) stopping model, walk-forward backtest, markup-drift detection, threshold alerts | **Provider choice beats rate timing**: best-vs-worst spread ₹9–10k per transfer, vs a measured timing edge of +₹142/mo (not significant) | Daily @ ~08:11 ET + 3-hourly alert poll |
+| **INR→USD Transfer Brief** (`inr_usd_tracker.py`) | Recurring INR → USD transfers that must land an exact dollar amount in a US account | Live HSBC India & IOB card rates plus WSFx and Thomas Cook quotes; cost to land an exact dollar amount via the lender's wire (OUR/SHA), Global Pay remittance, or Global Pay / Thomas Cook forex card → ATM → US account; Global Pay break-even rate, GST on conversion, Wise yardstick, receipt calibration | **Route and fee handling beat timing**: waiting for a cheap dollar measured −₹108/mo vs sending on day one over 55 windows | Daily check @ ~09:23 ET; emails only on window open / 2 days before close / weekly |
 
 ---
 
@@ -32,7 +32,7 @@ Configure the following secrets in **Settings > Secrets and variables > Actions*
 | `FX_EXTRA_RECEIVERS` | Optional | Additional recipient(s), comma-separated, appended to the above and de-duplicated. Kept separate so no address ever appears in a workflow file — **this repo is public** | `friend@example.com` |
 | `FX_ADDITIONAL_RECEIVERS` | Optional | More USD→INR recipient(s), comma-separated. A third secret so new people can be added without overwriting the others (secret values can't be read back). **All FX recipients are BCC**: the visible To is the sender | `colleague@example.edu` |
 | `GCP_SERVICE_ACCOUNT` | US Pipeline | Raw JSON string of GCP Service Account key | `{"type": "service_account", ...}` |
-| `INR_USD_RECEIVER_EMAIL` | INR→USD Pipeline | Recipient(s) for the Credila→Chase brief. **No fallback** to `RECEIVER_EMAIL` — the brief belongs to someone else | `student@example.com` |
+| `INR_USD_RECEIVER_EMAIL` | INR→USD Pipeline | Recipient(s) for the INR→USD brief. **No fallback** to `RECEIVER_EMAIL`: this brief can go to a different person | `student@example.com` |
 | `SMTP_SERVER` | Optional | Custom SMTP host | `smtp.gmail.com` |
 | `SMTP_PORT` | Optional | Custom SMTP port | `587` |
 
@@ -79,11 +79,11 @@ Set as repository **Variables** (not secrets), or as env vars locally. All optio
 | `ALERT_PERCENTILE` | `85` | Level that triggers send advice and alerts |
 | `ALERT_COOLDOWN_DAYS` | `3` | Minimum gap between threshold alerts |
 
-### Tunable variables (INR→USD Credila pipeline)
+### Tunable variables (INR→USD pipeline)
 
 | Variable | Default | Meaning |
 | :--- | :--- | :--- |
-| `INR_USD_AMOUNT` | `1000` | Dollars that must land in Chase |
+| `INR_USD_AMOUNT` | `1000` | Dollars that must land in the receiving US account |
 | `INR_USD_WINDOW_START` | `15` | Day of month the send window opens |
 | `INR_USD_FLEX_DAYS` | `14` | Window length in days |
 | `INR_USD_DIGEST_WEEKDAY` | `0` | Weekly brief day (0 = Monday) |
@@ -109,12 +109,12 @@ Set as repository **Variables** (not secrets), or as env vars locally. All optio
 │   ├── road_trip_schedule.yml  # Mumbai↔Goa/Pune trip digest (trip dates only)
 │   ├── usd_inr_schedule.yml    # USD→INR daily brief (~08:11 ET)
 │   ├── usd_inr_alert.yml       # USD→INR threshold alerts (3-hourly poll)
-│   └── inr_usd_schedule.yml    # INR→USD Credila brief (daily check, sparse emails)
+│   └── inr_usd_schedule.yml    # INR→USD brief (daily check, sparse emails)
 ├── gas_tracker.py          # US fuel tracker, GasBuddy parser, Sheets logger & Supabase dual-write (`fuel_db.py`)
 ├── gas_cadence.py          # US email gate: weekend alerts + 90-day-low rule (state: data/gas_state.json)
-├── price_predictor.py      # Self-graded next-day Norwalk price prediction
+├── price_predictor.py      # Self-graded next-day home-area price prediction
 ├── us_fuel_forecast.py     # EIA-based week-ahead fill-up outlook (77% vs 56% base rate)
-├── mumbai_gas_tracker.py   # Mumbai fuel tracker, Dad's card picker & vehicle care engine
+├── mumbai_gas_tracker.py   # Mumbai fuel tracker, card picker & vehicle care engine
 ├── india_fuel.py           # India fuel prices (goodreturns → bankbazaar) + rule-based outlook
 ├── road_trip_tracker.py    # Mumbai↔Goa/Pune route & fuel digest
 ├── ml_core.py              # numpy-only logistic/ridge models + walk-forward validation
@@ -125,7 +125,7 @@ Set as repository **Variables** (not secrets), or as env vars locally. All optio
 ├── fx_signals.py           # Trend+AR(1) model, reservation rate, send verdict
 ├── fx_providers.py         # All-in cost ranking, markup-drift warnings
 ├── fx_backtest.py          # Walk-forward validation of the send rules
-├── inr_usd_tracker.py      # INR→USD Credila→Chase brief: routes, email, send gating
+├── inr_usd_tracker.py      # INR→USD INR→USD brief: routes, email, send gating
 ├── fx_outbound.py          # Cost-to-land model, GST slabs, HSBC/IOB card rates, Wise yardstick
 ├── fx_outbound_timing.py   # Walk-forward test of timing in the INR→USD direction
 ├── fx_config.py            # Env parsing for both FX pipelines (empty-string safe)
