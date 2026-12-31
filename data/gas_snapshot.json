@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T01:15:08+00:00",
+ "fetched_at": "2026-12-31T04:15:13+00:00",
  "source": "mac",
  "stations": [
   {
@@ -18,7 +18,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 07:04 PM",
+   "last_updated": "Dec 30, 11:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460"
   },
@@ -38,7 +38,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 07:04 PM",
+   "last_updated": "Dec 30, 11:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804"
   },
@@ -58,7 +58,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 07:04 PM",
+   "last_updated": "Dec 30, 11:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705"
   },
@@ -98,7 +98,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 08:00 PM",
+   "last_updated": "Dec 30, 10:30 PM",
    "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954"
   },
@@ -178,7 +178,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 07:04 PM",
+   "last_updated": "Dec 30, 11:04 PM",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954"
   },
@@ -221,26 +221,6 @@
    "last_updated": "Dec 30, 01:41 PM",
    "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460"
-  },
-  {
-   "name": "CITGO",
-   "zip": "06460",
-   "city": "Milford",
-   "state": "CT",
-   "area_label": "Milford (Costco)",
-   "distance": "N/A",
-   "price": 3.29,
-   "formatted_price": "$3.29",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.16,
-   "formatted_net_price": "$3.16",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 28, 09:40 PM",
-   "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
    "name": "Valero",
@@ -438,7 +418,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 08:00 PM",
+   "last_updated": "Dec 30, 11:00 PM",
    "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610"
   },
@@ -518,7 +498,7 @@
    "perk_cents": 0,
    "perk_note": "",
    "stale": false,
-   "last_updated": "Dec 30, 08:00 PM",
+   "last_updated": "Dec 30, 10:30 PM",
    "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460"
   },
@@ -537,7 +517,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 30, 09:36 AM",
    "waze_link": "https://waze.com/ul?q=CITGO+10573&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10573"
@@ -617,8 +597,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 29, 12:12 PM",
+   "stale": false,
+   "last_updated": "Dec 30, 08:22 PM",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854"
   },
@@ -643,6 +623,26 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460"
   },
   {
+   "name": "Sunoco",
+   "zip": "10573",
+   "city": "Port Chester",
+   "state": "NY",
+   "area_label": "Port Chester (I-95)",
+   "distance": "N/A",
+   "price": 3.45,
+   "formatted_price": "$3.45",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.31,
+   "formatted_net_price": "$3.31",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": true,
+   "last_updated": "Dec 30, 09:37 AM",
+   "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
+  },
+  {
    "name": "Mobil",
    "zip": "10573",
    "city": "Port Chester",
@@ -663,26 +663,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573"
   },
   {
-   "name": "Sunoco",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.45,
-   "formatted_price": "$3.45",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.31,
-   "formatted_net_price": "$3.31",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 0,
-   "perk_note": "",
-   "stale": false,
-   "last_updated": "Dec 30, 09:37 AM",
-   "waze_link": "https://waze.com/ul?q=Sunoco+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10573"
-  },
-  {
    "name": "Exxon",
    "zip": "10954",
    "city": "Nanuet",
@@ -697,8 +677,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 29, 10:34 AM",
+   "stale": false,
+   "last_updated": "Dec 30, 09:19 PM",
    "waze_link": "https://waze.com/ul?q=Exxon+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Exxon+10954"
   },
@@ -757,7 +737,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 30, 10:21 AM",
    "waze_link": "https://waze.com/ul?q=Sunoco+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06460"
@@ -783,6 +763,26 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705"
   },
   {
+   "name": "CITGO",
+   "zip": "10954",
+   "city": "Nanuet",
+   "state": "NY",
+   "area_label": "Nanuet (Costco)",
+   "distance": "N/A",
+   "price": 3.49,
+   "formatted_price": "$3.49",
+   "best_card": "Citi 4% / Amex 3%",
+   "net_price": 3.35,
+   "formatted_net_price": "$3.35",
+   "card_note": "Standalone Gas Station",
+   "perk_cents": 0,
+   "perk_note": "",
+   "stale": false,
+   "last_updated": "Dec 30, 09:41 PM",
+   "waze_link": "https://waze.com/ul?q=CITGO+10954&navigate=yes",
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+10954"
+  },
+  {
    "name": "Shell",
    "zip": "06460",
    "city": "Milford",
@@ -803,26 +803,6 @@
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460"
   },
   {
-   "name": "Shell",
-   "zip": "10573",
-   "city": "Port Chester",
-   "state": "NY",
-   "area_label": "Port Chester (I-95)",
-   "distance": "N/A",
-   "price": 3.59,
-   "formatted_price": "$3.59",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.4,
-   "formatted_net_price": "$3.40",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 5,
-   "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": true,
-   "last_updated": "Dec 28, 09:40 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573"
-  },
-  {
    "name": "Mobil",
    "zip": "06460",
    "city": "Milford",
@@ -837,7 +817,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": false,
+   "stale": true,
    "last_updated": "Dec 30, 10:20 AM",
    "waze_link": "https://waze.com/ul?q=Mobil+06460&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06460"
@@ -857,8 +837,8 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "stale": true,
-   "last_updated": "Dec 28, 10:03 PM",
+   "stale": false,
+   "last_updated": "Dec 30, 09:59 PM",
    "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801"
   },
@@ -921,26 +901,6 @@
    "last_updated": "Dec 28, 03:10 PM",
    "waze_link": "https://waze.com/ul?q=Mobil+10954&navigate=yes",
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10954"
-  },
-  {
-   "name": "Shell",
-   "zip": "06854",
-   "city": "Norwalk",
-   "state": "CT",
-   "area_label": "Norwalk (Home)",
-   "distance": "N/A",
-   "price": 3.87,
-   "formatted_price": "$3.87",
-   "best_card": "Citi 4% / Amex 3%",
-   "net_price": 3.67,
-   "formatted_net_price": "$3.67",
-   "card_note": "Standalone Gas Station",
-   "perk_cents": 5,
-   "perk_note": "Shell Fuel Rewards 5\u00a2 = 5\u00a2 off/gal",
-   "stale": true,
-   "last_updated": "Dec 28, 11:10 PM",
-   "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes",
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854"
   },
   {
    "name": "Shell",
