@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T16:15:09+00:00",
- "generated_at": "2026-12-31T16:15:34+00:00",
+ "fetched_at": "2026-12-31T19:15:10+00:00",
+ "generated_at": "2026-12-31T19:15:33+00:00",
  "best": {
   "name": "Costco",
   "price": 3.09,
@@ -9,7 +9,7 @@
   "card_note": "Visa Only",
   "perk_cents": 0,
   "perk_note": "",
-  "last_updated": "Dec 31, 10:04 AM",
+  "last_updated": "Dec 31, 01:12 PM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
   "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
@@ -17,17 +17,17 @@
  },
  "home": {
   "cheapest": {
-   "name": "Shell",
-   "price": 3.87,
-   "net_price": 3.67,
+   "name": "Global",
+   "price": 3.39,
+   "net_price": 3.25,
    "best_card": "Citi 4% / Amex 3%",
    "card_note": "Standalone Gas Station",
-   "perk_cents": 5,
-   "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
-   "last_updated": "Dec 31, 07:10 AM",
+   "perk_cents": 0,
+   "perk_note": "",
+   "last_updated": "Dec 31, 02:14 PM",
    "stale": false,
-   "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854",
-   "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes"
+   "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
+   "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
   },
   "low_90d": {
    "date": "2026-12-30",
@@ -335,7 +335,7 @@
    ],
    [
     "2026-12-31",
-    3.87
+    3.39
    ]
   ],
   "nj_costco": [
@@ -465,7 +465,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 10:04 AM",
+   "last_updated": "Dec 31, 01:12 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -480,7 +480,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 10:04 AM",
+   "last_updated": "Dec 31, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -495,7 +495,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 10:04 AM",
+   "last_updated": "Dec 31, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -514,7 +514,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 10:04 AM",
+   "last_updated": "Dec 31, 02:04 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -525,6 +525,19 @@
    "label": "Norwalk (Home)",
    "zip": "06854",
    "stations": [
+    {
+     "name": "Global",
+     "price": 3.39,
+     "net_price": 3.25,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 02:14 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
+     "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
+    },
     {
      "name": "Shell",
      "price": 3.87,
@@ -552,7 +565,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:04 AM",
+     "last_updated": "Dec 31, 01:12 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -578,7 +591,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:01 AM",
+     "last_updated": "Dec 31, 01:46 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Pilot+06460",
      "waze_link": "https://waze.com/ul?q=Pilot+06460&navigate=yes"
@@ -649,7 +662,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 11:00 AM",
+     "last_updated": "Dec 31, 02:00 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -668,7 +681,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:04 AM",
+     "last_updated": "Dec 31, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -700,10 +713,55 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:04 AM",
+     "last_updated": "Dec 31, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
+    },
+    {
+     "name": "Mobil",
+     "price": 4.28,
+     "net_price": 4.11,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 12:40 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06705",
+     "waze_link": "https://waze.com/ul?q=Mobil+06705&navigate=yes"
+    }
+   ]
+  },
+  {
+   "label": "Port Chester (I-95)",
+   "zip": "10573",
+   "stations": [
+    {
+     "name": "Sinclair",
+     "price": 3.33,
+     "net_price": 3.2,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 01:48 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573",
+     "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes"
+    },
+    {
+     "name": "Shell",
+     "price": 3.59,
+     "net_price": 3.4,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 5,
+     "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
+     "last_updated": "Dec 31, 02:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573",
+     "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes"
     }
    ]
   },
@@ -719,7 +777,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:01 AM",
+     "last_updated": "Dec 31, 01:00 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
@@ -732,7 +790,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:04 AM",
+     "last_updated": "Dec 31, 02:04 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
