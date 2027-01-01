@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T22:15:09+00:00",
- "generated_at": "2026-12-31T22:15:30+00:00",
+ "fetched_at": "2027-01-01T07:45:15+00:00",
+ "generated_at": "2027-01-01T07:45:30+00:00",
  "best": {
   "name": "Costco",
   "price": 3.09,
@@ -9,7 +9,7 @@
   "card_note": "Visa Only",
   "perk_cents": 0,
   "perk_note": "",
-  "last_updated": "Dec 31, 05:04 PM",
+  "last_updated": "Jan 01, 02:05 AM",
   "stale": false,
   "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
   "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes",
@@ -24,7 +24,7 @@
    "card_note": "Standalone Gas Station",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 02:14 PM",
+   "last_updated": "Dec 31, 08:51 PM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
    "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
@@ -336,6 +336,10 @@
    [
     "2026-12-31",
     3.39
+   ],
+   [
+    "2027-01-01",
+    3.39
    ]
   ],
   "nj_costco": [
@@ -450,6 +454,10 @@
    [
     "2026-12-31",
     3.09
+   ],
+   [
+    "2027-01-01",
+    3.09
    ]
   ],
   "costco_label": "CT/NY Costco"
@@ -465,7 +473,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 05:04 PM",
+   "last_updated": "Jan 01, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
    "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -480,7 +488,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 05:04 PM",
+   "last_updated": "Jan 01, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
    "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
@@ -495,7 +503,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 05:04 PM",
+   "last_updated": "Jan 01, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
    "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
@@ -514,7 +522,7 @@
    "card_note": "Visa Only",
    "perk_cents": 0,
    "perk_note": "",
-   "last_updated": "Dec 31, 05:04 PM",
+   "last_updated": "Jan 01, 02:05 AM",
    "stale": false,
    "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
    "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -533,20 +541,33 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 02:14 PM",
+     "last_updated": "Dec 31, 08:51 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Global+06854",
      "waze_link": "https://waze.com/ul?q=Global+06854&navigate=yes"
     },
     {
+     "name": "CITGO",
+     "price": 3.49,
+     "net_price": 3.35,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 08:52 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06854",
+     "waze_link": "https://waze.com/ul?q=CITGO+06854&navigate=yes"
+    },
+    {
      "name": "Shell",
-     "price": 3.87,
-     "net_price": 3.67,
+     "price": 3.99,
+     "net_price": 3.78,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
      "perk_cents": 5,
      "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
-     "last_updated": "Dec 31, 07:10 AM",
+     "last_updated": "Dec 31, 06:40 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06854",
      "waze_link": "https://waze.com/ul?q=Shell+06854&navigate=yes"
@@ -565,7 +586,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 05:04 PM",
+     "last_updated": "Jan 01, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06460",
      "waze_link": "https://waze.com/ul?q=Costco+06460&navigate=yes"
@@ -578,7 +599,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 03:29 PM",
+     "last_updated": "Dec 31, 09:15 PM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=CITGO+06460",
      "waze_link": "https://waze.com/ul?q=CITGO+06460&navigate=yes"
@@ -597,30 +618,30 @@
      "waze_link": "https://waze.com/ul?q=Maui+06460&navigate=yes"
     },
     {
-     "name": "Shell",
-     "price": 3.39,
-     "net_price": 3.21,
+     "name": "One Stop Mart",
+     "price": 3.29,
+     "net_price": 3.16,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "perk_cents": 5,
-     "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
-     "last_updated": "Dec 31, 02:40 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06460",
-     "waze_link": "https://waze.com/ul?q=Shell+06460&navigate=yes"
-    },
-    {
-     "name": "Stop & Shop",
-     "price": 3.25,
-     "net_price": 3.22,
-     "best_card": "Base Rate (1%)",
-     "card_note": "Supermarket Gas Excluded from 4%/3%",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 04:19 PM",
+     "last_updated": "Dec 31, 07:40 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Stop+%26+Shop+06460",
-     "waze_link": "https://waze.com/ul?q=Stop+%26+Shop+06460&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=One+Stop+Mart+06460",
+     "waze_link": "https://waze.com/ul?q=One+Stop+Mart+06460&navigate=yes"
+    },
+    {
+     "name": "Cumberland Farms",
+     "price": 3.32,
+     "net_price": 3.19,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 09:12 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Cumberland+Farms+06460",
+     "waze_link": "https://waze.com/ul?q=Cumberland+Farms+06460&navigate=yes"
     }
    ]
   },
@@ -636,7 +657,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 05:00 PM",
+     "last_updated": "Jan 01, 02:02 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Atlantis+06610",
      "waze_link": "https://waze.com/ul?q=Atlantis+06610&navigate=yes"
@@ -655,23 +676,23 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 05:04 PM",
+     "last_updated": "Jan 01, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06804",
      "waze_link": "https://waze.com/ul?q=Costco+06804&navigate=yes"
     },
     {
-     "name": "BJs Wholesale",
-     "price": 3.14,
-     "net_price": 3.11,
-     "best_card": "Base Rate (1%)",
-     "card_note": "Supermarket Gas Excluded from 4%/3%",
+     "name": "Sunoco",
+     "price": 3.25,
+     "net_price": 3.12,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 10:46 AM",
+     "last_updated": "Dec 31, 06:10 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=BJs+Wholesale+06804",
-     "waze_link": "https://waze.com/ul?q=BJs+Wholesale+06804&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+06804",
+     "waze_link": "https://waze.com/ul?q=Sunoco+06804&navigate=yes"
     },
     {
      "name": "Shell",
@@ -685,6 +706,19 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+06804",
      "waze_link": "https://waze.com/ul?q=Shell+06804&navigate=yes"
+    },
+    {
+     "name": "Mobil",
+     "price": 4.09,
+     "net_price": 3.93,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 07:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06804",
+     "waze_link": "https://waze.com/ul?q=Mobil+06804&navigate=yes"
     }
    ]
   },
@@ -700,23 +734,23 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 05:04 PM",
+     "last_updated": "Jan 01, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+06705",
      "waze_link": "https://waze.com/ul?q=Costco+06705&navigate=yes"
     },
     {
-     "name": "Mobil",
-     "price": 4.28,
-     "net_price": 4.11,
+     "name": "Winzz",
+     "price": 3.39,
+     "net_price": 3.25,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 12:40 PM",
+     "last_updated": "Dec 31, 09:57 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+06705",
-     "waze_link": "https://waze.com/ul?q=Mobil+06705&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Winzz+06705",
+     "waze_link": "https://waze.com/ul?q=Winzz+06705&navigate=yes"
     }
    ]
   },
@@ -724,19 +758,6 @@
    "label": "Port Chester (I-95)",
    "zip": "10573",
    "stations": [
-    {
-     "name": "Sinclair",
-     "price": 3.33,
-     "net_price": 3.2,
-     "best_card": "Citi 4% / Amex 3%",
-     "card_note": "Standalone Gas Station",
-     "perk_cents": 0,
-     "perk_note": "",
-     "last_updated": "Dec 31, 01:48 PM",
-     "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sinclair+10573",
-     "waze_link": "https://waze.com/ul?q=Sinclair+10573&navigate=yes"
-    },
     {
      "name": "CITGO",
      "price": 3.39,
@@ -751,17 +772,17 @@
      "waze_link": "https://waze.com/ul?q=CITGO+10573&navigate=yes"
     },
     {
-     "name": "Shell",
-     "price": 3.59,
-     "net_price": 3.4,
+     "name": "Mobil",
+     "price": 3.45,
+     "net_price": 3.31,
      "best_card": "Citi 4% / Amex 3%",
      "card_note": "Standalone Gas Station",
-     "perk_cents": 5,
-     "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
-     "last_updated": "Dec 31, 02:10 PM",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 07:10 PM",
      "stale": false,
-     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10573",
-     "waze_link": "https://waze.com/ul?q=Shell+10573&navigate=yes"
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10573",
+     "waze_link": "https://waze.com/ul?q=Mobil+10573&navigate=yes"
     }
    ]
   },
@@ -769,6 +790,32 @@
    "label": "Yonkers",
    "zip": "10701",
    "stations": [
+    {
+     "name": "Shell",
+     "price": 3.49,
+     "net_price": 3.3,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 5,
+     "perk_note": "Shell Fuel Rewards 5¢ = 5¢ off/gal",
+     "last_updated": "Dec 31, 05:40 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Shell+10701",
+     "waze_link": "https://waze.com/ul?q=Shell+10701&navigate=yes"
+    },
+    {
+     "name": "Sunoco",
+     "price": 3.59,
+     "net_price": 3.45,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 07:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Sunoco+10701",
+     "waze_link": "https://waze.com/ul?q=Sunoco+10701&navigate=yes"
+    },
     {
      "name": "Sunoco",
      "price": 3.99,
@@ -800,6 +847,32 @@
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Conoco+10801",
      "waze_link": "https://waze.com/ul?q=Conoco+10801&navigate=yes"
+    },
+    {
+     "name": "Gulf",
+     "price": 3.49,
+     "net_price": 3.35,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 09:59 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Gulf+10801",
+     "waze_link": "https://waze.com/ul?q=Gulf+10801&navigate=yes"
+    },
+    {
+     "name": "Mobil",
+     "price": 4.09,
+     "net_price": 3.93,
+     "best_card": "Citi 4% / Amex 3%",
+     "card_note": "Standalone Gas Station",
+     "perk_cents": 0,
+     "perk_note": "",
+     "last_updated": "Dec 31, 06:10 PM",
+     "stale": false,
+     "maps_link": "https://www.google.com/maps/search/?api=1&query=Mobil+10801",
+     "waze_link": "https://waze.com/ul?q=Mobil+10801&navigate=yes"
     }
    ]
   },
@@ -815,7 +888,7 @@
      "card_note": "Standalone Gas Station",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 04:30 PM",
+     "last_updated": "Jan 01, 02:31 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=QuickChek+10954",
      "waze_link": "https://waze.com/ul?q=QuickChek+10954&navigate=yes"
@@ -828,7 +901,7 @@
      "card_note": "Visa Only",
      "perk_cents": 0,
      "perk_note": "",
-     "last_updated": "Dec 31, 05:04 PM",
+     "last_updated": "Jan 01, 02:05 AM",
      "stale": false,
      "maps_link": "https://www.google.com/maps/search/?api=1&query=Costco+10954",
      "waze_link": "https://waze.com/ul?q=Costco+10954&navigate=yes"
@@ -850,7 +923,7 @@
   }
  ],
  "prediction_lines": [
-  "Tomorrow (Norwalk): ~$3.29 (80% range $2.55–$4.03), likely flat."
+  "Tomorrow (Norwalk): ~$3.39 (80% range $2.65–$4.13), likely flat."
  ],
  "outlook_lines": []
 }
